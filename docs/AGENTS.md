@@ -333,5 +333,5 @@ To solve historical technical debt related to scattered team translations and ha
 
 注意：
 
-- `package.json` 是 Docker tag（`.github/workflows/docker-build.yml`）与 Android APK 发布名（`.github/workflows/android-build.yml`）的唯一版本来源；不改它就不会有新版本产物。
+- `package.json` 是 Docker tag（`.github/workflows/docker-build.yml`）的唯一版本来源；不改它就不会有新版本产物。
 - `package-lock.json` 当前未随发布同步（停留在 `1.4.2`），如需严格一致可一并更新。

@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sqlite3
+import unicodedata
 
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -212,6 +213,103 @@ def record_substitute_appearance(substitutes, round_number, car_number, actual_c
     target["appearedRounds"] = sorted(rounds)
 
 
+def _normalize_name_token(value):
+    text = unicodedata.normalize("NFKD", str(value or ""))
+    ascii_text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+", " ", ascii_text.lower()).strip()
+
+
+def _names_match(first_a, last_a, first_b, last_b):
+    full_a = _normalize_name_token(f"{first_a} {last_a}")
+    full_b = _normalize_name_token(f"{first_b} {last_b}")
+    if not full_a or not full_b:
+        return False
+    return full_a == full_b
+
+
+def parse_scraped_driver_name(raw_driver, code=""):
+    """Split a scraped driver cell like 'Rafael Camara CAM' into (firstName, lastName)."""
+    text = str(raw_driver or "").strip()
+    if not text:
+        return "", ""
+
+    tokens = text.split()
+    code_upper = str(code or "").strip().upper()
+    if tokens and (
+        (code_upper and tokens[-1].upper() == code_upper)
+        or (len(tokens) >= 2 and len(tokens[-1]) == 3 and tokens[-1].isupper())
+    ):
+        tokens = tokens[:-1]
+
+    if not tokens:
+        return "", ""
+    if len(tokens) == 1:
+        return "", tokens[0]
+    return tokens[0], " ".join(tokens[1:])
+
+
+def ensure_substitute_entry(
+    substitutes,
+    sub_by_code,
+    sub_by_number,
+    *,
+    code,
+    car_number,
+    record,
+    raw_team,
+    round_number,
+):
+    """Ensure a non-roster driver is registered in substitutes_2026.json and tracks appearedRounds."""
+    code_upper = str(code or "").strip().upper()
+    if not code_upper:
+        return None
+
+    existing = sub_by_code.get(code_upper)
+    team = canonical_team_name(raw_team) or canonical_team_name(record.get("team"))
+    team_cn = record.get("teamCn") or TEAM_CN_MAP.get(team, "")
+    num_int = int(str(car_number)) if str(car_number).isdigit() else int(record.get("number") or 0)
+
+    if existing is None:
+        existing = {
+            "code": code_upper,
+            "number": num_int,
+            "firstName": record.get("firstName", ""),
+            "lastName": record.get("lastName", ""),
+            "firstNameCn": record.get("firstNameCn", ""),
+            "lastNameCn": record.get("lastNameCn", ""),
+            "team": team,
+            "teamCn": team_cn,
+            "country": record.get("country", ""),
+            "image": record.get("image", ""),
+            "appearedRounds": [],
+        }
+        substitutes.append(existing)
+        sub_by_code[code_upper] = existing
+        if num_int:
+            sub_by_number[str(num_int)] = existing
+    else:
+        if not existing.get("firstName") and record.get("firstName"):
+            existing["firstName"] = record["firstName"]
+        if not existing.get("lastName") and record.get("lastName"):
+            existing["lastName"] = record["lastName"]
+        if not existing.get("firstNameCn") and record.get("firstNameCn"):
+            existing["firstNameCn"] = record["firstNameCn"]
+        if not existing.get("lastNameCn") and record.get("lastNameCn"):
+            existing["lastNameCn"] = record["lastNameCn"]
+        if not existing.get("team") and team:
+            existing["team"] = team
+            existing["teamCn"] = team_cn
+        if not existing.get("number") and num_int:
+            existing["number"] = num_int
+
+    if round_number:
+        rounds = set(existing.get("appearedRounds") or [])
+        rounds.add(round_number)
+        existing["appearedRounds"] = sorted(rounds)
+
+    return existing
+
+
 def resolve_driver(
     no_str,
     sub_meta,
@@ -399,8 +497,8 @@ def build_results_json():
         race_subs = substitution_lookup.get(slug, {})
 
         def lookup(item):
-            no_str = str(item.get("no", ""))
-            code_str = str(item.get("code", "")).upper()
+            no_str = str(item.get("no", "")).strip()
+            code_str = str(item.get("code", "")).strip().upper()
 
             # Prefer explicit code on the row, then car number.
             sub_meta = None
@@ -409,31 +507,117 @@ def build_results_json():
             elif no_str in race_subs:
                 sub_meta = race_subs[no_str]
 
-            if not sub_meta:
-                if code_str:
-                    candidate = code_map.get(code_str)
-                    if candidate is not None:
-                        return candidate, None, code_str
-                return no_map.get(no_str, {}), None, None
+            if sub_meta:
+                record, returned_meta, resolved_code = resolve_driver(
+                    no_str,
+                    sub_meta,
+                    code_map,
+                    sub_by_code,
+                    sub_by_number,
+                    history_by_code,
+                    history_by_number,
+                )
+                return record, returned_meta, resolved_code
 
-            record, returned_meta, resolved_code = resolve_driver(
-                no_str,
-                sub_meta,
-                code_map,
-                sub_by_code,
-                sub_by_number,
-                history_by_code,
-                history_by_number,
-            )
-            return record, returned_meta, resolved_code
+            # 1. Main 2026 season roster (by code first, then by car number).
+            if code_str:
+                candidate = code_map.get(code_str)
+                if candidate is not None:
+                    return candidate, None, code_str
+            if no_str and no_str in no_map:
+                candidate = no_map[no_str]
+                # Guard against a mid-season substitute reusing a regular driver's
+                # car number: if the scraped row carries a different 3-letter code,
+                # do not misattribute it to the season-start driver.
+                if not code_str or str(candidate.get("code", "")).upper() == code_str:
+                    return candidate, None, candidate.get("code")
+
+            # 2. Unregistered / mid-season substitute driver auto-discovery:
+            #    substitutes_2026 -> history DB (verified by name!) -> scraped driver cell.
+            scraped_first, scraped_last = parse_scraped_driver_name(item.get("driver"), code_str)
+            has_scraped_name = bool(scraped_first or scraped_last)
+
+            auto_record = None
+            if code_str and code_str in sub_by_code:
+                candidate = sub_by_code[code_str]
+                if not has_scraped_name or _names_match(
+                    scraped_first, scraped_last, candidate.get("firstName"), candidate.get("lastName")
+                ):
+                    auto_record = candidate
+
+            if auto_record is None and code_str and code_str in history_by_code:
+                candidate = history_by_code[code_str]
+                # Guard against historical 3-letter code collisions (e.g. HIR -> 1951 Peter Hirt,
+                # CAM -> 1987 Adrian Campos): only reuse a history record when the full name matches
+                # or the scraped row has no driver name.
+                if not has_scraped_name or _names_match(
+                    scraped_first, scraped_last, candidate.get("firstName"), candidate.get("lastName")
+                ):
+                    auto_record = candidate
+
+            if auto_record is None and no_str and no_str in sub_by_number:
+                candidate = sub_by_number[no_str]
+                if not has_scraped_name or _names_match(
+                    scraped_first, scraped_last, candidate.get("firstName"), candidate.get("lastName")
+                ):
+                    auto_record = candidate
+
+            if auto_record is None and (has_scraped_name or code_str):
+                raw_team = canonical_team_name(item.get("team"))
+                auto_record = {
+                    "firstName": scraped_first,
+                    "lastName": scraped_last,
+                    "firstNameCn": "",
+                    "lastNameCn": "",
+                    "code": code_str,
+                    "number": int(no_str) if no_str.isdigit() else 0,
+                    "team": raw_team,
+                    "teamCn": TEAM_CN_MAP.get(raw_team, ""),
+                }
+
+            if auto_record is not None:
+                resolved_code = str(auto_record.get("code") or code_str or "").upper()
+                auto_meta = {
+                    "actualCode": resolved_code or None,
+                    "reason": "reserve",
+                    "team": canonical_team_name(item.get("team")) or auto_record.get("team"),
+                    "teamCn": None,
+                }
+                if resolved_code:
+                    ensure_substitute_entry(
+                        substitutes,
+                        sub_by_code,
+                        sub_by_number,
+                        code=resolved_code,
+                        car_number=no_str,
+                        record=auto_record,
+                        raw_team=item.get("team"),
+                        round_number=round_num,
+                    )
+                return auto_record, auto_meta, resolved_code or None
+
+            return {}, None, None
 
         for item in raw.get("results", []):
             no = str(item.get("no", ""))
             record, sub_meta, resolved_code = lookup(item)
             if sub_meta and round_num:
-                record_substitute_appearance(
-                    substitutes, round_num, no, sub_meta.get("actualCode"),
-                )
+                actual_code = sub_meta.get("actualCode") or resolved_code
+                if actual_code and actual_code not in code_map:
+                    ensure_substitute_entry(
+                        substitutes,
+                        sub_by_code,
+                        sub_by_number,
+                        code=actual_code,
+                        car_number=no,
+                        record=record,
+                        raw_team=item.get("team") or sub_meta.get("team"),
+                        round_number=round_num,
+                    )
+                else:
+                    record_substitute_appearance(
+                        substitutes, round_num, no, actual_code,
+                    )
             race_info["results"].append(enrich_result(item, record, sub_meta, resolved_code))
 
         sprint_results = []

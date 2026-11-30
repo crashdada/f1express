@@ -11,6 +11,7 @@ const SUBSTITUTE_REASON_LABEL: Record<SubstituteReason, string> = {
   injury: '伤病',
   penalty: '禁赛',
   promotion: '晋升替补',
+  reserve: '替补出场',
   other: '其他',
 };
 interface Session {

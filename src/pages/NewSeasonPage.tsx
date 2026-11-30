@@ -4,7 +4,6 @@ import { useMemo, useState, useCallback } from 'react';
 import { translateCountry, GP_TRANSLATIONS } from '../utils/translations';
 import F1Logo from '../components/F1Logo';
 import { useDynamic2026Data } from '../hooks/useDynamic2026Data';
-import { isAndroid } from '../utils/platform';
 import { getTeamDisplayName } from '../utils/f1Data';
 
 type TabType = 'schedule' | 'drivers' | 'teams' | 'standings';
@@ -112,8 +111,8 @@ const TeamLogoBadge = ({
 const NewSeasonPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [standingsView, setStandingsView] = useState<StandingsView>('drivers');
-  const { schedule, drivers: liveDrivers, teams, loading, raceResults } = useDynamic2026Data();
-  const isAndroidShell = isAndroid();
+  const { schedule, drivers, liveDrivers: mergedLiveDrivers, teams, loading, raceResults } = useDynamic2026Data();
+  const liveDrivers = mergedLiveDrivers ?? drivers ?? [];
 
   // Get active tab from search params or default to schedule
   const activeTab = (searchParams.get('tab') as TabType) || 'schedule';
@@ -351,11 +350,11 @@ const NewSeasonPage = () => {
   }
 
   return (
-    <div className={`min-h-screen px-4 py-6 md:py-10 bg-bg-primary animate-fade-in ${isAndroidShell ? 'android-shell' : ''}`}>
+    <div className="min-h-screen px-4 py-6 md:py-10 bg-bg-primary animate-fade-in">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8 md:mb-10 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8">
-          <div className={`flex-1 ${isAndroidShell ? 'android-surface rounded-[32px] px-5 py-5 md:bg-transparent md:border-0 md:shadow-none md:p-0 md:backdrop-blur-none' : ''}`}>
+          <div className="flex-1">
 
             <h1 className="mt-4 md:mt-0 text-4xl md:text-7xl font-black text-primary mb-4 flex items-center justify-center md:justify-start font-orbitron tracking-tight gap-4 md:gap-6 italic">
               <div className="p-2 flex items-center justify-center rounded-[22px] border border-white/10 bg-black/5 dark:bg-white/5 md:border-0 md:bg-transparent">

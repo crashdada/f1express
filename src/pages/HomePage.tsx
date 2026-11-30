@@ -9,7 +9,6 @@ import F1Logo from '../components/F1Logo';
 import RaceCountdown from '../components/RaceCountdown';
 
 import { useCombinedData } from '../hooks/useCombinedData';
-import { isAndroid } from '../utils/platform';
 
 const HomePage = () => {
   const { state } = useF1();
@@ -18,7 +17,6 @@ const HomePage = () => {
   const topTeams = useMemo(() => combinedTeams.slice(0, 5), [combinedTeams]);
 
   const totalRaces = state.raceResults.length;
-  const isAndroidShell = isAndroid();
   const mobileTopDrivers = topDrivers.slice(0, 3);
   const mobileTopTeams = topTeams.slice(0, 3);
 
@@ -31,8 +29,7 @@ const HomePage = () => {
   return (
     <div className="animate-fade-in">
       <div className="md:hidden px-4 pb-8">
-        <section className={`relative overflow-hidden rounded-[32px] px-5 pb-6 pt-5 text-white shadow-2xl ${isAndroidShell ? 'android-hero-card' : 'bg-slate-900'
-          }`}>
+        <section className="relative overflow-hidden rounded-[32px] px-5 pb-6 pt-5 text-white shadow-2xl bg-slate-900">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.16),transparent_24%),linear-gradient(145deg,rgba(225,6,0,0.95),rgba(12,17,29,0.92)_54%,rgba(8,12,22,1))]" />
           <div className="absolute -right-10 top-12 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
           <div className="absolute left-0 top-0 h-24 w-full bg-[linear-gradient(90deg,rgba(255,255,255,0.18),transparent)] opacity-60" />
@@ -81,7 +78,7 @@ const HomePage = () => {
           </div>
         </section>
 
-        <section className="android-surface mt-5 rounded-[28px] px-4 py-5">
+        <section className="mobile-surface mt-5 rounded-[28px] px-4 py-5">
           <div className="mb-3 flex items-center justify-between">
             <div>
               <div className="text-xs font-semibold uppercase tracking-[0.24em] text-f1-red">Next up</div>
@@ -92,28 +89,28 @@ const HomePage = () => {
         </section>
 
         <section className="mt-5 grid grid-cols-2 gap-3">
-          <div className="android-surface rounded-[24px] p-4">
+          <div className="mobile-surface rounded-[24px] p-4">
             <div className="flex items-center gap-2 text-secondary">
               <Users size={16} className="text-f1-red" />
               <span className="text-sm">记录车手</span>
             </div>
             <div className="mt-3 text-3xl font-black font-orbitron text-primary">{state.drivers.length}+</div>
           </div>
-          <div className="android-surface rounded-[24px] p-4">
+          <div className="mobile-surface rounded-[24px] p-4">
             <div className="flex items-center gap-2 text-secondary">
               <Shield size={16} className="text-f1-red" />
               <span className="text-sm">参与车队</span>
             </div>
             <div className="mt-3 text-3xl font-black font-orbitron text-primary">{state.teams.length}</div>
           </div>
-          <div className="android-surface rounded-[24px] p-4">
+          <div className="mobile-surface rounded-[24px] p-4">
             <div className="flex items-center gap-2 text-secondary">
               <TrendingUp size={16} className="text-f1-red" />
               <span className="text-sm">比赛记录</span>
             </div>
             <div className="mt-3 text-3xl font-black font-orbitron text-primary">{totalRaces.toLocaleString()}+</div>
           </div>
-          <div className="android-surface rounded-[24px] p-4">
+          <div className="mobile-surface rounded-[24px] p-4">
             <div className="flex items-center gap-2 text-secondary">
               <Sparkles size={16} className="text-f1-red" />
               <span className="text-sm">新赛季入口</span>
@@ -126,7 +123,7 @@ const HomePage = () => {
         </section>
 
         <section className="mt-6 space-y-4">
-          <div className="android-surface rounded-[28px] p-4">
+          <div className="mobile-surface rounded-[28px] p-4">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="flex items-center text-lg font-bold text-primary">
                 <Trophy className="mr-2 text-f1-red" size={20} />
@@ -144,7 +141,7 @@ const HomePage = () => {
             </div>
           </div>
 
-          <div className="android-surface rounded-[28px] p-4">
+          <div className="mobile-surface rounded-[28px] p-4">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="flex items-center text-lg font-bold text-primary">
                 <Shield className="mr-2 text-f1-red" size={20} />

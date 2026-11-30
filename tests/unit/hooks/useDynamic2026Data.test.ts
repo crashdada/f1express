@@ -127,6 +127,45 @@ describe('useDynamic2026Data', () => {
     expect(fetchMock).toHaveBeenCalledTimes(10);
   });
 
+  it('should discover unregistered drivers appearing in raceResults into liveDrivers', async () => {
+    const mockSchedule = Array.from({ length: 20 }, (_, index) => ({ round: String(index + 1) }));
+    const mockDrivers = [{ id: 'nor', code: 'NOR', firstName: 'Lando', lastName: 'Norris', team: 'McLaren', teamCn: '迈凯伦', number: 1 }];
+    const mockTeams = [{ name: 'McLaren', nameCn: '迈凯伦' }];
+    const mockResults = [
+      {
+        round: 22,
+        slug: 'qatar',
+        country: 'Qatar',
+        date: '2026-11-29',
+        results: [
+          { pos: 16, code: 'CAM', actualCode: 'CAM', number: 51, firstName: 'Rafael', lastName: 'Camara', firstNameCn: '', lastNameCn: '', team: 'Haas', teamCn: '哈斯', points: 0, status: 'Finished', isSubstitute: true },
+        ],
+      },
+    ];
+
+    vi.mocked(global.fetch).mockImplementation((input: any) => {
+      const url = String(input);
+      if (url.includes('schedule_2026.json')) return Promise.resolve({ ok: true, json: () => Promise.resolve(mockSchedule) } as any);
+      if (url.includes('drivers_2026.json')) return Promise.resolve({ ok: true, json: () => Promise.resolve(mockDrivers) } as any);
+      if (url.includes('teams_2026.json')) return Promise.resolve({ ok: true, json: () => Promise.resolve(mockTeams) } as any);
+      if (url.includes('results_2026.json')) return Promise.resolve({ ok: true, json: () => Promise.resolve(mockResults) } as any);
+      if (url.includes('substitutes_2026.json')) return Promise.resolve({ ok: true, json: () => Promise.resolve([]) } as any);
+      return Promise.reject(new Error(`Unexpected fetch: ${url}`));
+    });
+
+    const { result } = renderHook(() => useDynamic2026Data());
+
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false);
+    });
+
+    const camara = result.current.liveDrivers.find((d) => d.code === 'CAM');
+    expect(camara).toBeDefined();
+    expect(camara?.firstName).toBe('Rafael');
+    expect(camara?.lastName).toBe('Camara');
+    expect(camara?.id).toBe('sub-cam');
+  });
+
   it('should handle local fetch error', async () => {
     const fetchMock = vi.mocked(global.fetch).mockImplementation(() => Promise.reject(new Error('Local Network Error')));
 

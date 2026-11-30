@@ -370,4 +370,32 @@ describe('season2026 data helpers', () => {
 
     await expect(loadPhotosIndex()).resolves.toEqual([]);
   });
+
+  it('does not block on slow remote mirror when valid local datasets are available', async () => {
+    const localSchedule = Array.from({ length: 20 }, (_, index) => ({ round: index + 1, slug: `r-${index + 1}` }));
+    const localResults = [{ round: 1, slug: 'australia', results: [{ code: 'NOR', points: 25 }] }];
+    const localDrivers = [{ code: 'NOR', firstName: 'Lando' }];
+    const localTeams = [{ name: 'McLaren' }];
+
+    vi.mocked(global.fetch).mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes(REMOTE_DATA_BASE_URL)) {
+        return new Promise<Response>(() => {});
+      }
+      if (url.includes('/data/schedule_2026.json')) return Promise.resolve(createJsonResponse(localSchedule));
+      if (url.includes('/data/results_2026.json')) return Promise.resolve(createJsonResponse(localResults));
+      if (url.includes('/data/drivers_2026.json')) return Promise.resolve(createJsonResponse(localDrivers));
+      if (url.includes('/data/teams_2026.json')) return Promise.resolve(createJsonResponse(localTeams));
+      if (url.includes('/data/substitutes_2026.json')) return Promise.resolve(createJsonResponse([]));
+      return Promise.reject(new Error(`Unexpected fetch: ${url}`));
+    });
+
+    const startedAt = Date.now();
+    const data = await loadSeason2026Data();
+    const elapsedMs = Date.now() - startedAt;
+
+    expect(data.schedule).toEqual(localSchedule);
+    expect(data.results2026).toEqual(localResults);
+    expect(elapsedMs).toBeLessThan(1500);
+  });
 });

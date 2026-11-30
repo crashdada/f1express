@@ -15,5 +15,37 @@
       13,
       14
     ]
+  },
+  {
+    "code": "CAM",
+    "number": 51,
+    "firstName": "Rafael",
+    "lastName": "Câmara",
+    "firstNameCn": "",
+    "lastNameCn": "",
+    "team": "Haas",
+    "teamCn": "哈斯",
+    "country": "",
+    "image": "",
+    "appearedRounds": [
+      20,
+      21,
+      22
+    ]
+  },
+  {
+    "code": "HIR",
+    "number": 50,
+    "firstName": "Ryo",
+    "lastName": "Hirakawa",
+    "firstNameCn": "",
+    "lastNameCn": "",
+    "team": "Haas",
+    "teamCn": "哈斯",
+    "country": "",
+    "image": "",
+    "appearedRounds": [
+      19
+    ]
   }
 ]

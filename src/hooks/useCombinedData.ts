@@ -168,7 +168,8 @@ function buildLiveDriverStatsMap(liveResults: IRaceRound2026[]) {
 
 export function useCombinedData() {
   const { state } = useF1();
-  const { raceResults: liveResults, teams: liveTeams, drivers: liveDrivers } = useDynamic2026Data();
+  const { raceResults: liveResults, teams: liveTeams, drivers: rosterDrivers, liveDrivers: mergedLiveDrivers } = useDynamic2026Data();
+  const liveDrivers = mergedLiveDrivers ?? rosterDrivers ?? [];
 
   const activeDriverKeys = useMemo(
     () => new Set(liveDrivers.flatMap((driver) => getDriverMatchKeys(driver))),

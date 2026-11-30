@@ -275,84 +275,160 @@ export async function loadPhotosIndex() {
 
 let season2026DataPromise: Promise<Season2026Data> | null = null;
 
-async function fetchSeason2026Data(): Promise<Season2026Data> {
-  const timestamp = Date.now();
-  const fetches: Promise<Response | null>[] = [
-    fetch(`/data/schedule_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`/data/results_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`/data/drivers_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`/data/teams_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`/data/substitutes_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`${REMOTE_DATA_BASE_URL}/schedule_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`${REMOTE_DATA_BASE_URL}/results_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`${REMOTE_DATA_BASE_URL}/drivers_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`${REMOTE_DATA_BASE_URL}/teams_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`${REMOTE_DATA_BASE_URL}/substitutes_2026.json?t=${timestamp}`).catch(() => null),
-  ];
+const REMOTE_BLOCKING_BUDGET_MS = 300;
+const REMOTE_HARD_TIMEOUT_MS = 4000;
 
-  const responses = await Promise.all(fetches);
-  const [
-    scheduleLocal,
-    resultsLocal,
-    driversLocal,
-    teamsLocal,
-    substitutesLocal,
-    scheduleRemote,
-    resultsRemote,
-    driversRemote,
-    teamsRemote,
-    substitutesRemote,
-  ] = responses;
-
-  const localSchedule = await parseCoreDatasetResponse(scheduleLocal, 'schedule');
-  const localResults = await parseCoreDatasetResponse(resultsLocal, 'results2026');
-  const localDrivers = await parseCoreDatasetResponse(driversLocal, 'drivers2026');
-  const localTeams = await parseCoreDatasetResponse(teamsLocal, 'teams2026');
-  const remoteSchedule = await parseCoreDatasetResponse(scheduleRemote, 'schedule');
-  const remoteResults = await parseCoreDatasetResponse(resultsRemote, 'results2026');
-  const remoteDrivers = await parseCoreDatasetResponse(driversRemote, 'drivers2026');
-  const remoteTeams = await parseCoreDatasetResponse(teamsRemote, 'teams2026');
-
-  const localSubstitutes = parseSubstituteRoster(
-    await parseOptionalJson(substitutesLocal)
-  );
-  const remoteSubstitutes = parseSubstituteRoster(
-    await parseOptionalJson(substitutesRemote)
-  );
-  const substitutes2026 = mergeSubstituteRoster(localSubstitutes, remoteSubstitutes);
-
-  const schedule = pickPreferredDataset('schedule', localSchedule, remoteSchedule);
-  const results2026 = pickPreferredDataset('results2026', localResults, remoteResults);
-  const drivers2026 = pickPreferredDataset('drivers2026', localDrivers, remoteDrivers);
-  const teams2026 = pickPreferredDataset('teams2026', localTeams, remoteTeams);
-
-  if (
-    !isValidCoreDataset('schedule', schedule) ||
-    !isValidCoreDataset('drivers2026', drivers2026) ||
-    !isValidCoreDataset('teams2026', teams2026)
-  ) {
-    throw new Error('Failed to load 2026 runtime data');
+function fetchWithTimeout(url: string, timeoutMs: number): Promise<Response | null> {
+  if (typeof AbortController === 'undefined') {
+    return fetch(url).catch(() => null);
   }
 
-  console.log(
-    '2026 Data Loaded (Synced):',
-    results2026.length,
-    'rounds,',
-    drivers2026.length,
-    'drivers,',
-    teams2026.length,
-    'teams,',
-    substitutes2026.length,
-    'substitutes'
-  );
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  return fetch(url, { signal: controller.signal })
+    .catch(() => null)
+    .finally(() => clearTimeout(timer));
+}
+
+function waitWithBudget<T>(promise: Promise<T>, budgetMs: number): Promise<{ settled: boolean; value?: T }> {
+  return new Promise((resolve) => {
+    let done = false;
+    const timer = setTimeout(() => {
+      if (!done) {
+        done = true;
+        resolve({ settled: false });
+      }
+    }, budgetMs);
+
+    promise.then(
+      (value) => {
+        if (!done) {
+          done = true;
+          clearTimeout(timer);
+          resolve({ settled: true, value });
+        }
+      },
+      () => {
+        if (!done) {
+          done = true;
+          clearTimeout(timer);
+          resolve({ settled: false });
+        }
+      }
+    );
+  });
+}
+
+async function parseResponses(
+  responses: (Response | null)[]
+): Promise<{
+  schedule: unknown[];
+  results2026: unknown[];
+  drivers2026: unknown[];
+  teams2026: unknown[];
+  substitutes2026: ISubstituteDriver2026[];
+}> {
+  const [scheduleRes, resultsRes, driversRes, teamsRes, substitutesRes] = responses;
+  const [schedule, results2026, drivers2026, teams2026, substitutesJson] = await Promise.all([
+    parseCoreDatasetResponse(scheduleRes, 'schedule'),
+    parseCoreDatasetResponse(resultsRes, 'results2026'),
+    parseCoreDatasetResponse(driversRes, 'drivers2026'),
+    parseCoreDatasetResponse(teamsRes, 'teams2026'),
+    parseOptionalJson(substitutesRes),
+  ]);
 
   return {
     schedule,
     results2026,
     drivers2026,
     teams2026,
-    substitutes2026,
+    substitutes2026: parseSubstituteRoster(substitutesJson),
   };
+}
+
+function mergeSeason2026Datasets(
+  local: Season2026Data,
+  remote: Season2026Data
+): Season2026Data {
+  return {
+    schedule: pickPreferredDataset('schedule', local.schedule, remote.schedule),
+    results2026: pickPreferredDataset('results2026', local.results2026, remote.results2026),
+    drivers2026: pickPreferredDataset('drivers2026', local.drivers2026, remote.drivers2026),
+    teams2026: pickPreferredDataset('teams2026', local.teams2026, remote.teams2026),
+    substitutes2026: mergeSubstituteRoster(local.substitutes2026, remote.substitutes2026),
+  };
+}
+
+function hasValidCoreData(data: Season2026Data): boolean {
+  return (
+    isValidCoreDataset('schedule', data.schedule) &&
+    isValidCoreDataset('drivers2026', data.drivers2026) &&
+    isValidCoreDataset('teams2026', data.teams2026)
+  );
+}
+
+async function fetchSeason2026Data(): Promise<Season2026Data> {
+  const timestamp = Date.now();
+  const localPromise = Promise.all([
+    fetch(`/data/schedule_2026.json?t=${timestamp}`).catch(() => null),
+    fetch(`/data/results_2026.json?t=${timestamp}`).catch(() => null),
+    fetch(`/data/drivers_2026.json?t=${timestamp}`).catch(() => null),
+    fetch(`/data/teams_2026.json?t=${timestamp}`).catch(() => null),
+    fetch(`/data/substitutes_2026.json?t=${timestamp}`).catch(() => null),
+  ]).then(parseResponses);
+
+  const remotePromise = Promise.all([
+    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/schedule_2026.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
+    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/results_2026.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
+    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/drivers_2026.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
+    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/teams_2026.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
+    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/substitutes_2026.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
+  ]).then(parseResponses);
+
+  const localData = await localPromise;
+  const localValid = hasValidCoreData(localData);
+
+  let merged: Season2026Data;
+  if (localValid) {
+    // Do not block initial render on slow external proxies; wait only within a short budget.
+    const remoteResult = await waitWithBudget(remotePromise, REMOTE_BLOCKING_BUDGET_MS);
+    if (remoteResult.settled && remoteResult.value) {
+      merged = mergeSeason2026Datasets(localData, remoteResult.value);
+    } else {
+      merged = localData;
+      // Keep refreshing cache in the background for subsequent reads.
+      void remotePromise.then((remoteData) => {
+        if (hasValidCoreData(remoteData)) {
+          const updated = mergeSeason2026Datasets(localData, remoteData);
+          if (hasValidCoreData(updated)) {
+            season2026DataPromise = Promise.resolve(updated);
+          }
+        }
+      });
+    }
+  } else {
+    const remoteData = await remotePromise;
+    merged = mergeSeason2026Datasets(localData, remoteData);
+  }
+
+  if (!hasValidCoreData(merged)) {
+    throw new Error('Failed to load 2026 runtime data');
+  }
+
+  console.log(
+    '2026 Data Loaded (Synced):',
+    merged.results2026.length,
+    'rounds,',
+    merged.drivers2026.length,
+    'drivers,',
+    merged.teams2026.length,
+    'teams,',
+    merged.substitutes2026.length,
+    'substitutes'
+  );
+
+  return merged;
 }
 
 export function resetSeason2026DataCache() {

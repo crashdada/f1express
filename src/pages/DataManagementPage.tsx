@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { Info, Download, RefreshCw, CheckCircle2, AlertCircle, ShieldCheck, Heart } from 'lucide-react';
-import { Capacitor } from '@capacitor/core';
 import F1Logo from '../components/F1Logo';
-import { checkForUpdates, getApkDownloadUrl } from '../components/AppUpdater';
 
 type UpdateCheckStatus = 'idle' | 'checking' | 'up-to-date' | 'has-update' | 'error';
 
@@ -33,12 +31,9 @@ const parseApiError = async (response: Response, fallbackMessage: string) => {
 const DataManagementPage = () => {
     const [updateStatus, setUpdateStatus] = useState<UpdateCheckStatus>('idle');
     const [updateMsg, setUpdateMsg] = useState('');
-    const [downloadUrl, setDownloadUrl] = useState('');
-    const [releaseNotes, setReleaseNotes] = useState('');
     const [isUpdating, setIsUpdating] = useState(false);
     const [adminToken, setAdminToken] = useState(() => getStoredAdminToken());
 
-    const isNative = Capacitor.isNativePlatform();
     const currentVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'Unknown';
 
     const handleAdminTokenChange = (value: string) => {
@@ -50,30 +45,7 @@ const DataManagementPage = () => {
 
     const handleCheckUpdate = async () => {
         setUpdateStatus('checking');
-        setUpdateMsg(isNative ? 'Checking GitHub for the latest release...' : 'Checking Docker Hub for a newer image...');
-        setDownloadUrl('');
-        setReleaseNotes('');
-
-        if (isNative) {
-            const result = await checkForUpdates();
-            if (result.error) {
-                setUpdateStatus('error');
-                setUpdateMsg(`Check failed: ${result.error}`);
-                return;
-            }
-
-            if (result.hasUpdate && result.release) {
-                setUpdateStatus('has-update');
-                setUpdateMsg(`New version ${result.release.tag_name} found (current v${result.currentVersion})`);
-                setDownloadUrl(getApkDownloadUrl(result.release));
-                setReleaseNotes(result.release.body || '');
-            } else {
-                setUpdateStatus('up-to-date');
-                setUpdateMsg(`You are already on the latest version v${result.currentVersion}`);
-            }
-
-            return;
-        }
+        setUpdateMsg('Checking Docker Hub for a newer image...');
 
         try {
             const res = await fetch('/api/check-update', {
@@ -98,13 +70,6 @@ const DataManagementPage = () => {
     };
 
     const handleAction = async () => {
-        if (isNative) {
-            if (downloadUrl) {
-                window.open(downloadUrl, '_system');
-            }
-            return;
-        }
-
         if (!window.confirm('Apply the latest Docker image now? The service will restart and should come back within about one minute.')) {
             return;
         }
@@ -161,7 +126,7 @@ const DataManagementPage = () => {
                             <div className="rounded-2xl border border-border bg-bg-primary/20 p-4">
                                 <div className="mb-1 text-sm text-text-secondary">运行平台</div>
                                 <div className="text-2xl font-bold capitalize italic text-accent-purple">
-                                    {isNative ? Capacitor.getPlatform() : (window.location.hostname === 'localhost' ? 'Development' : 'NAS Server')}
+                                    {window.location.hostname === 'localhost' ? 'Development' : 'NAS Server'}
                                 </div>
                             </div>
                         </div>
@@ -179,31 +144,29 @@ const DataManagementPage = () => {
                     <div className="rounded-3xl border border-border p-8 shadow-2xl glass">
                         <h2 className="mb-6 flex items-center gap-2 text-xl font-bold">
                             <RefreshCw className={updateStatus === 'checking' ? 'animate-spin text-f1-red' : 'text-f1-red'} />
-                            {isNative ? '版本更新' : '容器维护'}
+                            容器维护
                         </h2>
 
                         <div className="flex flex-col gap-6">
-                            {!isNative && (
-                                <label className="flex flex-col gap-3 rounded-2xl border border-border bg-bg-primary/20 p-5">
-                                    <span className="text-sm font-bold text-text-primary">Admin API Token</span>
-                                    <input
-                                        type="password"
-                                        value={adminToken}
-                                        onChange={(event) => handleAdminTokenChange(event.target.value)}
-                                        placeholder="Required only when the server sets ADMIN_API_TOKEN"
-                                        className="w-full rounded-2xl border border-border bg-bg-primary/50 px-4 py-3 text-sm text-text-primary outline-none transition focus:border-f1-red"
-                                        autoComplete="off"
-                                        spellCheck={false}
-                                    />
-                                    <span className="text-xs text-text-secondary">
-                                        The token is stored locally in this browser and sent only with admin maintenance requests.
-                                    </span>
-                                </label>
-                            )}
+                            <label className="flex flex-col gap-3 rounded-2xl border border-border bg-bg-primary/20 p-5">
+                                <span className="text-sm font-bold text-text-primary">Admin API Token</span>
+                                <input
+                                    type="password"
+                                    value={adminToken}
+                                    onChange={(event) => handleAdminTokenChange(event.target.value)}
+                                    placeholder="Required only when the server sets ADMIN_API_TOKEN"
+                                    className="w-full rounded-2xl border border-border bg-bg-primary/50 px-4 py-3 text-sm text-text-primary outline-none transition focus:border-f1-red"
+                                    autoComplete="off"
+                                    spellCheck={false}
+                                />
+                                <span className="text-xs text-text-secondary">
+                                    The token is stored locally in this browser and sent only with admin maintenance requests.
+                                </span>
+                            </label>
 
                             <div className={`flex flex-col items-center justify-between gap-4 rounded-2xl border border-border bg-bg-primary/20 p-6 md:flex-row ${isUpdating ? 'pointer-events-none opacity-50' : ''}`}>
                                 <div className="text-center md:text-left">
-                                    <div className="mb-1 text-lg font-bold">{isNative ? '检查最新版本' : '检查镜像更新'}</div>
+                                    <div className="mb-1 text-lg font-bold">检查镜像更新</div>
                                     <div
                                         className={`text-sm ${
                                             updateStatus === 'has-update'
@@ -228,25 +191,11 @@ const DataManagementPage = () => {
 
                             {updateStatus === 'has-update' && (
                                 <div className="animate-slide-up">
-                                    {!isNative && (
-                                        <div className="mb-6 rounded-2xl border border-accent-blue/20 bg-blue-500/10 p-6">
-                                            <p className="text-sm font-medium leading-relaxed text-accent-blue">
-                                                检测到 Docker Hub 存在更新镜像。在线升级会触发 Watchtower 拉取镜像并重启当前容器。
-                                            </p>
-                                        </div>
-                                    )}
-
-                                    {isNative && releaseNotes && (
-                                        <div className="mb-6 rounded-2xl border border-border bg-bg-secondary/50 p-6">
-                                            <h3 className="mb-3 flex items-center gap-2 text-sm font-bold">
-                                                <Info size={16} className="text-accent-blue" />
-                                                更新说明
-                                            </h3>
-                                            <div className="max-h-48 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-loose text-text-secondary">
-                                                {releaseNotes}
-                                            </div>
-                                        </div>
-                                    )}
+                                    <div className="mb-6 rounded-2xl border border-accent-blue/20 bg-blue-500/10 p-6">
+                                        <p className="text-sm font-medium leading-relaxed text-accent-blue">
+                                            检测到 Docker Hub 存在更新镜像。在线升级会触发 Watchtower 拉取镜像并重启当前容器。
+                                        </p>
+                                    </div>
 
                                     <button
                                         onClick={handleAction}
@@ -261,7 +210,7 @@ const DataManagementPage = () => {
                                         ) : (
                                             <>
                                                 <Download size={24} />
-                                                {isNative ? '下载新版 APK' : '立即在线升级镜像'}
+                                                立即在线升级镜像
                                             </>
                                         )}
                                     </button>

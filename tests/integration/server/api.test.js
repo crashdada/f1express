@@ -8,6 +8,7 @@ vi.mock('child_process', () => ({
 }));
 
 const { default: app } = await import('../../../server.cjs');
+const runtimeDataRouter = (await import('../../../server/routes/runtimeData.cjs')).default;
 const execMock = vi.mocked(exec);
 
 describe('Server API', () => {
@@ -18,8 +19,10 @@ describe('Server API', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.useRealTimers();
+    runtimeDataRouter.resetRuntimeDataState?.();
     delete process.env.ADMIN_API_TOKEN;
     delete process.env.F1EXPRESS_RUNTIME_DATA_BASE_URL;
+    delete process.env.F1EXPRESS_RUNTIME_DATA_TTL_MS;
     delete process.env.F1EXPRESS_GITHUB_TOKEN;
     vi.stubGlobal('fetch', vi.fn());
     consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -70,10 +73,50 @@ describe('Server API', () => {
     }
   });
 
-  it('GET /data/results_2026.json should refresh runtime data from remote storage before serving', async () => {
+  it('GET /data/results_2026.json should serve local storage immediately and refresh in background', async () => {
+    process.env.F1EXPRESS_RUNTIME_DATA_BASE_URL = 'https://example.test/f1express/main/storage';
+    process.env.F1EXPRESS_GITHUB_TOKEN = 'github-token';
+    process.env.F1EXPRESS_RUNTIME_DATA_TTL_MS = '0';
+    const localResults = [{ slug: 'australia', results: [{ code: 'NOR', points: 25 }] }];
+    const remoteResults = [{ slug: 'canada', results: [{ code: 'ANT', points: 25 }] }];
+    const readFileSpy = vi.spyOn(fs, 'readFileSync').mockReturnValue(JSON.stringify(localResults));
+    const writeFileSpy = vi.spyOn(fs, 'writeFileSync').mockImplementation(() => {});
+    const renameSpy = vi.spyOn(fs, 'renameSync').mockImplementation(() => {});
+    vi.mocked(global.fetch).mockResolvedValue({
+      ok: true,
+      text: async () => JSON.stringify(remoteResults),
+    });
+
+    try {
+      const response = await request(app).get('/data/results_2026.json');
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual(localResults);
+      // Wait a tick for the background refresh to settle
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      expect(global.fetch).toHaveBeenCalledWith(
+        'https://example.test/f1express/main/storage/results_2026.json',
+        expect.objectContaining({
+          cache: 'no-store',
+          headers: expect.objectContaining({
+            Authorization: 'Bearer github-token',
+          }),
+        }),
+      );
+      expect(writeFileSpy).toHaveBeenCalled();
+      expect(renameSpy).toHaveBeenCalled();
+    } finally {
+      readFileSpy.mockRestore();
+      writeFileSpy.mockRestore();
+      renameSpy.mockRestore();
+    }
+  });
+
+  it('GET /data/results_2026.json should fetch from remote when local file does not exist', async () => {
     process.env.F1EXPRESS_RUNTIME_DATA_BASE_URL = 'https://example.test/f1express/main/storage';
     process.env.F1EXPRESS_GITHUB_TOKEN = 'github-token';
     const remoteResults = [{ slug: 'canada', results: [{ code: 'ANT', points: 25 }] }];
+    existsSyncSpy.mockImplementation((targetPath) => !String(targetPath).endsWith('results_2026.json') && targetPath !== '/var/run/docker.sock');
     const writeFileSpy = vi.spyOn(fs, 'writeFileSync').mockImplementation(() => {});
     const renameSpy = vi.spyOn(fs, 'renameSync').mockImplementation(() => {});
     vi.mocked(global.fetch).mockResolvedValue({
@@ -86,15 +129,6 @@ describe('Server API', () => {
 
       expect(response.status).toBe(200);
       expect(response.body).toEqual(remoteResults);
-      expect(global.fetch).toHaveBeenCalledWith(
-        'https://example.test/f1express/main/storage/results_2026.json',
-        expect.objectContaining({
-          cache: 'no-store',
-          headers: expect.objectContaining({
-            Authorization: 'Bearer github-token',
-          }),
-        }),
-      );
       expect(writeFileSpy).toHaveBeenCalled();
       expect(renameSpy).toHaveBeenCalled();
     } finally {

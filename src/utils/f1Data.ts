@@ -59,11 +59,9 @@ function getDatabaseCandidates() {
   const timestamp = Date.now();
   const packagedDb = `/f1.db?t=${timestamp}`;
   const mappedDb = `/data/f1.db?t=${timestamp}`;
-  const isNative =
-    typeof (window as any).Capacitor !== 'undefined' && (window as any).Capacitor?.isNativePlatform?.();
   const isLocalDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
 
-  return isNative || !isLocalDev ? [packagedDb, mappedDb] : [mappedDb, packagedDb];
+  return !isLocalDev ? [packagedDb, mappedDb] : [mappedDb, packagedDb];
 }
 
 function hasRequiredTables(db: any) {
@@ -142,13 +140,18 @@ async function ensureDatabase() {
     throw new Error('sql.js not loaded');
   }
 
-  const SQL = (await initSqlJs({
-    locateFile: (file: string) => `/libs/sql.js/${file}`,
-  })) as any;
+  // Parallelize WASM bootstrap, remote metadata check, and IndexedDB read.
+  const [SQL, healthMeta, cachedBuffer] = await Promise.all([
+    initSqlJs({
+      locateFile: (file: string) => `/libs/sql.js/${file}`,
+    }) as Promise<any>,
+    getRemoteDbMeta(),
+    getCachedDb(),
+  ]);
 
-  const remoteMeta = (await getRemoteDbMeta()) || (await getRouteDbMeta());
+  const remoteMeta = healthMeta || (await getRouteDbMeta());
   const cachedMeta = getCachedDbMeta();
-  let buffer: Uint8Array | null = await getCachedDb();
+  let buffer: Uint8Array | null = cachedBuffer;
 
   const missingMetaForCachedDb = Boolean(buffer && remoteMeta && !cachedMeta);
   if (missingMetaForCachedDb || shouldRefreshCachedDb(cachedMeta, remoteMeta)) {
@@ -158,12 +161,17 @@ async function ensureDatabase() {
     buffer = null;
   }
 
+  let db: any = null;
   if (buffer) {
     const cachedDb = new SQL.Database(buffer);
-    const isValidCachedDb = hasRequiredTables(cachedDb);
-    cachedDb.close();
-
-    if (!isValidCachedDb) {
+    if (hasRequiredTables(cachedDb)) {
+      db = cachedDb;
+      console.log('Using cached database from IndexedDB, size:', buffer.byteLength);
+      if (remoteMeta && !cachedMeta) {
+        saveDbMeta(remoteMeta);
+      }
+    } else {
+      cachedDb.close();
       console.warn('Cached database is incompatible, clearing IndexedDB cache.');
       resetCachedDb();
       resetCachedDbMeta();
@@ -171,15 +179,9 @@ async function ensureDatabase() {
     }
   }
 
-  if (buffer) {
-    console.log('Using cached database from IndexedDB, size:', buffer.byteLength);
-    if (remoteMeta && !cachedMeta) {
-      saveDbMeta(remoteMeta);
-    }
-  } else {
+  if (!db) {
     console.log('Fetching database from preferred route...');
     const candidates = getDatabaseCandidates();
-    let validatedBuffer: Uint8Array | null = null;
 
     for (const candidate of candidates) {
       const response = await fetchFirstAvailable([candidate]);
@@ -188,8 +190,8 @@ async function ensureDatabase() {
       const candidateDb = new SQL.Database(nextBuffer);
 
       if (hasRequiredTables(candidateDb)) {
-        validatedBuffer = nextBuffer;
-        candidateDb.close();
+        db = candidateDb;
+        buffer = nextBuffer;
         console.log('Using database source:', candidate);
         break;
       }
@@ -198,19 +200,18 @@ async function ensureDatabase() {
       console.warn('Skipping incompatible database source:', candidate);
     }
 
-    if (!validatedBuffer) {
+    if (!db || !buffer) {
       throw new Error('未找到包含 drivers/teams/races 表的有效数据库');
     }
 
-    buffer = validatedBuffer;
-    await saveDbToCache(buffer);
+    // Persist to IndexedDB asynchronously without blocking initial render.
+    void saveDbToCache(buffer);
 
     if (remoteMeta) {
       saveDbMeta(remoteMeta);
     }
   }
 
-  const db = new SQL.Database(buffer);
   (window as any).f1Db = db;
   dbInitialized = true;
   return db;
@@ -245,7 +246,22 @@ function getTableColumns(db: any, tableName: string) {
 
 export const loadF1Data = async (): Promise<ProcessedDriverData> => {
   try {
-    const db = await ensureDatabase();
+    // Load SQLite DB, photos index, and 2026 live JSON concurrently.
+    const [db, photosIndex, season2026Data] = await Promise.all([
+      ensureDatabase(),
+      loadPhotosIndex(),
+      loadSeason2026Data().catch((error) => {
+        console.warn('Failed to load 2026 data', error);
+        return {
+          schedule: [],
+          results2026: [],
+          drivers2026: [],
+          teams2026: [],
+          substitutes2026: [],
+        };
+      }),
+    ]);
+
     const driverColumns = getTableColumns(db, 'drivers');
     const teamColumns = getTableColumns(db, 'teams');
     const driversQuery = safeExec(db, buildDriversQuery(driverColumns));
@@ -254,21 +270,6 @@ export const loadF1Data = async (): Promise<ProcessedDriverData> => {
     const driverChampionshipsQuery = safeExec(db, DRIVER_CHAMPIONSHIPS_QUERY);
     const raceInfoQuery = safeExec(db, RACE_INFO_QUERY);
     const seasonStatsQuery = safeExec(db, SEASON_STATS_QUERY);
-
-    const photosIndex = await loadPhotosIndex();
-
-    let season2026Data = {
-      schedule: [],
-      results2026: [],
-      drivers2026: [],
-      teams2026: [],
-    };
-
-    try {
-      season2026Data = await loadSeason2026Data();
-    } catch (error) {
-      console.warn('Failed to load 2026 data', error);
-    }
 
     const driversData = convertQueryToData(driversQuery);
     const teamsData = convertQueryToData(teamsQuery);

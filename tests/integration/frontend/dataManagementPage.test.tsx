@@ -4,18 +4,6 @@ import userEvent from '@testing-library/user-event';
 import DataManagementPage from '../../../src/pages/DataManagementPage';
 import { renderWithRouter } from '../../support/render';
 
-vi.mock('@capacitor/core', () => ({
-  Capacitor: {
-    isNativePlatform: vi.fn(() => false),
-    getPlatform: vi.fn(() => 'web'),
-  },
-}));
-
-vi.mock('../../../src/components/AppUpdater', () => ({
-  checkForUpdates: vi.fn(),
-  getApkDownloadUrl: vi.fn(),
-}));
-
 function createJsonResponse(data: unknown, ok = true): Response {
   return {
     ok,

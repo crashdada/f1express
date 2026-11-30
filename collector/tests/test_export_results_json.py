@@ -141,3 +141,37 @@ def test_parses_server_rendered_results_table():
 
 def test_html_parser_returns_empty_without_table():
     assert F1DataCollector._extract_html_results_table("<html><body>no table</body></html>") == []
+
+
+def test_parse_scraped_driver_name_and_auto_substitute():
+    from exporters.export_results_json import (
+        _names_match,
+        ensure_substitute_entry,
+        parse_scraped_driver_name,
+    )
+
+    assert parse_scraped_driver_name("Rafael Câmara CAM", "CAM") == ("Rafael", "Câmara")
+    assert parse_scraped_driver_name("Ryo Hirakawa HIR", "HIR") == ("Ryo", "Hirakawa")
+    assert _names_match("Rafael", "Câmara", "Rafael", "Camara") is True
+    assert _names_match("Rafael", "Camara", "Adrian", "Campos") is False
+    assert _names_match("Ryo", "Hirakawa", "Peter", "Hirt") is False
+
+    subs = []
+    sub_by_code = {}
+    sub_by_number = {}
+    entry = ensure_substitute_entry(
+        subs,
+        sub_by_code,
+        sub_by_number,
+        code="CAM",
+        car_number="51",
+        record={"firstName": "Rafael", "lastName": "Câmara", "firstNameCn": "", "lastNameCn": ""},
+        raw_team="Haas F1 Team",
+        round_number=22,
+    )
+    assert entry["code"] == "CAM"
+    assert entry["number"] == 51
+    assert entry["team"] == "Haas"
+    assert entry["teamCn"] == "哈斯"
+    assert entry["appearedRounds"] == [22]
+

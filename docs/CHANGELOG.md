@@ -2,6 +2,24 @@
 
 记录 `f1express` 的主要版本变更、架构调整与发布说明。
 
+## 2026-11-30: v1.5.0 - 移除 Android 支持、优化网页首屏速度与未登记车手自动识别
+- 移除 Android / Capacitor 支持
+  - 删除 `android/` 工程目录、`.github/workflows/android-build.yml`、`capacitor.config.ts`、`scripts/sync_android_assets.cjs`、`src/utils/platform.ts`、`src/components/AppUpdater.tsx` 及对应单测。
+  - 从 `package.json` 移除 `@capacitor/*` 依赖与 `android:sync` 脚本，清理 `.github/workflows/docker-build.yml`、`README.md`、`docs/AGENTS.md` 中的 Android 配置与说明。
+  - 清理前端 `App.tsx`、`Layout.tsx`、`BottomNav.tsx`、`Navigation.tsx`、`HomePage.tsx`、`NewSeasonPage.tsx`、`SettingsPage.tsx`、`DataManagementPage.tsx`、`f1Data.ts` 中的原生平台分支；保留移动端网页卡片样式并重命名为 `.mobile-surface`。
+- 网页首屏加载速度优化
+  - 根因：`server/routes/runtimeData.cjs` 每次请求 `/data/*_2026.json` 都同步等待 `raw.githubusercontent.com`（无超时、无冷却期），且前端 `season2026.ts` 同时阻塞等待 5 个 `ghproxy.net` 外网镜像请求；`f1Data.ts` 串行加载并把 SQLite DB 重复实例化两次。
+  - `server/routes/runtimeData.cjs` 改为 Stale-While-Revalidate：本地 `storage/*.json` 存在时立即返回，后台按 5 分钟 TTL + 4 秒超时异步刷新；仅本地缺失时同步拉取。
+  - `src/utils/f1-data/season2026.ts` 改为本地有效数据优先：远程镜像超过 300ms 预算不再阻塞首屏，转入后台静默更新缓存（硬超时 4s）。
+  - `src/utils/f1Data.ts` 并行化 `initSqlJs` / `getRemoteDbMeta` / `getCachedDb` 与 `ensureDatabase` / `loadPhotosIndex` / `loadSeason2026Data`，并复用已校验的 `SQL.Database` 实例避免二次解码。
+- 新赛季未登记车手全链路自动处理
+  - 根因：赛季中出现未在赛季初 `drivers_2026.json` 登记、也未手工配置到 `f1_substitutions_2026.json` 的车手（如 R19 Mexico #50 Ryo Hirakawa、R20–R22 #51 Rafael Câmara）时，`export_results_json.py` 直接输出空姓名/空 code。
+  - `collector/exporters/export_results_json.py` 新增 `parse_scraped_driver_name()` 与 `ensure_substitute_entry()`：对未登记车手按「`substitutes_2026` → 历史库（严格校对规范化姓名，防止 `HIR`/`CAM` 等 3 字母码撞上历史老车手）→ 抓取行姓名解析」自动补全身份、打上 `isSubstitute` + `actualCode` + `replaceReason: 'reserve'`，并自动登记更新 `substitutes_2026.json`。
+  - 前端 `useDynamic2026Data.ts` 增加 `raceResults` 兜底扫描；`NewSeasonPage.tsx`、`DriverDetail2026.tsx`、`useCombinedData.ts` 统一使用 `liveDrivers`（roster ∪ substitutes）；`RaceDetailPage.tsx` 补齐 `reserve` 标签映射。
+- 验证
+  - `npm run pipeline:sync:release`（66/66 数据完整性检查通过）、`python scripts/validate_2026_json_readiness.py`（22 站全部通过）、`python -m pytest collector/tests`（26/26 通过）。
+  - `npm test`（23 文件 / 121 用例全部通过）、`npm run build`、`npm run validate:team-totals`、`npm run validate:docker` 全部通过。
+
 ## 2026-09-25: v1.4.7 - 替补车手身份与车队归属修正（Round 12–14）
 - 成绩解析器
   - 根因：formula1.com 结果页改为服务端渲染的 HTML `<table>`，不再输出 `__NEXT_DATA__` 片段，重抓会得到 `$ span` 垃圾数据。

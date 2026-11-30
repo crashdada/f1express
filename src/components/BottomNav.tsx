@@ -1,10 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Home, Users, Shield, Calendar, Sparkles } from 'lucide-react';
-import { isAndroid } from '../utils/platform';
 
 const BottomNav = () => {
     const location = useLocation();
-    const isAndroidShell = isAndroid();
 
     const navItems = [
         { path: '/', icon: Home, label: '首页' },
@@ -17,8 +15,7 @@ const BottomNav = () => {
     return (
         <div className="md:hidden fixed inset-x-0 bottom-0 z-50 px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
             <div
-                className={`mx-auto flex max-w-md items-center justify-around gap-1 rounded-[30px] border border-border/80 px-2 py-2 backdrop-blur-2xl ${isAndroidShell ? 'android-bottom-dock' : 'glass-strong'
-                    }`}
+                className="mx-auto flex max-w-md items-center justify-around gap-1 rounded-[30px] border border-border/80 px-2 py-2 backdrop-blur-2xl glass-strong"
                 style={{ boxShadow: '0 20px 60px rgba(0, 0, 0, 0.18)' }}
             >
                 {navItems.map((item) => {

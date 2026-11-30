@@ -4,8 +4,6 @@ on:
   push:
     branches: [ "main" ]
     paths-ignore:
-      - 'android/**'
-      - '.github/workflows/android-build.yml'
       - 'AGENTS.md'
       - 'README.md'
       - 'docs/**'

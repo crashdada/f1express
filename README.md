@@ -65,12 +65,6 @@ npm run validate:team-totals
 npm run validate:docker
 ```
 
-Android 资源同步：
-
-```bash
-npm run android:sync
-```
-
 ## 数据同步
 
 日常同步：

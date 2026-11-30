@@ -19,33 +19,9 @@ const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 
 import { useF1Data } from './hooks/useF1Data';
 import { LoadingSpinner } from './components/Skeletons';
-import { useEffect } from 'react';
-import { StatusBar, Style } from '@capacitor/status-bar';
-import { useF1 } from './context/F1Context';
-import { isCapacitor } from './utils/platform';
 
 function AppContent() {
   const { loading, error } = useF1Data();
-  const { resolvedTheme } = useF1();
-
-  useEffect(() => {
-    if (!isCapacitor()) {
-      return;
-    }
-
-    const syncStatusBar = async () => {
-      try {
-        await StatusBar.setOverlaysWebView({ overlay: true });
-        await StatusBar.setStyle({
-          style: resolvedTheme === 'dark' ? Style.Dark : Style.Light,
-        });
-      } catch (err) {
-        console.warn('Status bar configuration failed', err);
-      }
-    };
-
-    void syncStatusBar();
-  }, [resolvedTheme]);
 
   if (loading) {
     return <LoadingSpinner />;
@@ -91,14 +67,11 @@ function AppContent() {
   );
 }
 
-import { AppUpdater } from './components/AppUpdater';
-
 function App() {
   return (
     <ErrorBoundary>
       <Router>
         <F1Provider>
-          <AppUpdater />
           <AppContent />
         </F1Provider>
       </Router>

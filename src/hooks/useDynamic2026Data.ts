@@ -54,7 +54,8 @@ interface DynamicDataState {
 
 function mergeRosters(
   drivers: IDriver2026[],
-  substitutes: ISubstituteDriver2026[]
+  substitutes: ISubstituteDriver2026[],
+  raceResults: IRaceRound2026[] = []
 ): IDriver2026[] {
   const byCode: Record<string, IDriver2026> = {};
   for (const driver of drivers) {
@@ -83,6 +84,34 @@ function mergeRosters(
       image: sub.image || '',
       role: 'Reserve',
     };
+  }
+  // Safety net: discover any mid-season driver appearing in race results even if
+  // substitutes_2026.json has not yet been updated.
+  for (const round of raceResults) {
+    const entries = [...(round.results || []), ...(round.sprintResults || [])];
+    for (const row of entries) {
+      const code = (row.actualCode || row.code || '').trim().toUpperCase();
+      if (!code || byCode[code]) {
+        continue;
+      }
+      if (!row.firstName && !row.lastName) {
+        continue;
+      }
+      byCode[code] = {
+        id: `sub-${code}`.toLowerCase(),
+        firstName: row.firstName || '',
+        lastName: row.lastName || '',
+        firstNameCn: row.firstNameCn || '',
+        lastNameCn: row.lastNameCn || '',
+        code,
+        number: row.number || 0,
+        team: row.team || '',
+        teamCn: row.teamCn || row.team || '',
+        country: '',
+        image: '',
+        role: 'Reserve',
+      };
+    }
   }
   return Object.values(byCode);
 }
@@ -120,7 +149,8 @@ export function useDynamic2026Data() {
           assetVersion
         ) as ITeam2026[];
         const substitutes = season2026Data.substitutes2026;
-        const liveDrivers = mergeRosters(drivers, substitutes);
+        const raceResults = season2026Data.results2026 as IRaceRound2026[];
+        const liveDrivers = mergeRosters(drivers, substitutes, raceResults);
 
         setData({
           schedule: decorateSeason2026Assets(
@@ -131,7 +161,7 @@ export function useDynamic2026Data() {
           teams,
           substitutes,
           liveDrivers,
-          raceResults: season2026Data.results2026 as IRaceRound2026[],
+          raceResults,
           loading: false,
           error: null,
         });

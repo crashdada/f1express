@@ -9,10 +9,11 @@ import { getDriverMatchKeys, matchesDriver, matchesTeam } from '../utils/entityM
 
 const DriverDetail2026 = () => {
     const { id } = useParams<{ id: string }>();
-    const { drivers, teams, raceResults: allRaceResults, loading } = useDynamic2026Data();
+    const { drivers, liveDrivers: mergedLiveDrivers, teams, raceResults: allRaceResults, loading } = useDynamic2026Data();
+    const liveDrivers = mergedLiveDrivers ?? drivers ?? [];
     const driver = useMemo(
-        () => drivers.find((item: IDriver2026) => item.id === id) || null,
-        [drivers, id]
+        () => liveDrivers.find((item: IDriver2026) => item.id === id) || null,
+        [liveDrivers, id]
     );
     const team = useMemo(() => {
         if (!driver) {

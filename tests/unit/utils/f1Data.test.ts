@@ -265,12 +265,9 @@ describe('f1Data utils', () => {
       expect(fetchCalls.some((url) => url.includes('/f1.db') && !url.includes('/data/f1.db'))).toBe(false);
     });
 
-    it('should prefer /f1.db on native platform', async () => {
+    it('should prefer /f1.db on non-localhost host', async () => {
       const { loadF1Data } = await loadF1DataModule();
       (window as any).initSqlJs = createSqlJsMock({ root: true });
-      (window as any).Capacitor = {
-        isNativePlatform: () => true,
-      };
       vi.stubGlobal('location', { hostname: 'app.local' });
 
       await loadF1Data();
@@ -283,9 +280,6 @@ describe('f1Data utils', () => {
     it('should fall back to the alternate database when the first one is incompatible', async () => {
       const { loadF1Data } = await loadF1DataModule();
       (window as any).initSqlJs = createSqlJsMock({ root: false, data: true });
-      (window as any).Capacitor = {
-        isNativePlatform: () => true,
-      };
       vi.stubGlobal('location', { hostname: 'app.local' });
 
       await loadF1Data();

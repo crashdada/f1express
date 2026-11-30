@@ -7819,18 +7819,21 @@
       },
       {
         "pos": 10,
-        "firstName": "",
-        "lastName": "",
+        "firstName": "Ryo",
+        "lastName": "Hirakawa",
         "firstNameCn": "",
         "lastNameCn": "",
-        "code": "",
+        "code": "HIR",
         "number": 50,
         "team": "Haas",
         "teamCn": "哈斯",
         "points": 1,
         "status": "Finished",
         "laps": "71",
-        "time": "+25.373s"
+        "time": "+25.373s",
+        "actualCode": "HIR",
+        "replaceReason": "reserve",
+        "isSubstitute": true
       },
       {
         "pos": 11,
@@ -8360,18 +8363,21 @@
       },
       {
         "pos": 20,
-        "firstName": "",
-        "lastName": "",
+        "firstName": "Rafael",
+        "lastName": "Câmara",
         "firstNameCn": "",
         "lastNameCn": "",
-        "code": "",
+        "code": "CAM",
         "number": 51,
         "team": "Haas",
         "teamCn": "哈斯",
         "points": 0,
         "status": "Finished",
         "laps": "69",
-        "time": "+2 laps"
+        "time": "+2 laps",
+        "actualCode": "CAM",
+        "replaceReason": "reserve",
+        "isSubstitute": true
       },
       {
         "pos": null,
@@ -8691,18 +8697,21 @@
       },
       {
         "pos": 16,
-        "firstName": "",
-        "lastName": "",
+        "firstName": "Rafael",
+        "lastName": "Câmara",
         "firstNameCn": "",
         "lastNameCn": "",
-        "code": "",
+        "code": "CAM",
         "number": 51,
         "team": "Haas",
         "teamCn": "哈斯",
         "points": 0,
         "status": "Finished",
         "laps": "50",
-        "time": "+47.814s"
+        "time": "+47.814s",
+        "actualCode": "CAM",
+        "replaceReason": "reserve",
+        "isSubstitute": true
       },
       {
         "pos": 17,
@@ -9082,18 +9091,21 @@
       },
       {
         "pos": 16,
-        "firstName": "",
-        "lastName": "",
+        "firstName": "Rafael",
+        "lastName": "Câmara",
         "firstNameCn": "",
         "lastNameCn": "",
-        "code": "",
+        "code": "CAM",
         "number": 51,
         "team": "Haas",
         "teamCn": "哈斯",
         "points": 0,
         "status": "Finished",
         "laps": "56",
-        "time": "+1 lap"
+        "time": "+1 lap",
+        "actualCode": "CAM",
+        "replaceReason": "reserve",
+        "isSubstitute": true
       },
       {
         "pos": 17,

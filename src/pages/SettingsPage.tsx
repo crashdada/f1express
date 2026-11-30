@@ -1,18 +1,9 @@
-import { useState } from 'react';
-import { Moon, Sun, Monitor, Info, Smartphone, ChevronRight, Download, RefreshCw, CheckCircle2, AlertCircle, Palette, ShieldCheck } from 'lucide-react';
+import { Moon, Sun, Monitor, Info, Globe, Palette, ShieldCheck } from 'lucide-react';
 import { useF1 } from '../context/F1Context';
 import F1Logo from '../components/F1Logo';
-import { checkForUpdates, getApkDownloadUrl } from '../components/AppUpdater';
-import { getPlatform, isAndroid, isCapacitor } from '../utils/platform';
-
-type UpdateCheckStatus = 'idle' | 'checking' | 'up-to-date' | 'has-update' | 'error';
 
 const SettingsPage = () => {
     const { state, dispatch } = useF1();
-    const isAndroidShell = isAndroid();
-    const [updateStatus, setUpdateStatus] = useState<UpdateCheckStatus>('idle');
-    const [updateMsg, setUpdateMsg] = useState('');
-    const [downloadUrl, setDownloadUrl] = useState('');
 
     const themeOptions = [
         {
@@ -48,40 +39,12 @@ const SettingsPage = () => {
         dispatch({ type: 'SET_THEME', payload: newTheme });
     };
 
-    const handleCheckUpdate = async () => {
-        setUpdateStatus('checking');
-        setUpdateMsg('正在检查最新版本...');
-        setDownloadUrl('');
-
-        const result = await checkForUpdates();
-
-        if (result.error) {
-            setUpdateStatus('error');
-            setUpdateMsg(`检查失败：${result.error}`);
-            return;
-        }
-
-        if (result.hasUpdate && result.release) {
-            setUpdateStatus('has-update');
-            setUpdateMsg(`发现新版本 ${result.release.tag_name}（当前 v${result.currentVersion}）`);
-            setDownloadUrl(getApkDownloadUrl(result.release));
-        } else {
-            setUpdateStatus('up-to-date');
-            setUpdateMsg(`当前已是最新版本 v${result.currentVersion}`);
-        }
-    };
-
-    const handleDownload = () => {
-        if (downloadUrl) {
-            window.open(downloadUrl, '_system');
-        }
-    };
+    const currentVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'Unknown';
 
     return (
         <div className="min-h-screen px-4 pb-24 pt-4 bg-bg-primary text-primary animate-fade-in">
             <div className="max-w-md mx-auto relative pt-2">
-                <section className={`relative overflow-hidden rounded-[32px] px-5 pb-6 pt-5 text-white shadow-2xl ${isAndroidShell ? 'android-hero-card' : 'bg-slate-900'
-                    }`}>
+                <section className="relative overflow-hidden rounded-[32px] px-5 pb-6 pt-5 text-white shadow-2xl bg-slate-900">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.16),transparent_24%),linear-gradient(145deg,rgba(225,6,0,0.95),rgba(12,17,29,0.92)_54%,rgba(8,12,22,1))]" />
                     <div className="absolute -right-10 top-12 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
                     <div className="relative z-10">
@@ -95,14 +58,14 @@ const SettingsPage = () => {
                             <div className="rounded-[24px] border border-white/10 bg-white/10 p-4 backdrop-blur-xl">
                                 <div className="text-[11px] uppercase tracking-[0.24em] text-white/65">Version</div>
                                 <div className="mt-2 text-2xl font-black font-orbitron">
-                                    v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'Unknown'}
+                                    v{currentVersion}
                                 </div>
                                 <div className="mt-1 text-xs text-white/75">当前安装版本</div>
                             </div>
                             <div className="rounded-[24px] border border-white/10 bg-black/15 p-4 backdrop-blur-xl">
                                 <div className="text-[11px] uppercase tracking-[0.24em] text-white/65">Platform</div>
                                 <div className="mt-2 text-2xl font-black capitalize">
-                                    {isCapacitor() ? getPlatform() : 'web'}
+                                    web
                                 </div>
                                 <div className="mt-1 text-xs text-white/75">当前运行环境</div>
                             </div>
@@ -111,7 +74,7 @@ const SettingsPage = () => {
                 </section>
 
                 <div className="mt-5 space-y-5">
-                    <section className="android-surface rounded-[28px] p-4">
+                    <section className="mobile-surface rounded-[28px] p-4">
                         <div className="mb-4 flex items-center gap-3">
                             <div className="rounded-2xl bg-f1-red/10 p-3 text-f1-red">
                                 <Palette size={18} />
@@ -123,103 +86,29 @@ const SettingsPage = () => {
                         <div className="space-y-3">
                             {themeOptions.map((option) => {
                                 const Icon = option.icon;
-                                const isSelected = option.active;
-
                                 return (
                                     <button
                                         key={option.key}
                                         onClick={() => handleThemeChange(option.key)}
-                                        className={`w-full rounded-[24px] border p-4 text-left transition-all duration-300 ${isSelected
-                                            ? 'border-f1-red/25 bg-f1-red/6 shadow-[0_16px_30px_rgba(225,6,0,0.08)]'
-                                            : 'border-border/80 bg-bg-secondary/55 hover:bg-bg-secondary'
+                                        className={`flex w-full items-center justify-between rounded-[24px] border p-4 text-left transition-all ${option.active
+                                            ? `${option.ring} bg-bg-secondary/90 shadow-lg`
+                                            : 'border-border/80 bg-bg-secondary/45 hover:bg-bg-secondary/80'
                                             }`}
                                     >
-                                        <div className="flex items-center justify-between gap-4">
-                                            <div className="flex items-center gap-3">
-                                                <div className={`rounded-2xl p-3 ${isSelected ? 'bg-f1-red/10' : 'bg-primary/6'} ${option.accent}`}>
-                                                    <Icon size={18} />
-                                                </div>
-                                                <div className="font-semibold text-primary">{option.label}</div>
+                                        <div className="flex items-center gap-3">
+                                            <div className="rounded-2xl bg-primary/6 p-3">
+                                                <Icon size={18} className={option.accent} />
                                             </div>
-                                            <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${isSelected ? option.ring : 'border-border'}`}>
-                                                {isSelected && <div className={`h-2.5 w-2.5 rounded-full ${option.dot}`} />}
-                                                {!isSelected && option.key === 'system' && <ChevronRight size={14} className="text-muted" />}
-                                            </div>
+                                            <span className="font-semibold text-primary">{option.label}</span>
                                         </div>
+                                        <div className={`h-3 w-3 rounded-full transition-opacity ${option.dot} ${option.active ? 'opacity-100' : 'opacity-20'}`} />
                                     </button>
                                 );
                             })}
                         </div>
                     </section>
 
-                    <section className="android-surface rounded-[28px] p-4">
-                        <div className="mb-4 flex items-center gap-3">
-                            <div className="rounded-2xl bg-f1-red/10 p-3 text-f1-red">
-                                <Download size={18} />
-                            </div>
-                            <div>
-                                <h2 className="text-lg font-bold text-primary">版本与更新</h2>
-                            </div>
-                        </div>
-
-                        <div className="rounded-[24px] border border-border/80 bg-bg-secondary/55 p-4">
-                            <button
-                                onClick={handleCheckUpdate}
-                                disabled={updateStatus === 'checking'}
-                                className="flex w-full items-center justify-between gap-4 text-left disabled:opacity-60"
-                            >
-                                <div className="flex items-center gap-3">
-                                    <div className="rounded-2xl bg-primary/6 p-3">
-                                        {updateStatus === 'checking' ? (
-                                            <RefreshCw size={18} className="text-f1-red animate-spin" />
-                                        ) : updateStatus === 'up-to-date' ? (
-                                            <CheckCircle2 size={18} className="text-emerald-500" />
-                                        ) : updateStatus === 'has-update' ? (
-                                            <Download size={18} className="text-accent-blue" />
-                                        ) : updateStatus === 'error' ? (
-                                            <AlertCircle size={18} className="text-red-500" />
-                                        ) : (
-                                            <Download size={18} className="text-secondary" />
-                                        )}
-                                    </div>
-                                    <div>
-                                        <div className="font-semibold text-primary">
-                                            {updateStatus === 'checking' ? '正在检查最新版本...' : '检查更新'}
-                                        </div>
-                                        <div className="mt-1 text-sm text-secondary">
-                                            当前版本 v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'Unknown'}
-                                        </div>
-                                    </div>
-                                </div>
-                                {updateStatus === 'idle' && <ChevronRight size={18} className="text-muted" />}
-                            </button>
-
-                            {updateMsg && (
-                                <div className={`mt-4 rounded-2xl border px-4 py-3 text-sm font-medium ${updateStatus === 'up-to-date'
-                                    ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-500'
-                                    : updateStatus === 'has-update'
-                                        ? 'border-accent-blue/20 bg-blue-500/10 text-accent-blue'
-                                        : updateStatus === 'error'
-                                            ? 'border-red-500/20 bg-red-500/10 text-red-500'
-                                            : 'border-border bg-bg-primary/40 text-secondary'
-                                    }`}>
-                                    {updateMsg}
-                                </div>
-                            )}
-
-                            {updateStatus === 'has-update' && downloadUrl && (
-                                <button
-                                    onClick={handleDownload}
-                                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-f1-red py-3.5 font-bold text-white shadow-lg shadow-f1-red/20 transition-colors hover:bg-red-700 active:scale-95"
-                                >
-                                    <Download size={16} />
-                                    下载新版本 APK
-                                </button>
-                            )}
-                        </div>
-                    </section>
-
-                    <section className="android-surface rounded-[28px] p-4">
+                    <section className="mobile-surface rounded-[28px] p-4">
                         <div className="mb-4 flex items-center gap-3">
                             <div className="rounded-2xl bg-f1-red/10 p-3 text-f1-red">
                                 <ShieldCheck size={18} />
@@ -236,17 +125,17 @@ const SettingsPage = () => {
                                     <span className="text-sm text-secondary">当前版本</span>
                                 </div>
                                 <div className="mt-3 text-2xl font-black font-orbitron text-primary">
-                                    v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'Unknown'}
+                                    v{currentVersion}
                                 </div>
                             </div>
 
                             <div className="rounded-[24px] border border-border/80 bg-bg-secondary/55 p-4">
                                 <div className="flex items-center gap-3">
-                                    <Smartphone size={18} className="text-secondary" />
+                                    <Globe size={18} className="text-secondary" />
                                     <span className="text-sm text-secondary">运行平台</span>
                                 </div>
                                 <div className="mt-3 text-2xl font-black capitalize text-primary">
-                                    {isCapacitor() ? getPlatform() : 'Web Browser'}
+                                    Web Browser
                                 </div>
                             </div>
                         </div>
