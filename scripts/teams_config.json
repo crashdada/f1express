@@ -509,5 +509,19 @@
         "nameCn": "Kuzma",
         "color": "",
         "isHidden": true
+    },
+    {
+        "slug": "audi",
+        "name": "Audi",
+        "nameCn": "奥迪",
+        "color": "#f50537",
+        "isHidden": false
+    },
+    {
+        "slug": "cadillac",
+        "name": "Cadillac",
+        "nameCn": "凯迪拉克",
+        "color": "#ffce00",
+        "isHidden": false
     }
 ]

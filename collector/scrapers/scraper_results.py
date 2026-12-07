@@ -108,15 +108,38 @@ def extract_event_id(url: str):
     return int(match.group(1)) if match else None
 
 
+SLUG_URL_ALIASES = {
+    "united-arab-emirates": "abu-dhabi",
+}
+
+
+def resolve_race_result_url(race, race_urls, base_url, season):
+    """Resolve the official formula1.com race-result URL for a schedule entry."""
+    slug = str(race.get("slug") or "").strip()
+    if race_urls:
+        if slug in race_urls:
+            return race_urls[slug]
+
+        alias = SLUG_URL_ALIASES.get(slug)
+        if alias and alias in race_urls:
+            return race_urls[alias]
+
+        gp_name = str(race.get("gpName") or "").strip()
+        gp_slug = re.sub(r"\s+grand\s+prix$", "", gp_name, flags=re.IGNORECASE)
+        gp_slug = re.sub(r"[^a-z0-9]+", "-", gp_slug.lower()).strip("-")
+        if gp_slug and gp_slug in race_urls:
+            return race_urls[gp_slug]
+
+    return f"{base_url}/en/results/{season}/races/{slug}/race-result"
+
+
 def scrape_race_results(collector, race, race_urls=None):
     slug = race.get("slug", "")
     country = race.get("country", race.get("location", "unknown"))
     round_text = race.get("round", "")
 
-    if race_urls and slug in race_urls:
-        result_url = race_urls[slug]
-    else:
-        result_url = f"{collector.base_url}/en/results/{collector.season}/races/{slug}/race-result"
+    result_url = resolve_race_result_url(race, race_urls, collector.base_url, collector.season)
+    if not (race_urls and result_url in race_urls.values()):
         print(f"   [fallback] 未在列表中找到 {slug}，使用回退 URL")
 
     print(f"\n采集: {country} ({round_text})")
@@ -196,10 +219,13 @@ def save_results(data, race, season):
 
 
 def main():
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.season_loader import get_current_season
     parser = argparse.ArgumentParser(description="F1 赛后结果采集")
     parser.add_argument("--force", action="store_true", help="强制采集最近一场")
     parser.add_argument("--round", type=int, help="采集指定轮次")
-    parser.add_argument("--season", type=int, default=datetime.datetime.now().year, help="指定赛季")
+    parser.add_argument("--season", type=int, default=get_current_season(), help="指定赛季")
     args = parser.parse_args()
 
     print("=" * 50)

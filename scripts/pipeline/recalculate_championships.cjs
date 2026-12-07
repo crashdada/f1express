@@ -100,6 +100,7 @@ const scoringRules = {
     2023: { positions: 10, points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], bestResults: 'all' },
     2024: { positions: 10, points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], bestResults: 'all' },
     2025: { positions: 10, points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], bestResults: 'all' },
+    2026: { positions: 10, points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], bestResults: 'all' },
 };
 
 // Constructors' Championship (WCC) rules are not identical to Drivers' Championship (WDC):
@@ -177,6 +178,7 @@ const constructorScoringRules = {
     2023: { positions: 10, points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], bestResults: 'all' },
     2024: { positions: 10, points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], bestResults: 'all' },
     2025: { positions: 10, points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], bestResults: 'all' },
+    2026: { positions: 10, points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], bestResults: 'all' },
 };
 
 function getPointsForPosition(position, season) {

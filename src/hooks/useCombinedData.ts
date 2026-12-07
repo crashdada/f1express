@@ -3,6 +3,7 @@ import { useF1 } from '../context/F1Context';
 import { useDynamic2026Data, IRaceRound2026 } from './useDynamic2026Data';
 import { Driver, Team } from '../types';
 import { getDriverMatchKeys, getTeamMatchKeys } from '../utils/entityMappings';
+import { CURRENT_LIVE_SEASON } from '../utils/f1-data/constants';
 
 type TeamWithActive = Team & { isActive2026?: boolean };
 type DriverWithActive = Driver & { isActive2026?: boolean };
@@ -181,12 +182,23 @@ export function useCombinedData() {
     [liveTeams]
   );
 
+  // Once the live season is archived into SQLite (present in state.raceInfo), avoid double-counting
+  // live JSON totals on top of historical DB totals.
+  const isLiveSeasonArchivedInDb = useMemo(
+    () => (state.raceInfo || []).some((race) => race.season === CURRENT_LIVE_SEASON),
+    [state.raceInfo]
+  );
+  const effectiveLiveResults = useMemo(
+    () => (isLiveSeasonArchivedInDb ? [] : liveResults),
+    [isLiveSeasonArchivedInDb, liveResults]
+  );
+
   const combinedTeams = useMemo(() => {
     // Teams page follows the product ranking rule, not the validator-only DB rule:
     // - validation scripts compare historical DB aggregates in team_season_stats
     // - runtime standings show historical totals overlaid with the current 2026 live season
     // Example: Ferrari = 11521 (DB historical total) + 67 (2026 live race/sprint points) = 11588.
-    const liveTeamStatsMap = buildLiveTeamStatsMap(liveResults);
+    const liveTeamStatsMap = buildLiveTeamStatsMap(effectiveLiveResults);
 
     const mergedTeams = state.teams.map((team) => {
       const teamKeys = getTeamMatchKeys(team.name, team.nameCn, team.fullName);
@@ -238,10 +250,10 @@ export function useCombinedData() {
     });
 
     return [...mergedTeams, ...liveOnlyTeams].sort((a, b) => (b.points || 0) - (a.points || 0));
-  }, [liveResults, liveTeams, state.teams]);
+  }, [effectiveLiveResults, liveTeams, state.teams]);
 
   const combinedDrivers = useMemo(() => {
-    const liveDriverStatsMap = buildLiveDriverStatsMap(liveResults);
+    const liveDriverStatsMap = buildLiveDriverStatsMap(effectiveLiveResults);
 
     const mergedDrivers = state.drivers
       .map((driver) => {
@@ -301,7 +313,7 @@ export function useCombinedData() {
 
     return [...mergedDrivers, ...liveOnlyDrivers]
       .sort((a, b) => (b.points || 0) - (a.points || 0));
-  }, [activeDriverKeys, liveDrivers, liveResults, liveTeams, state.drivers]);
+  }, [activeDriverKeys, effectiveLiveResults, liveDrivers, liveTeams, state.drivers]);
 
   return {
     combinedTeams,

@@ -7,9 +7,22 @@ import datetime
 import os
 from pathlib import Path
 
+def load_configured_season(default=None):
+    season_cfg = Path(__file__).resolve().parent.parent / "config" / "season.json"
+    if season_cfg.exists():
+        try:
+            data = json.loads(season_cfg.read_text(encoding="utf-8"))
+            value = int(data.get("currentSeason", 0))
+            if value >= 2026:
+                return value
+        except Exception:
+            pass
+    return default or datetime.datetime.now().year
+
+
 class F1DataCollector:
     def __init__(self, season=None):
-        self.season = season or datetime.datetime.now().year
+        self.season = season or load_configured_season()
         self.base_url = "https://www.formula1.com"
         self.headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
@@ -48,7 +61,19 @@ class F1DataCollector:
             "las-vegas": {"country": "USA", "location": "Las Vegas", "gp": "Las Vegas Grand Prix", "flag": "USA.svg"},
             "qatar": {"country": "QATAR", "location": "Lusail", "gp": "Qatar Grand Prix", "flag": "Qatar.svg"},
             "united-arab-emirates": {"country": "UAE", "location": "Yas Marina", "gp": "Abu Dhabi Grand Prix", "file_slug": "abu-dhabi", "flag": "UAE.svg"},
+            "saudi-arabia": {"country": "SAUDI ARABIA", "location": "Jeddah", "gp": "Saudi Arabian Grand Prix", "flag": "Saudi_Arabia.svg"},
+            "portugal": {"country": "PORTUGAL", "location": "Portimao", "gp": "Portuguese Grand Prix", "flag": "Portugal.svg"},
+            "turkey": {"country": "TURKEY", "location": "Istanbul", "gp": "Turkish Grand Prix", "flag": "Turkey.svg"},
         }
+
+        if int(self.season) != 2026:
+            # 非 2026 赛季，巴林大奖赛回归标准 Sakhir 赛道
+            self.SEASON_2026_CONFIG["bahrain"] = {
+                "country": "BAHRAIN",
+                "location": "Sakhir",
+                "gp": "Bahrain Grand Prix",
+                "flag": "Bahrain.svg",
+            }
 
         # 被官方取消的分站轮次（2026 为空；保留钩子供未来赛季使用）
         self.CANCELLED_ROUNDS: set[int] = set()
@@ -263,10 +288,10 @@ class F1DataCollector:
         if not match:
             return None
         public_id = match.group(1)
-        prefix = 'common/f1/2026/track/2026track'
-        if not public_id.startswith(prefix):
+        m = re.match(r'^common/f1/\d{4}/track/\d{4}track(.+)$', public_id)
+        if not m:
             return None
-        slug = public_id[len(prefix):]
+        slug = m.group(1)
         for suffix in ('blackoutline', 'detailed'):
             if slug.endswith(suffix):
                 slug = slug[: -len(suffix)]
@@ -504,7 +529,11 @@ class F1DataCollector:
             return None
 
 if __name__ == "__main__":
-    collector = F1DataCollector()
+    import argparse
+    parser = argparse.ArgumentParser(description="F1 Schedule Collector")
+    parser.add_argument("--season", type=int, default=None, help="Season year")
+    args = parser.parse_args()
+    collector = F1DataCollector(season=args.season)
     print(f"Starting F1 Data Collector for Season {collector.season}...")
     
     # 使用绝对路径，避免依赖调用时的当前工作目录

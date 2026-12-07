@@ -4,6 +4,7 @@ import { useMemo, useState, useCallback } from 'react';
 import { translateCountry, GP_TRANSLATIONS } from '../utils/translations';
 import F1Logo from '../components/F1Logo';
 import { useDynamic2026Data } from '../hooks/useDynamic2026Data';
+import { CURRENT_LIVE_SEASON } from '../utils/f1-data/constants';
 import { getTeamDisplayName } from '../utils/f1Data';
 
 type TabType = 'schedule' | 'drivers' | 'teams' | 'standings';
@@ -360,7 +361,7 @@ const NewSeasonPage = () => {
               <div className="p-2 flex items-center justify-center rounded-[22px] border border-white/10 bg-black/5 dark:bg-white/5 md:border-0 md:bg-transparent">
                 <F1Logo className="w-14 md:w-20 h-8" />
               </div>
-              2026
+              {CURRENT_LIVE_SEASON}
             </h1>
             <div className="mt-5 grid grid-cols-3 gap-3 md:hidden">
               <div className="rounded-[22px] border border-border/70 bg-bg-secondary/55 p-3 text-left">
@@ -659,7 +660,7 @@ const NewSeasonPage = () => {
                 <div className="glass rounded-[2rem] md:rounded-3xl border border-border p-5 md:p-6 lg:col-span-2">
                   <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div>
-                      <p className="text-xs font-black uppercase tracking-[0.3em] text-secondary mb-2">2026 Standings</p>
+                      <p className="text-xs font-black uppercase tracking-[0.3em] text-secondary mb-2">{CURRENT_LIVE_SEASON} Standings</p>
                       <h2 className="text-3xl font-black font-orbitron italic text-primary tracking-tight">积分榜</h2>
                       <p className="text-secondary mt-2">已完成 {completedRounds} 站，实时汇总正赛与冲刺积分。</p>
                     </div>

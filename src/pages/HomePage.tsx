@@ -9,6 +9,7 @@ import F1Logo from '../components/F1Logo';
 import RaceCountdown from '../components/RaceCountdown';
 
 import { useCombinedData } from '../hooks/useCombinedData';
+import { CURRENT_LIVE_SEASON } from '../utils/f1-data/constants';
 
 const HomePage = () => {
   const { state } = useF1();
@@ -21,7 +22,7 @@ const HomePage = () => {
   const mobileTopTeams = topTeams.slice(0, 3);
 
   const quickLinks = [
-    { to: '/new-season', label: '2026 赛季', meta: '阵容与赛历', icon: Sparkles },
+    { to: '/new-season', label: `${CURRENT_LIVE_SEASON} 赛季`, meta: '阵容与赛历', icon: Sparkles },
     { to: '/races', label: '比赛周末', meta: '时间与分站', icon: Calendar },
     { to: '/analytics', label: '数据页', meta: '趋势与统计', icon: Radio },
   ];

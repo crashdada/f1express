@@ -2,6 +2,19 @@
 
 记录 `f1express` 的主要版本变更、架构调整与发布说明。
 
+## 2026-12-07: v1.6.0 - 补齐 R23 阿布扎比与全自动赛季归档、跨年切换及阵容同步
+- R23 阿布扎比采集修复与补抓
+  - 根因：`schedule_2026.json` 中阿布扎比 slug 为 `united-arab-emirates`，而官网 results URL 使用 `abu-dhabi`（`raceId=1302`），导致精确匹配失败回退 404。
+  - `collector/scrapers/scraper_results.py` 新增 `resolve_race_result_url()`（支持 slug 别名映射与 `gpName` 派生 slug 自动匹配），补抓 R23 正赛 22 名与排位赛 Top 3，`results_2026.json` 完整覆盖 23 站。
+- 赛后 7 天自动归档 + 自动切换新赛季（2026 → 2027）
+  - 新增单一赛季配置 `collector/config/season.json` 与 `collector/config/season_loader.py`，采集端、服务端（`runtimeData.cjs` 正则放行）、构建端（`vite.config.js` 注入 `__LIVE_SEASON__`）与前端全面去 2026 硬编码。
+  - 新增 `scripts/archive_season.py`：赛后满 7 天（`2026-12-13`）且 23 站齐全校验通过后，幂等合并 2026 赛果/排位/冲刺/元数据进 `storage/csv/*.csv` 并重建 `storage/f1.db`；前端（`processors.ts`、`useCombinedData.ts`）与后端/校验（`calculate_team_stats.py`、`validate_team_totals.cjs`）均增加防双算保护；补齐 `team_names.csv`（`Red Bull`、`Haas`）与 `teams_config.json`（`Audi`、`Cadillac`）。
+  - 新增 `scripts/rollover_season.py` 与 `.github/workflows/season-archive.yml`：7 天归档后自动抓取 `formula1.com/en/racing/2027`（24 站）及赛道素材、初始化 2027 基线并将 `season.json` 推进为 `2027`，重建并自动提交推送。
+- 官网车手/车队阵容与官方素材自动同步
+  - 新增 `collector/scrapers/sync_live_rosters.py` 与 `.github/workflows/roster-sync.yml`：每周二、五自动检测 `formula1.com/en/drivers` 与 `/en/teams` 的 CDN 年份；官网一旦上线目标赛季（如 2027）新阵容/定妆照/赛车图即自动同步、保留已有中文译名与车号、下载新素材并构建推送。
+- 验证
+  - `pytest`（31/31）、`npm test`（23 文件 / 121 用例）、`validate_2026_json_readiness.py`（23 站）、`npm run build`、`npm run validate:team-totals`、`npm run validate:docker` 全部通过。
+
 ## 2026-11-30: v1.5.0 - 移除 Android 支持、优化网页首屏速度与未登记车手自动识别
 - 移除 Android / Capacitor 支持
   - 删除 `android/` 工程目录、`.github/workflows/android-build.yml`、`capacitor.config.ts`、`scripts/sync_android_assets.cjs`、`src/utils/platform.ts`、`src/components/AppUpdater.tsx` 及对应单测。

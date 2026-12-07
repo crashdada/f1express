@@ -5,13 +5,11 @@ const { STORAGE_ROOT } = require('../config.cjs');
 
 const router = express.Router();
 
-const RUNTIME_DATA_FILES = new Set([
-  'schedule_2026.json',
-  'results_2026.json',
-  'drivers_2026.json',
-  'teams_2026.json',
-  'substitutes_2026.json',
-]);
+const RUNTIME_DATA_PATTERN = /^(season\.json|(schedule|results|drivers|teams|substitutes)_20\d{2}\.json)$/;
+
+function isRuntimeDataFile(filename) {
+  return RUNTIME_DATA_PATTERN.test(String(filename || ''));
+}
 
 const DEFAULT_REMOTE_DATA_BASE_URL = 'https://raw.githubusercontent.com/crashdada/f1express/main/storage';
 const DEFAULT_REFRESH_TTL_MS = 5 * 60 * 1000;
@@ -133,7 +131,7 @@ function resetRuntimeDataState() {
 router.get('/:filename', async (req, res, next) => {
   const { filename } = req.params;
 
-  if (!RUNTIME_DATA_FILES.has(filename)) {
+  if (!isRuntimeDataFile(filename)) {
     return next();
   }
 

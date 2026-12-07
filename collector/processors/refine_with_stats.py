@@ -7,11 +7,13 @@ from pathlib import Path
 
 # Import central config
 sys.path.append(str(Path(__file__).resolve().parent.parent.parent / "scripts"))
+sys.path.append(str(Path(__file__).resolve().parent.parent))
 from f1_config import get_path, ensure_dirs
+from config.season_loader import get_current_season
 
 # 路径配置
 DB_PATH = str(get_path('db'))
-season = datetime.datetime.now().year
+season = get_current_season()
 SCRAPER_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scraper_drivers.py')
 
 # 获取 JSON 路径

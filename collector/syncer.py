@@ -374,13 +374,14 @@ def run_scraper():
 
 
 def main():
+    from config.season_loader import get_current_season
     parser = argparse.ArgumentParser(description='F1 数据同步工具')
     parser.add_argument('--schedule', action='store_true', help='仅同步赛程')
     parser.add_argument('--db', action='store_true', help='同步 f1.db')
     parser.add_argument('--assets', action='store_true', help='仅同步 assets 资源')
     parser.add_argument('--all', action='store_true', help='JSON + DB + Assets 全部同步')
     parser.add_argument('--scrape', action='store_true', help='先采集再同步')
-    parser.add_argument('--season', type=int, default=datetime.now().year, help='指定同步的赛季年份')
+    parser.add_argument('--season', type=int, default=get_current_season(), help='指定同步的赛季年份')
     args = parser.parse_args()
 
     json_files = get_json_files(args.season)

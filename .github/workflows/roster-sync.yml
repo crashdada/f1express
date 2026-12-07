@@ -1,0 +1,98 @@
+name: F1 Roster & Media Auto-Sync
+
+on:
+  schedule:
+    # 每周二、五 UTC 02:00 (北京时间 10:00) 检查一次官网车手/车队阵容与官方素材；
+    # 官网尚未发布目标赛季阵容时秒级跳过；一旦官网更新（如 2027 阵容/定妆照/赛车图上线）自动同步提交。
+    - cron: '0 2 * * 2,5'
+  workflow_dispatch:
+    inputs:
+      season:
+        description: 'Target season year (leave empty to read collector/config/season.json)'
+        required: false
+        default: ''
+      force:
+        description: 'Force sync even if CDN year is older'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync-rosters:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: 0
+    steps:
+      - name: Checkout f1express
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT || github.token }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r collector/requirements.txt
+
+      - name: Check official formula1.com drivers & teams pages
+        id: sync
+        run: |
+          SEASON="${{ github.event.inputs.season }}"
+          if [ -z "$SEASON" ]; then
+            SEASON=$(python -c "import json; print(json.load(open('collector/config/season.json'))['currentSeason'])")
+          fi
+          echo "season=$SEASON" >> "$GITHUB_OUTPUT"
+
+          FORCE_FLAG=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+
+          OUTPUT=$(python collector/scrapers/sync_live_rosters.py --season "$SEASON" $FORCE_FLAG)
+          echo "$OUTPUT"
+          if echo "$OUTPUT" | grep -q "status=updated"; then
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Refine stats, sync storage, and rebuild dist
+        if: steps.sync.outputs.updated == 'true'
+        run: |
+          SEASON="${{ steps.sync.outputs.season }}"
+          python collector/syncer.py --season "$SEASON" --all
+          python collector/processors/refine_with_stats.py
+
+      - name: Set up Node.js & rebuild dist when roster changed
+        if: steps.sync.outputs.updated == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build, validate, and push if changed
+        if: steps.sync.outputs.updated == 'true'
+        run: |
+          SEASON="${{ steps.sync.outputs.season }}"
+          if git status --porcelain collector/data/ storage/ | grep -q .; then
+            npm ci
+            npm run build
+            npm run validate:team-totals
+            npm run validate:docker
+            git config --global user.name "GitHub Action"
+            git config --global user.email "action@github.com"
+            git add collector/data/*.json storage/*.json storage/photos/ dist/
+            if ! git diff --staged --quiet; then
+              git commit -m "Auto-update ${SEASON} F1 rosters & media $(date -u +'%Y-%m-%d')"
+              git push origin main
+            fi
+          else
+            echo "Rosters unchanged after sync."
+          fi

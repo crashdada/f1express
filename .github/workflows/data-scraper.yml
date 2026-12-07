@@ -41,16 +41,18 @@ jobs:
 
       - name: Run Scraper
         run: |
+          SEASON=$(python -c "import json; print(json.load(open('collector/config/season.json'))['currentSeason'])")
+          echo "Active live season: $SEASON"
           # 运行赛果采集
           if [ "${{ github.event.inputs.force_results }}" = "true" ]; then
-            python collector/scrapers/scraper_results.py --force
+            python collector/scrapers/scraper_results.py --season "$SEASON" --force
           else
-            python collector/scrapers/scraper_results.py
+            python collector/scrapers/scraper_results.py --season "$SEASON"
           fi
           
           # 导出 JSON 并同步到当前运行时数据目录
           python collector/exporters/export_results_json.py
-          python collector/syncer.py --all
+          python collector/syncer.py --season "$SEASON" --all
 
       - name: Commit and Push changes
         run: |

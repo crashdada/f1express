@@ -10,6 +10,29 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const storagePath = path.resolve(__dirname, 'storage');
 
+function getConfiguredLiveSeason() {
+  const candidates = [
+    path.resolve(__dirname, 'collector', 'config', 'season.json'),
+    path.join(storagePath, 'season.json'),
+  ];
+  for (const file of candidates) {
+    if (fs.existsSync(file)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(file, 'utf-8'));
+        const year = Number(parsed?.currentSeason);
+        if (Number.isInteger(year) && year >= 2026) {
+          return year;
+        }
+      } catch {
+        // fallback to next candidate
+      }
+    }
+  }
+  return 2026;
+}
+
+const liveSeason = getConfiguredLiveSeason();
+
 function copyRecursive(src, dst) {
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const srcPath = path.join(src, entry.name);
@@ -40,11 +63,11 @@ export default defineConfig({
         const bundledDbPath = path.resolve(__dirname, 'dist', 'f1.db');
         const bundledDataDir = path.resolve(__dirname, 'dist', 'data');
         const runtimeJsonFiles = [
-          'schedule_2026.json',
-          'results_2026.json',
-          'drivers_2026.json',
-          'teams_2026.json',
-          'substitutes_2026.json'
+          `schedule_${liveSeason}.json`,
+          `results_${liveSeason}.json`,
+          `drivers_${liveSeason}.json`,
+          `teams_${liveSeason}.json`,
+          `substitutes_${liveSeason}.json`
         ];
         if (!fs.existsSync(sourceDbPath)) {
           throw new Error(`Missing storage database: ${sourceDbPath}`);
@@ -94,7 +117,8 @@ export default defineConfig({
   },
   define: {
     'import.meta.env.PACKAGE_VERSION': JSON.stringify(packageJson.version),
-    '__APP_VERSION__': JSON.stringify(packageJson.version)
+    '__APP_VERSION__': JSON.stringify(packageJson.version),
+    '__LIVE_SEASON__': JSON.stringify(liveSeason)
   },
   server: {
     fs: {

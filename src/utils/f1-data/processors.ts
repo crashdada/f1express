@@ -1,5 +1,6 @@
 import { Driver, RaceInfo, RaceResult, SeasonStats, Team } from '../../types';
 import { CIRCUIT_TRANSLATIONS, COUNTRY_TRANSLATIONS, TEAM_TRANSLATIONS } from '../translations';
+import { CURRENT_LIVE_SEASON } from './constants';
 import { normalizeName } from './formatters';
 import { getDriverMatchKeys, matchesTeam } from '../entityMappings';
 
@@ -246,6 +247,11 @@ export function convertQueryToData(queryResult: any) {
 
 export function mergeDynamicRaceResults(drivers: Driver[], raceResults: RaceResult[], results2026: any[]) {
   if (results2026.length === 0) {
+    return raceResults;
+  }
+
+  // Guard against double-counting once the live season has been archived into SQLite.
+  if (raceResults.some((result) => result.season === CURRENT_LIVE_SEASON)) {
     return raceResults;
   }
 

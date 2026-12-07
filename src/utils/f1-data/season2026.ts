@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { REMOTE_DATA_BASE_URL } from './constants';
+import { CURRENT_LIVE_SEASON, REMOTE_DATA_BASE_URL } from './constants';
 import { ISubstituteDriver2026 } from '../../types';
 
 const SubstituteDriverSchema = z.object({
@@ -370,20 +370,21 @@ function hasValidCoreData(data: Season2026Data): boolean {
 
 async function fetchSeason2026Data(): Promise<Season2026Data> {
   const timestamp = Date.now();
+  const season = CURRENT_LIVE_SEASON;
   const localPromise = Promise.all([
-    fetch(`/data/schedule_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`/data/results_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`/data/drivers_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`/data/teams_2026.json?t=${timestamp}`).catch(() => null),
-    fetch(`/data/substitutes_2026.json?t=${timestamp}`).catch(() => null),
+    fetch(`/data/schedule_${season}.json?t=${timestamp}`).catch(() => null),
+    fetch(`/data/results_${season}.json?t=${timestamp}`).catch(() => null),
+    fetch(`/data/drivers_${season}.json?t=${timestamp}`).catch(() => null),
+    fetch(`/data/teams_${season}.json?t=${timestamp}`).catch(() => null),
+    fetch(`/data/substitutes_${season}.json?t=${timestamp}`).catch(() => null),
   ]).then(parseResponses);
 
   const remotePromise = Promise.all([
-    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/schedule_2026.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
-    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/results_2026.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
-    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/drivers_2026.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
-    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/teams_2026.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
-    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/substitutes_2026.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
+    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/schedule_${season}.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
+    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/results_${season}.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
+    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/drivers_${season}.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
+    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/teams_${season}.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
+    fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/substitutes_${season}.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
   ]).then(parseResponses);
 
   const localData = await localPromise;

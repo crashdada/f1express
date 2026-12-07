@@ -5,7 +5,9 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent.parent / "scripts"))
+sys.path.append(str(Path(__file__).resolve().parent.parent))
 from f1_config import get_path
+from config.season_loader import get_current_season
 from pipeline.lib.identity_loader import (
     build_team_family_aliases,
     normalize_identity_text,
@@ -52,11 +54,22 @@ def resolve_live_team_key(raw_name):
     return normalized_canonical.replace("-", "_")
 
 
-def get_stats():
-    live_results_path = os.path.join(os.path.dirname(DB_PATH), "results_2026.json")
+def get_stats(season=None):
+    active_season = season or get_current_season()
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+
+    # Guard against double-counting once the active season has been archived into SQLite.
+    try:
+        cur.execute("SELECT COUNT(*) FROM team_season_stats WHERE season = ?", (active_season,))
+        has_archived_active = (cur.fetchone()[0] or 0) > 0
+    except sqlite3.OperationalError:
+        has_archived_active = False
+
+    live_results_path = os.path.join(os.path.dirname(DB_PATH), f"results_{active_season}.json")
     live_points = {}
 
-    if os.path.exists(live_results_path):
+    if not has_archived_active and os.path.exists(live_results_path):
         try:
             with open(live_results_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
@@ -70,9 +83,6 @@ def get_stats():
                         live_points[team_id] = live_points.get(team_id, 0) + res.get("points", 0)
         except Exception as e:
             print(f"Warning: Failed to parse 2026 live results for stats ({e})")
-
-    conn = sqlite3.connect(DB_PATH)
-    cur = conn.cursor()
 
     mapping = get_team_stats_mapping()
     results = {}

@@ -34,17 +34,17 @@ OUTLINE_TX = "c_lfill,w_3392"
 DETAILED_TX = "c_fit,h_704/q_auto"
 
 
-def track_outline_url(track_slug: str) -> str:
+def track_outline_url(track_slug: str, season: int = 2026) -> str:
     return (
-        f"{CDN_BASE}/{OUTLINE_TX}/{CDN_VERSION}/common/f1/2026/track/"
-        f"2026track{track_slug}blackoutline.svg"
+        f"{CDN_BASE}/{OUTLINE_TX}/{CDN_VERSION}/common/f1/{season}/track/"
+        f"{season}track{track_slug}blackoutline.svg"
     )
 
 
-def track_detailed_url(track_slug: str) -> str:
+def track_detailed_url(track_slug: str, season: int = 2026) -> str:
     return (
-        f"{CDN_BASE}/{DETAILED_TX}/{CDN_VERSION}/common/f1/2026/track/"
-        f"2026track{track_slug}detailed.webp"
+        f"{CDN_BASE}/{DETAILED_TX}/{CDN_VERSION}/common/f1/{season}/track/"
+        f"{season}track{track_slug}detailed.webp"
     )
 
 
@@ -91,10 +91,14 @@ def process_schedule(year: int, force: bool, only_slugs: set[str]) -> bool:
         local_base = _local_base(event.get("image"), event.get("trackSlug") or slug)
         track_slug = event.get("trackSlug") or local_base
         outline_ok = download_file(
-            track_outline_url(track_slug), tracks_dir / f"{local_base}_outline.svg", force
+            track_outline_url(track_slug, year), tracks_dir / f"{local_base}_outline.svg", force
+        ) or download_file(
+            track_outline_url(track_slug, year - 1), tracks_dir / f"{local_base}_outline.svg", force
         )
         detailed_ok = download_file(
-            track_detailed_url(track_slug), tracks_dir / f"{local_base}_detailed.webp", force
+            track_detailed_url(track_slug, year), tracks_dir / f"{local_base}_detailed.webp", force
+        ) or download_file(
+            track_detailed_url(track_slug, year - 1), tracks_dir / f"{local_base}_detailed.webp", force
         )
         event["image"] = f"/photos/seasons/{year}/tracks/{local_base}_outline.svg"
         event["detailedImage"] = f"/photos/seasons/{year}/tracks/{local_base}_detailed.webp"
@@ -157,9 +161,10 @@ def process_teams(year: int, force: bool) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Download 2026 F1 season assets")
+    from config.season_loader import get_current_season
+    parser = argparse.ArgumentParser(description="Download F1 season assets")
     parser.add_argument("slugs", nargs="*", help="optional schedule slug filter")
-    parser.add_argument("--year", type=int, default=2026)
+    parser.add_argument("--year", type=int, default=get_current_season())
     parser.add_argument("--force", action="store_true", help="overwrite existing files")
     parser.add_argument("--all", action="store_true", help="also refresh drivers and teams")
     args = parser.parse_args()

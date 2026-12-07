@@ -176,9 +176,12 @@ If `ADMIN_API_TOKEN` is unset, admin routes remain open for local/self-hosted us
 
 ## 6. Ranking Logic
 
-- Total points = historical DB totals plus 2026 JSON totals
+- Total points = historical DB totals plus live season JSON totals (automatically deduplicated once the live season is archived into `f1.db`)
 - Driver live-season matching uses normalized `firstName|lastName|code`
 - Tie-breakers continue to follow FIA-style ordering using wins and podiums
+- 外部权威历史总积分对账参考（StatsF1）：
+  - 车手历史总积分：https://www.statsf1.com/en/statistiques/pilote/point/nombre.aspx
+  - 车队历史总积分：https://www.statsf1.com/en/statistiques/constructeur/point/nombre.aspx
 
 ---
 

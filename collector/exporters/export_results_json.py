@@ -17,22 +17,28 @@ import json
 import os
 import re
 import sqlite3
+import sys
 import unicodedata
 
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 COLLECTOR_DIR = os.path.dirname(CURRENT_DIR)
 WEBSITE_DIR = os.path.dirname(COLLECTOR_DIR)
-RESULTS_DIR = os.path.join(COLLECTOR_DIR, "results_2026")
+if COLLECTOR_DIR not in sys.path:
+    sys.path.insert(0, COLLECTOR_DIR)
+from config.season_loader import get_current_season
+
+ACTIVE_SEASON = get_current_season()
+RESULTS_DIR = os.path.join(COLLECTOR_DIR, f"results_{ACTIVE_SEASON}")
 DATA_DIR = os.path.join(COLLECTOR_DIR, "data")
 STORAGE_DB = os.path.join(WEBSITE_DIR, "storage", "f1.db")
-DRIVERS_JSON = os.path.join(DATA_DIR, "drivers_2026.json")
-SUBSTITUTES_JSON = os.path.join(DATA_DIR, "substitutes_2026.json")
-SCHEDULE_JSON = os.path.join(DATA_DIR, "schedule_2026.json")
+DRIVERS_JSON = os.path.join(DATA_DIR, f"drivers_{ACTIVE_SEASON}.json")
+SUBSTITUTES_JSON = os.path.join(DATA_DIR, f"substitutes_{ACTIVE_SEASON}.json")
+SCHEDULE_JSON = os.path.join(DATA_DIR, f"schedule_{ACTIVE_SEASON}.json")
 SUBSTITUTIONS_JSON = (
-    os.path.join(WEBSITE_DIR, "scripts", "f1_substitutions_2026.json")
+    os.path.join(WEBSITE_DIR, "scripts", f"f1_substitutions_{ACTIVE_SEASON}.json")
 )
-OUTPUT_JSON = os.path.join(DATA_DIR, "results_2026.json")
+OUTPUT_JSON = os.path.join(DATA_DIR, f"results_{ACTIVE_SEASON}.json")
 
 
 TEAM_CN_MAP = {

@@ -1,12 +1,13 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Home, Users, Shield, Calendar, Sparkles } from 'lucide-react';
+import { CURRENT_LIVE_SEASON } from '../utils/f1-data/constants';
 
 const BottomNav = () => {
     const location = useLocation();
 
     const navItems = [
         { path: '/', icon: Home, label: '首页' },
-        { path: '/new-season', icon: Sparkles, label: '2026' },
+        { path: '/new-season', icon: Sparkles, label: String(CURRENT_LIVE_SEASON) },
         { path: '/races', icon: Calendar, label: '赛程' },
         { path: '/drivers', icon: Users, label: '车手' },
         { path: '/teams', icon: Shield, label: '车队' },

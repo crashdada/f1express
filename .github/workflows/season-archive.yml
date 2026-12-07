@@ -1,0 +1,118 @@
+name: F1 Season Archive & Rollover (Post-Season +7d)
+
+on:
+  schedule:
+    # 每日 UTC 14:00 (北京时间 22:00) 检查一次；
+    # 未满赛后 7 天或已归档时会秒级跳过，不做任何提交。
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      season:
+        description: 'Season year to archive (leave empty to read collector/config/season.json)'
+        required: false
+        default: ''
+      skip_rollover:
+        description: 'Archive only without switching to next season'
+        required: false
+        type: boolean
+        default: false
+      force:
+        description: 'Bypass 7-day cooldown and already-archived check'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  archive-and-rollover:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: 0
+    steps:
+      - name: Checkout f1express
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT || github.token }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Resolve active season & check archive readiness (fast path)
+        id: readiness
+        run: |
+          SEASON="${{ github.event.inputs.season }}"
+          if [ -z "$SEASON" ]; then
+            SEASON=$(python -c "import json; print(json.load(open('collector/config/season.json'))['currentSeason'])")
+          fi
+          NEXT_SEASON=$((SEASON + 1))
+          echo "season=$SEASON" >> "$GITHUB_OUTPUT"
+          echo "next_season=$NEXT_SEASON" >> "$GITHUB_OUTPUT"
+
+          FORCE_FLAG=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+          OUTPUT=$(python scripts/archive_season.py --season "$SEASON" --delay-days 7 --check-only $FORCE_FLAG)
+          echo "$OUTPUT"
+          if echo "$OUTPUT" | grep -q "status=ready"; then
+            echo "should_archive=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_archive=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        if: steps.readiness.outputs.should_archive == 'true'
+        run: |
+          npm ci
+          python -m pip install --upgrade pip
+          pip install -r collector/requirements.txt
+
+      - name: Archive finished season & roll over to next season
+        if: steps.readiness.outputs.should_archive == 'true'
+        run: |
+          SEASON="${{ steps.readiness.outputs.season }}"
+          NEXT_SEASON="${{ steps.readiness.outputs.next_season }}"
+          FORCE_FLAG=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+
+          # 1. Merge completed season into historical CSVs
+          python scripts/archive_season.py --season "$SEASON" --delay-days 7 $FORCE_FLAG
+
+          # 2. Switch live season to next year (scrape formula1.com/en/racing/<next_season>)
+          if [ "${{ github.event.inputs.skip_rollover }}" != "true" ]; then
+            python scripts/rollover_season.py --from-season "$SEASON" --to-season "$NEXT_SEASON" $FORCE_FLAG
+          fi
+
+          # 3. Rebuild SQLite DB, sync new season JSONs & photos, build dist/, and validate
+          npm run pipeline:sync:release
+          npm run build
+          npm test
+          npm run validate:team-totals
+          npm run validate:docker
+
+      - name: Commit and Push archived season + new season rollover
+        if: steps.readiness.outputs.should_archive == 'true'
+        run: |
+          SEASON="${{ steps.readiness.outputs.season }}"
+          NEXT_SEASON="${{ steps.readiness.outputs.next_season }}"
+          git config --global user.name "GitHub Action"
+          git config --global user.email "action@github.com"
+          git add collector/config/season.json storage/csv/*.csv storage/f1.db storage/*.json storage/photos/ collector/data/*.json dist/
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore(season): archive ${SEASON} into database and roll over to ${NEXT_SEASON}"
+            git push origin main
+          fi

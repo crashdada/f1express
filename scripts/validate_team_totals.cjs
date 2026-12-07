@@ -174,12 +174,25 @@ function main() {
     path.join(repoRoot, 'src', 'data', 'identity', 'teams.json')
   );
 
+  const seasonConfigPath = path.join(repoRoot, 'collector', 'config', 'season.json');
+  let liveSeason = 2026;
+  if (fs.existsSync(seasonConfigPath)) {
+    try {
+      const cfg = readJson(seasonConfigPath);
+      if (Number.isInteger(cfg?.currentSeason) && cfg.currentSeason >= 2026) {
+        liveSeason = cfg.currentSeason;
+      }
+    } catch {
+      // keep default 2026
+    }
+  }
+
   const storageDbPath = path.join(storageRoot, 'f1.db');
-  const storageResultsPath = path.join(storageRoot, 'results_2026.json');
-  const storageTeamsPath = path.join(storageRoot, 'teams_2026.json');
+  const storageResultsPath = path.join(storageRoot, `results_${liveSeason}.json`);
+  const storageTeamsPath = path.join(storageRoot, `teams_${liveSeason}.json`);
   const distDbPath = path.join(distRoot, 'f1.db');
-  const distTeamsPath = path.join(distRoot, 'data', 'teams_2026.json');
-  const collectorTeamsPath = path.join(collectorDataRoot, 'teams_2026.json');
+  const distTeamsPath = path.join(distRoot, 'data', `teams_${liveSeason}.json`);
+  const collectorTeamsPath = path.join(collectorDataRoot, `teams_${liveSeason}.json`);
 
   [
     storageDbPath,
@@ -194,7 +207,21 @@ function main() {
   const teamIdentityRecords = readJson(teamIdentityPath);
   const { aliasLookup, idLookup } = buildTeamLookups(teamIdentityRecords);
   const historicalTotals = buildHistoricalTotalsByFamily(storageDbPath, aliasLookup);
-  const liveTotals = buildLiveTotalsByFamily(readJson(storageResultsPath), aliasLookup);
+  const dbCheck = new Database(storageDbPath, { readonly: true });
+  let hasArchivedLiveSeason = false;
+  try {
+    const row = dbCheck
+      .prepare('SELECT COUNT(*) AS cnt FROM team_season_stats WHERE season = ?')
+      .get(liveSeason);
+    hasArchivedLiveSeason = Number(row?.cnt || 0) > 0;
+  } catch {
+    hasArchivedLiveSeason = false;
+  } finally {
+    dbCheck.close();
+  }
+  const liveTotals = hasArchivedLiveSeason
+    ? new Map()
+    : buildLiveTotalsByFamily(readJson(storageResultsPath), aliasLookup);
   const storageTeams = readJson(storageTeamsPath);
 
   const issues = compareTeamTotals(historicalTotals, liveTotals, storageTeams, idLookup, aliasLookup);
