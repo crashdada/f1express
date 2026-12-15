@@ -66,7 +66,7 @@ describe('useDynamic2026Data', () => {
       expect(result.current.schedule[0]).toMatchObject(mockRemoteSchedule[0]);
     });
 
-    expect(fetchMock).toHaveBeenCalledTimes(10);
+    expect(fetchMock).toHaveBeenCalledTimes(11);
   });
 
   it('should retain local data if remote fetch fails', async () => {
@@ -89,7 +89,7 @@ describe('useDynamic2026Data', () => {
       expect(result.current.schedule).toEqual(mockLocalSchedule);
     });
 
-    expect(fetchMock).toHaveBeenCalledTimes(10);
+    expect(fetchMock).toHaveBeenCalledTimes(11);
     expect(result.current.schedule[0]).toMatchObject(mockLocalSchedule[0]);
   });
 
@@ -124,7 +124,7 @@ describe('useDynamic2026Data', () => {
       expect(result.current.schedule[0]).toMatchObject(mockRemoteSchedule[0]);
     });
 
-    expect(fetchMock).toHaveBeenCalledTimes(10);
+    expect(fetchMock).toHaveBeenCalledTimes(11);
   });
 
   it('should discover unregistered drivers appearing in raceResults into liveDrivers', async () => {
@@ -177,6 +177,6 @@ describe('useDynamic2026Data', () => {
       expect(result.current.error?.message).toBe('Failed to load 2026 runtime data');
     });
 
-    expect(fetchMock).toHaveBeenCalledTimes(10);
+    expect(fetchMock).toHaveBeenCalledTimes(11);
   });
 });

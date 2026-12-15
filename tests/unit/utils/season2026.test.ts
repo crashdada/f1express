@@ -267,7 +267,7 @@ describe('season2026 data helpers', () => {
     expect(refreshed).not.toBe(first);
     expect(first.results2026).toHaveLength(2);
     expect(first.results2026.find((round) => round.slug === 'japan')).toEqual(remoteResults[1]);
-    expect(vi.mocked(global.fetch)).toHaveBeenCalledTimes(20);
+    expect(vi.mocked(global.fetch)).toHaveBeenCalledTimes(22);
   });
 
   it('merges local and remote substitute driver rosters, deduping by code', async () => {
@@ -397,5 +397,28 @@ describe('season2026 data helpers', () => {
     expect(data.schedule).toEqual(localSchedule);
     expect(data.results2026).toEqual(localResults);
     expect(elapsedMs).toBeLessThan(1500);
+  });
+
+  it('switches dataset year dynamically at runtime when /data/season.json points to 2028', async () => {
+    const schedule2028 = Array.from({ length: 20 }, (_, index) => ({ round: index + 1, slug: `r-${index + 1}` }));
+    const drivers2028 = [{ code: 'ANT', firstName: 'Kimi' }];
+    const teams2028 = [{ name: 'Mercedes' }];
+
+    vi.mocked(global.fetch).mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/data/season.json')) return Promise.resolve(createJsonResponse({ currentSeason: 2028 }));
+      if (url.includes('/data/schedule_2028.json')) return Promise.resolve(createJsonResponse(schedule2028));
+      if (url.includes('/data/results_2028.json')) return Promise.resolve(createJsonResponse([]));
+      if (url.includes('/data/drivers_2028.json')) return Promise.resolve(createJsonResponse(drivers2028));
+      if (url.includes('/data/teams_2028.json')) return Promise.resolve(createJsonResponse(teams2028));
+      if (url.includes('/data/substitutes_2028.json')) return Promise.resolve(createJsonResponse([]));
+      if (url.includes(REMOTE_DATA_BASE_URL)) return Promise.resolve(createJsonResponse(null, false));
+      return Promise.reject(new Error(`Unexpected fetch: ${url}`));
+    });
+
+    const data = await loadSeason2026Data();
+    expect(data.season).toBe(2028);
+    expect(data.schedule).toEqual(schedule2028);
+    expect(data.drivers2026).toEqual(drivers2028);
   });
 });

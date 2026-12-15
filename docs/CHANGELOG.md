@@ -2,6 +2,18 @@
 
 记录 `f1express` 的主要版本变更、架构调整与发布说明。
 
+## 2026-12-15: v1.7.0 - 免拉镜像全热更新（运行时赛季切换 + f1.db 后台热同步 + 图片按需回源）
+- 运行时动态赛季感知（免重打前端包）
+  - `collector/syncer.py` 与 `scripts/rollover_season.py` 同步写出 `storage/season.json`，`vite.config.js` 同步打包进 `dist/data/season.json`。
+  - `src/utils/f1-data/season2026.ts` 启动时读取 `/data/season.json` 获取 `currentSeason` 并动态加载对应年份 JSON；`useDynamic2026Data.ts`、`useCombinedData.ts`、`processors.ts`、`NewSeasonPage.tsx` 均随运行时赛季动态切换。
+- 服务端 `f1.db` 后台热同步
+  - `src/utils/f1Data.ts` 统一优先读取 `/data/f1.db`（回退 `/f1.db`）。
+  - `server/routes/runtimeData.cjs` 监听 `GET /data/f1.db`：本地文件秒返，后台按 TTL 先 `HEAD` 比对远端 `ETag` / `Content-Length`，仅在远端更新时下载并校验 `SQLite format 3` 头后原子替换 `storage/f1.db`。
+- 图片资源按需回源缓存
+  - 新增 `server/routes/photos.cjs`（挂载于 `express.static(PHOTOS_ROOT)` 之后）：当新赛季新增赛道图或车手照片在本地未命中时，自动从 GitHub 拉取并原子落盘缓存到 `storage/photos/`。
+- 验证
+  - `npm test`、`npm run build`、`npm run verify:dist`、`npm run validate:team-totals`、`npm run validate:docker` 全部通过。
+
 ## 2026-12-07: v1.6.0 - 补齐 R23 阿布扎比与全自动赛季归档、跨年切换及阵容同步
 - R23 阿布扎比采集修复与补抓
   - 根因：`schedule_2026.json` 中阿布扎比 slug 为 `united-arab-emirates`，而官网 results URL 使用 `abu-dhabi`（`raceId=1302`），导致精确匹配失败回退 404。

@@ -5,7 +5,7 @@ import {
   ISubstituteDriver2026,
   ITeam2026,
 } from '../types';
-import { REMOTE_DATA_BASE_URL } from '../utils/f1-data/constants';
+import { CURRENT_LIVE_SEASON, REMOTE_DATA_BASE_URL } from '../utils/f1-data/constants';
 import { decorateSeason2026Assets, loadSeason2026Data } from '../utils/f1-data/season2026';
 
 export { REMOTE_DATA_BASE_URL };
@@ -42,6 +42,7 @@ export interface IRaceRound2026 {
 }
 
 interface DynamicDataState {
+  season: number;
   schedule: F1Event[];
   drivers: IDriver2026[];
   teams: ITeam2026[];
@@ -118,6 +119,7 @@ function mergeRosters(
 
 export function useDynamic2026Data() {
   const [data, setData] = useState<DynamicDataState>({
+    season: CURRENT_LIVE_SEASON,
     schedule: [],
     drivers: [],
     teams: [],
@@ -153,6 +155,7 @@ export function useDynamic2026Data() {
         const liveDrivers = mergeRosters(drivers, substitutes, raceResults);
 
         setData({
+          season: season2026Data.season ?? CURRENT_LIVE_SEASON,
           schedule: decorateSeason2026Assets(
             season2026Data.schedule as unknown as Record<string, any>[],
             assetVersion

@@ -169,7 +169,8 @@ function buildLiveDriverStatsMap(liveResults: IRaceRound2026[]) {
 
 export function useCombinedData() {
   const { state } = useF1();
-  const { raceResults: liveResults, teams: liveTeams, drivers: rosterDrivers, liveDrivers: mergedLiveDrivers } = useDynamic2026Data();
+  const { season: dynamicSeason, raceResults: liveResults, teams: liveTeams, drivers: rosterDrivers, liveDrivers: mergedLiveDrivers } = useDynamic2026Data();
+  const liveSeason = dynamicSeason ?? CURRENT_LIVE_SEASON;
   const liveDrivers = mergedLiveDrivers ?? rosterDrivers ?? [];
 
   const activeDriverKeys = useMemo(
@@ -185,8 +186,8 @@ export function useCombinedData() {
   // Once the live season is archived into SQLite (present in state.raceInfo), avoid double-counting
   // live JSON totals on top of historical DB totals.
   const isLiveSeasonArchivedInDb = useMemo(
-    () => (state.raceInfo || []).some((race) => race.season === CURRENT_LIVE_SEASON),
-    [state.raceInfo]
+    () => (state.raceInfo || []).some((race) => race.season === liveSeason),
+    [state.raceInfo, liveSeason]
   );
   const effectiveLiveResults = useMemo(
     () => (isLiveSeasonArchivedInDb ? [] : liveResults),

@@ -45,6 +45,7 @@ const DATASET_LABELS: Record<DatasetName, string> = {
 const EMPTY_SUBSTITUTES: ISubstituteDriver2026[] = [];
 
 export type Season2026Data = {
+  season: number;
   schedule: unknown[];
   results2026: unknown[];
   drivers2026: unknown[];
@@ -348,10 +349,12 @@ async function parseResponses(
 }
 
 function mergeSeason2026Datasets(
+  season: number,
   local: Season2026Data,
   remote: Season2026Data
 ): Season2026Data {
   return {
+    season,
     schedule: pickPreferredDataset('schedule', local.schedule, remote.schedule),
     results2026: pickPreferredDataset('results2026', local.results2026, remote.results2026),
     drivers2026: pickPreferredDataset('drivers2026', local.drivers2026, remote.drivers2026),
@@ -368,16 +371,32 @@ function hasValidCoreData(data: Season2026Data): boolean {
   );
 }
 
+async function resolveRuntimeSeason(timestamp: number): Promise<number> {
+  try {
+    const res = await fetch(`/data/season.json?t=${timestamp}`);
+    if (res && res.ok) {
+      const parsed = await res.json();
+      const year = Number(parsed?.currentSeason);
+      if (Number.isInteger(year) && year >= 2026) {
+        return year;
+      }
+    }
+  } catch {
+    // Fall back to build-time CURRENT_LIVE_SEASON when /data/season.json is absent.
+  }
+  return CURRENT_LIVE_SEASON;
+}
+
 async function fetchSeason2026Data(): Promise<Season2026Data> {
   const timestamp = Date.now();
-  const season = CURRENT_LIVE_SEASON;
+  const season = await resolveRuntimeSeason(timestamp);
   const localPromise = Promise.all([
     fetch(`/data/schedule_${season}.json?t=${timestamp}`).catch(() => null),
     fetch(`/data/results_${season}.json?t=${timestamp}`).catch(() => null),
     fetch(`/data/drivers_${season}.json?t=${timestamp}`).catch(() => null),
     fetch(`/data/teams_${season}.json?t=${timestamp}`).catch(() => null),
     fetch(`/data/substitutes_${season}.json?t=${timestamp}`).catch(() => null),
-  ]).then(parseResponses);
+  ]).then((res) => parseResponses(res).then((data) => ({ season, ...data })));
 
   const remotePromise = Promise.all([
     fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/schedule_${season}.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
@@ -385,7 +404,7 @@ async function fetchSeason2026Data(): Promise<Season2026Data> {
     fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/drivers_${season}.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
     fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/teams_${season}.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
     fetchWithTimeout(`${REMOTE_DATA_BASE_URL}/substitutes_${season}.json?t=${timestamp}`, REMOTE_HARD_TIMEOUT_MS),
-  ]).then(parseResponses);
+  ]).then((res) => parseResponses(res).then((data) => ({ season, ...data })));
 
   const localData = await localPromise;
   const localValid = hasValidCoreData(localData);
@@ -395,13 +414,13 @@ async function fetchSeason2026Data(): Promise<Season2026Data> {
     // Do not block initial render on slow external proxies; wait only within a short budget.
     const remoteResult = await waitWithBudget(remotePromise, REMOTE_BLOCKING_BUDGET_MS);
     if (remoteResult.settled && remoteResult.value) {
-      merged = mergeSeason2026Datasets(localData, remoteResult.value);
+      merged = mergeSeason2026Datasets(season, localData, remoteResult.value);
     } else {
       merged = localData;
       // Keep refreshing cache in the background for subsequent reads.
       void remotePromise.then((remoteData) => {
         if (hasValidCoreData(remoteData)) {
-          const updated = mergeSeason2026Datasets(localData, remoteData);
+          const updated = mergeSeason2026Datasets(season, localData, remoteData);
           if (hasValidCoreData(updated)) {
             season2026DataPromise = Promise.resolve(updated);
           }
@@ -410,7 +429,7 @@ async function fetchSeason2026Data(): Promise<Season2026Data> {
     }
   } else {
     const remoteData = await remotePromise;
-    merged = mergeSeason2026Datasets(localData, remoteData);
+    merged = mergeSeason2026Datasets(season, localData, remoteData);
   }
 
   if (!hasValidCoreData(merged)) {

@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const { DIST_ROOT, PHOTOS_ROOT, STORAGE_ROOT } = require('./config.cjs');
 const healthRoutes = require('./routes/health.cjs');
+const photosRoutes = require('./routes/photos.cjs');
 const runtimeDataRoutes = require('./routes/runtimeData.cjs');
 const updateRoutes = require('./routes/updates.cjs');
 
@@ -12,6 +13,7 @@ function createApp() {
   app.use('/data', runtimeDataRoutes);
   app.use('/data', express.static(STORAGE_ROOT));
   app.use('/photos', express.static(PHOTOS_ROOT));
+  app.use('/photos', photosRoutes);
   app.use(express.static(DIST_ROOT));
 
   app.use('/api', healthRoutes);

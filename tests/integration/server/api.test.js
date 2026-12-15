@@ -137,6 +137,35 @@ describe('Server API', () => {
     }
   });
 
+  it('GET /photos/* should proxy and cache missing season photo from remote storage', async () => {
+    process.env.F1EXPRESS_RUNTIME_DATA_BASE_URL = 'https://example.test/f1express/main/storage';
+    const svgBytes = Buffer.from('<svg></svg>', 'utf8');
+    existsSyncSpy.mockImplementation((targetPath) => !String(targetPath).includes('hot_cache_test.svg') && targetPath !== '/var/run/docker.sock');
+    const writeFileSpy = vi.spyOn(fs, 'writeFileSync').mockImplementation(() => {});
+    const renameSpy = vi.spyOn(fs, 'renameSync').mockImplementation(() => {});
+    const mkdirSpy = vi.spyOn(fs, 'mkdirSync').mockImplementation(() => undefined);
+    vi.mocked(global.fetch).mockResolvedValue({
+      ok: true,
+      arrayBuffer: async () => svgBytes.buffer.slice(svgBytes.byteOffset, svgBytes.byteOffset + svgBytes.byteLength),
+    });
+
+    try {
+      const response = await request(app).get('/photos/seasons/2027/tracks/hot_cache_test.svg');
+
+      expect(response.status).toBe(200);
+      expect(global.fetch).toHaveBeenCalledWith(
+        'https://example.test/f1express/main/storage/photos/seasons/2027/tracks/hot_cache_test.svg',
+        expect.any(Object),
+      );
+      expect(writeFileSpy).toHaveBeenCalled();
+      expect(renameSpy).toHaveBeenCalled();
+    } finally {
+      writeFileSpy.mockRestore();
+      renameSpy.mockRestore();
+      mkdirSpy.mockRestore();
+    }
+  });
+
   it('GET /api/check-update should require an admin token when configured', async () => {
     process.env.ADMIN_API_TOKEN = 'secret-token';
 

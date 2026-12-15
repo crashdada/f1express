@@ -265,31 +265,31 @@ describe('f1Data utils', () => {
       expect(fetchCalls.some((url) => url.includes('/f1.db') && !url.includes('/data/f1.db'))).toBe(false);
     });
 
-    it('should prefer /f1.db on non-localhost host', async () => {
+    it('should prefer /data/f1.db on non-localhost host for runtime hot-updates', async () => {
       const { loadF1Data } = await loadF1DataModule();
-      (window as any).initSqlJs = createSqlJsMock({ root: true });
+      (window as any).initSqlJs = createSqlJsMock({ data: true });
       vi.stubGlobal('location', { hostname: 'app.local' });
 
       await loadF1Data();
 
       const fetchCalls = getDbFetchCalls();
-      expect(fetchCalls.some((url) => url.includes('/f1.db') && !url.includes('/data/f1.db'))).toBe(true);
-      expect(fetchCalls.some((url) => url.includes('/data/f1.db'))).toBe(false);
+      expect(fetchCalls.some((url) => url.includes('/data/f1.db'))).toBe(true);
+      expect(fetchCalls.some((url) => url.includes('/f1.db') && !url.includes('/data/f1.db'))).toBe(false);
     });
 
     it('should fall back to the alternate database when the first one is incompatible', async () => {
       const { loadF1Data } = await loadF1DataModule();
-      (window as any).initSqlJs = createSqlJsMock({ root: false, data: true });
+      (window as any).initSqlJs = createSqlJsMock({ data: false, root: true });
       vi.stubGlobal('location', { hostname: 'app.local' });
 
       await loadF1Data();
 
       const fetchCalls = getDbFetchCalls();
-      expect(fetchCalls.some((url) => url.includes('/f1.db') && !url.includes('/data/f1.db'))).toBe(true);
       expect(fetchCalls.some((url) => url.includes('/data/f1.db'))).toBe(true);
+      expect(fetchCalls.some((url) => url.includes('/f1.db') && !url.includes('/data/f1.db'))).toBe(true);
       expect(consoleWarnSpy).toHaveBeenCalledWith(
         'Skipping incompatible database source:',
-        expect.stringContaining('/f1.db')
+        expect.stringContaining('/data/f1.db')
       );
     });
 

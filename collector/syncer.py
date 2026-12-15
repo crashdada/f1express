@@ -418,6 +418,11 @@ def main():
             sync_json(f)
         sync_assets()
 
+    # 同步单一赛季真源 season.json 到运行时数据目录，供前端免拉镜像热感知跨年切换
+    season_cfg_src = os.path.join(COLLECTOR_DIR, 'config', 'season.json')
+    if os.path.exists(season_cfg_src):
+        shutil.copy2(season_cfg_src, os.path.join(JSON_TARGET, 'season.json'))
+
     # 最后自动生成照片索引，确保前端能找到新同步的文件
     log('[...] 正在生成照片索引...')
     photo_indexer = os.path.join(WEBSITE_DIR, 'scripts', 'pipeline', 'update_photo_index.py')

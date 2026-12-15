@@ -8,7 +8,7 @@ import {
   saveDbToCache,
   shouldRefreshCachedDb,
 } from './f1-data/cache';
-import { DB_NAME } from './f1-data/constants';
+import { CURRENT_LIVE_SEASON, DB_NAME } from './f1-data/constants';
 import { getCurrentSeason, getDriverDisplayName, getTeamDisplayName } from './f1-data/formatters';
 import {
   DRIVER_CHAMPIONSHIPS_QUERY,
@@ -57,11 +57,11 @@ async function fetchFirstAvailable(paths: string[]) {
 
 function getDatabaseCandidates() {
   const timestamp = Date.now();
-  const packagedDb = `/f1.db?t=${timestamp}`;
   const mappedDb = `/data/f1.db?t=${timestamp}`;
-  const isLocalDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  const packagedDb = `/f1.db?t=${timestamp}`;
 
-  return !isLocalDev ? [packagedDb, mappedDb] : [mappedDb, packagedDb];
+  // Prefer /data/f1.db (runtime storage hot-synced by Express) and fall back to packaged /f1.db.
+  return [mappedDb, packagedDb];
 }
 
 function hasRequiredTables(db: any) {
@@ -253,6 +253,7 @@ export const loadF1Data = async (): Promise<ProcessedDriverData> => {
       loadSeason2026Data().catch((error) => {
         console.warn('Failed to load 2026 data', error);
         return {
+          season: CURRENT_LIVE_SEASON,
           schedule: [],
           results2026: [],
           drivers2026: [],
@@ -288,7 +289,8 @@ export const loadF1Data = async (): Promise<ProcessedDriverData> => {
     const raceResults = mergeDynamicRaceResults(
       drivers,
       processRaceResults(raceResultsData),
-      season2026Data.results2026
+      season2026Data.results2026,
+      season2026Data.season
     );
 
     return {

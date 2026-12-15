@@ -112,7 +112,8 @@ const TeamLogoBadge = ({
 const NewSeasonPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [standingsView, setStandingsView] = useState<StandingsView>('drivers');
-  const { schedule, drivers, liveDrivers: mergedLiveDrivers, teams, loading, raceResults } = useDynamic2026Data();
+  const { season: dynamicSeason, schedule, drivers, liveDrivers: mergedLiveDrivers, teams, loading, raceResults } = useDynamic2026Data();
+  const activeSeason = dynamicSeason ?? CURRENT_LIVE_SEASON;
   const liveDrivers = mergedLiveDrivers ?? drivers ?? [];
 
   // Get active tab from search params or default to schedule
@@ -361,7 +362,7 @@ const NewSeasonPage = () => {
               <div className="p-2 flex items-center justify-center rounded-[22px] border border-white/10 bg-black/5 dark:bg-white/5 md:border-0 md:bg-transparent">
                 <F1Logo className="w-14 md:w-20 h-8" />
               </div>
-              {CURRENT_LIVE_SEASON}
+              {activeSeason}
             </h1>
             <div className="mt-5 grid grid-cols-3 gap-3 md:hidden">
               <div className="rounded-[22px] border border-border/70 bg-bg-secondary/55 p-3 text-left">
@@ -660,7 +661,7 @@ const NewSeasonPage = () => {
                 <div className="glass rounded-[2rem] md:rounded-3xl border border-border p-5 md:p-6 lg:col-span-2">
                   <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div>
-                      <p className="text-xs font-black uppercase tracking-[0.3em] text-secondary mb-2">{CURRENT_LIVE_SEASON} Standings</p>
+                      <p className="text-xs font-black uppercase tracking-[0.3em] text-secondary mb-2">{activeSeason} Standings</p>
                       <h2 className="text-3xl font-black font-orbitron italic text-primary tracking-tight">积分榜</h2>
                       <p className="text-secondary mt-2">已完成 {completedRounds} 站，实时汇总正赛与冲刺积分。</p>
                     </div>

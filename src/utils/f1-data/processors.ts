@@ -245,13 +245,18 @@ export function convertQueryToData(queryResult: any) {
   });
 }
 
-export function mergeDynamicRaceResults(drivers: Driver[], raceResults: RaceResult[], results2026: any[]) {
+export function mergeDynamicRaceResults(
+  drivers: Driver[],
+  raceResults: RaceResult[],
+  results2026: any[],
+  liveSeason: number = CURRENT_LIVE_SEASON
+) {
   if (results2026.length === 0) {
     return raceResults;
   }
 
   // Guard against double-counting once the live season has been archived into SQLite.
-  if (raceResults.some((result) => result.season === CURRENT_LIVE_SEASON)) {
+  if (raceResults.some((result) => result.season === liveSeason)) {
     return raceResults;
   }
 

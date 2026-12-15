@@ -63,6 +63,7 @@ export default defineConfig({
         const bundledDbPath = path.resolve(__dirname, 'dist', 'f1.db');
         const bundledDataDir = path.resolve(__dirname, 'dist', 'data');
         const runtimeJsonFiles = [
+          'season.json',
           `schedule_${liveSeason}.json`,
           `results_${liveSeason}.json`,
           `drivers_${liveSeason}.json`,

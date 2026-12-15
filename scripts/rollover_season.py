@@ -142,8 +142,11 @@ def rollover_season(
 
     (COLLECTOR_DIR / f"results_{to_season}").mkdir(parents=True, exist_ok=True)
 
-    # 4. Advance single-source season config
+    # 4. Advance single-source season config and mirror to storage/season.json
     set_current_season(to_season)
+    storage_season_path = REPO_ROOT / "storage" / "season.json"
+    if (REPO_ROOT / "storage").exists() and collector_data_dir is None:
+        _write_json(storage_season_path, {"currentSeason": int(to_season)})
 
     return {
         "rolledOver": True,
