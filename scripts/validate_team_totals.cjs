@@ -174,9 +174,10 @@ function main() {
     path.join(repoRoot, 'src', 'data', 'identity', 'teams.json')
   );
 
+  const envSeason = Number(process.env.F1_LIVE_SEASON);
+  let liveSeason = Number.isInteger(envSeason) && envSeason >= 2026 ? envSeason : 2026;
   const seasonConfigPath = path.join(repoRoot, 'collector', 'config', 'season.json');
-  let liveSeason = 2026;
-  if (fs.existsSync(seasonConfigPath)) {
+  if (!(Number.isInteger(envSeason) && envSeason >= 2026) && fs.existsSync(seasonConfigPath)) {
     try {
       const cfg = readJson(seasonConfigPath);
       if (Number.isInteger(cfg?.currentSeason) && cfg.currentSeason >= 2026) {

@@ -52,7 +52,7 @@ jobs:
           
           # 导出 JSON 并同步到当前运行时数据目录
           python collector/exporters/export_results_json.py
-          python collector/syncer.py --season "$SEASON" --all
+          python collector/syncer.py --season "$SEASON"
 
       - name: Commit and Push changes
         run: |

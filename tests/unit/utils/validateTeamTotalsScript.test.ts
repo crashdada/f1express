@@ -51,6 +51,7 @@ function runValidation(env: Record<string, string>) {
       cwd: path.resolve(__dirname, '../../..'),
       env: {
         ...process.env,
+        F1_LIVE_SEASON: '2026',
         ...env,
       },
       encoding: 'utf-8',

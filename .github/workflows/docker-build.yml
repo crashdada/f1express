@@ -7,10 +7,14 @@ on:
       - 'AGENTS.md'
       - 'README.md'
       - 'docs/**'
+  workflow_run:
+    workflows: [ "F1 Season Archive & Rollover (Post-Season +7d)" ]
+    types: [ completed ]
   workflow_dispatch:
 
 jobs:
   verify:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: windows-latest
     env:
       HUSKY: 0

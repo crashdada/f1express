@@ -67,7 +67,7 @@ jobs:
         if: steps.sync.outputs.updated == 'true'
         run: |
           SEASON="${{ steps.sync.outputs.season }}"
-          python collector/syncer.py --season "$SEASON" --all
+          python collector/syncer.py --season "$SEASON"
           python collector/processors/refine_with_stats.py
 
       - name: Set up Node.js & rebuild dist when roster changed
