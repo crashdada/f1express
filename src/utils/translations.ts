@@ -69,20 +69,27 @@ export const GP_TRANSLATIONS: Record<string, string> = {
     "Bahrain Grand Prix": "巴林大奖赛",
     "Saudi Arabian Grand Prix": "沙特阿拉伯大奖赛",
     "Miami Grand Prix": "迈阿密大奖赛",
+    "Canadian Grand Prix": "加拿大大奖赛",
     "Grand Prix du Canada": "加拿大大奖赛",
     "Monaco Grand Prix": "摩纳哥大奖赛",
+    "Portuguese Grand Prix": "葡萄牙大奖赛",
+    "Spanish Grand Prix": "西班牙大奖赛",
     "Gran Premio de Barcelona-Catalunya": "巴塞罗那-加泰罗尼亚大奖赛",
     "Austrian Grand Prix": "奥地利大奖赛",
     "British Grand Prix": "英国大奖赛",
     "Belgian Grand Prix": "比利时大奖赛",
     "Hungarian Grand Prix": "匈牙利大奖赛",
     "Dutch Grand Prix": "荷兰大奖赛",
+    "Italian Grand Prix": "意大利大奖赛",
     "Gran Premio d'Italia": "意大利大奖赛",
     "Gran Premio de España": "西班牙大奖赛",
     "Azerbaijan Grand Prix": "阿塞拜疆大奖赛",
+    "Turkish Grand Prix": "土耳其大奖赛",
     "Singapore Grand Prix": "新加坡大奖赛",
     "United States Grand Prix": "美国大奖赛",
+    "Mexico City Grand Prix": "墨西哥城大奖赛",
     "Gran Premio de la Ciudad de México": "墨西哥城大奖赛",
+    "Sao Paulo Grand Prix": "圣保罗大奖赛",
     "Grande Prêmio de São Paulo": "圣保罗大奖赛",
     "Las Vegas Grand Prix": "拉斯维加斯大奖赛",
     "Qatar Grand Prix": "卡塔尔大奖赛",
@@ -200,13 +207,39 @@ export const COUNTRY_TRANSLATIONS: Record<string, string> = {
     "UNITED KINGDOM": "英国",
 };
 
+const COUNTRY_TRANSLATIONS_LOWER: Record<string, string> = Object.fromEntries(
+    Object.entries(COUNTRY_TRANSLATIONS).map(([key, value]) => [key.trim().toLowerCase(), value])
+);
+
+const GP_TRANSLATIONS_LOWER: Record<string, string> = Object.fromEntries(
+    Object.entries(GP_TRANSLATIONS).map(([key, value]) => [key.trim().toLowerCase(), value])
+);
+
 /**
- * 统一翻译函数，支持不区分大小写的查找
+ * 统一翻译函数，支持真正不区分大小写的查找
  */
 export const translateCountry = (country: string | undefined): string => {
     if (!country) return '';
-    // 优先尝试原始匹配，再尝试大写匹配
-    return COUNTRY_TRANSLATIONS[country] || COUNTRY_TRANSLATIONS[country.toUpperCase()] || country;
+    const trimmed = country.trim();
+    return (
+        COUNTRY_TRANSLATIONS[trimmed] ||
+        COUNTRY_TRANSLATIONS[trimmed.toUpperCase()] ||
+        COUNTRY_TRANSLATIONS_LOWER[trimmed.toLowerCase()] ||
+        trimmed
+    );
+};
+
+/**
+ * 统一大奖赛名翻译函数，不区分大小写
+ */
+export const translateGrandPrix = (gpName: string | undefined): string => {
+    if (!gpName) return '';
+    const trimmed = gpName.trim();
+    return (
+        GP_TRANSLATIONS[trimmed] ||
+        GP_TRANSLATIONS_LOWER[trimmed.toLowerCase()] ||
+        trimmed
+    );
 };
 
 export const DRIVER_TRANSLATIONS: Record<string, string> = Object.fromEntries(

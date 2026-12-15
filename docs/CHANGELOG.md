@@ -2,6 +2,14 @@
 
 记录 `f1express` 的主要版本变更、架构调整与发布说明。
 
+## 2026-12-15: v1.7.2 - 补齐 2027 缺失国旗、赛道规格并修复大小写翻译漏洞
+- 2027 赛道与国旗素材补齐
+  - 新增 `storage/photos/seasons/flags/Portugal.svg`、`Turkey.svg`，修复 R9 葡萄牙与 R17 土耳其国旗破图并更新 `photos/index.json`。
+  - 补全 `collector/config/circuit_metadata.json` 与 `schedule_2027.json` 中 R1 巴林（恢复 Sakhir 5.412km / 57 圈）、R2 沙特（Jeddah）、R9 葡萄牙（Portimão）、R17 土耳其（Istanbul Park）的完整赛道参数。
+- 翻译流程修复
+  - `src/utils/translations.ts`：`translateCountry()` 改为真正不区分大小写查找（修复 `PORTUGAL` / `TURKEY` 全大写未命中 Title Case 键的问题）；`GP_TRANSLATIONS` 补全葡萄牙、土耳其、加拿大、意大利、西班牙、墨西哥城、圣保罗等标准英文大奖赛名并新增 `translateGrandPrix()`。
+  - `src/pages/NewSeasonPage.tsx`：补齐 2027 新增分站译名，并将巴林站译名恢复为「巴林大奖赛」。
+
 ## 2026-12-15: v1.7.1 - 修复赛程页 2026 历史数据被误过滤及跨年动态赛季残留
 - `src/pages/RacesPage.tsx`：移除硬编码的 `r.season !== 2026` 过滤，改为仅对尚未归档的当前活跃赛季 `activeSeason` 叠加实时 JSON，已归档进 `f1.db` 的 2026 赛季 23 站完整展示在 `/races` 赛程页中。
 - `src/utils/f1-data/processors.ts`：`mergeDynamicRaceResults` 改用动态 `liveSeason`，避免下赛季动态赛果被记入 `2026`。

@@ -34,11 +34,11 @@
             }
         ],
         "circuitSpecs": {
-            "length": "5.543km",
-            "first_gp": 1999,
-            "laps": 56,
-            "distance": "310.418km",
-            "record": "1:34.080 (Sebastian Vettel (2017))"
+            "length": "5.412km",
+            "first_gp": 2004,
+            "laps": 57,
+            "distance": "308.238km",
+            "record": "1:31.447 (Pedro de la Rosa (2005))"
         },
         "gmtOffset": "+03:00",
         "trackSlug": "sakhir"
@@ -77,7 +77,13 @@
                 "time": "2027-03-21T21:00:00+03:00"
             }
         ],
-        "circuitSpecs": {},
+        "circuitSpecs": {
+            "length": "6.174km",
+            "first_gp": 2021,
+            "laps": 50,
+            "distance": "308.45km",
+            "record": "1:30.734 (Lewis Hamilton (2021))"
+        },
         "gmtOffset": "+03:00",
         "trackSlug": "jeddah"
     },
@@ -379,7 +385,13 @@
                 "time": "2027-06-20T15:00:00+01:00"
             }
         ],
-        "circuitSpecs": {},
+        "circuitSpecs": {
+            "length": "4.653km",
+            "first_gp": 2020,
+            "laps": 66,
+            "distance": "306.826km",
+            "record": "1:18.750 (Lewis Hamilton (2020))"
+        },
         "gmtOffset": "+01:00",
         "trackSlug": "algarveinternationalcircuit"
     },
@@ -725,7 +737,13 @@
                 "time": "2027-10-03T15:00:00+03:00"
             }
         ],
-        "circuitSpecs": {},
+        "circuitSpecs": {
+            "length": "5.338km",
+            "first_gp": 2005,
+            "laps": 58,
+            "distance": "309.396km",
+            "record": "1:24.770 (Juan Pablo Montoya (2005))"
+        },
         "gmtOffset": "+03:00",
         "trackSlug": "istanbul"
     },
