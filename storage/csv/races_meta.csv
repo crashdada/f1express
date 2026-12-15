@@ -1,4 +1,27 @@
 year,round,event_id,circuit,gp_name,country,location,dates,slug,url,status
+2026,1,1279,"Melbourne, AUSTRALIA",Australian Grand Prix,AUSTRALIA,Melbourne,2026-03-08 - 2026-03-08,australia,https://www.formula1.com/en/racing/2026/australia,Finished
+2026,2,1280,"Shanghai, CHINA",Chinese Grand Prix,CHINA,Shanghai,2026-03-15 - 2026-03-15,china,https://www.formula1.com/en/racing/2026/china,Finished
+2026,3,1281,"Suzuka, JAPAN",Japanese Grand Prix,JAPAN,Suzuka,2026-03-29 - 2026-03-29,japan,https://www.formula1.com/en/racing/2026/japan,Finished
+2026,4,1284,"Miami, USA",Miami Grand Prix,USA,Miami,2026-05-03 - 2026-05-03,miami,https://www.formula1.com/en/racing/2026/miami,Finished
+2026,5,1285,"Montreal, CANADA",Canadian Grand Prix,CANADA,Montreal,2026-05-24 - 2026-05-24,canada,https://www.formula1.com/en/racing/2026/canada,Finished
+2026,6,1286,"Monaco, MONACO",Monaco Grand Prix,MONACO,Monaco,2026-06-07 - 2026-06-07,monaco,https://www.formula1.com/en/racing/2026/monaco,Finished
+2026,7,1287,"Barcelona, SPAIN",Spanish Grand Prix,SPAIN,Barcelona,2026-06-14 - 2026-06-14,barcelona-catalunya,https://www.formula1.com/en/racing/2026/barcelona-catalunya,Finished
+2026,8,1288,"Spielberg, AUSTRIA",Austrian Grand Prix,AUSTRIA,Spielberg,2026-06-28 - 2026-06-28,austria,https://www.formula1.com/en/racing/2026/austria,Finished
+2026,9,1289,"Silverstone, UNITED KINGDOM",British Grand Prix,UNITED KINGDOM,Silverstone,2026-07-05 - 2026-07-05,great-britain,https://www.formula1.com/en/racing/2026/great-britain,Finished
+2026,10,1290,"Spa-Francorchamps, BELGIUM",Belgian Grand Prix,BELGIUM,Spa-Francorchamps,2026-07-19 - 2026-07-19,belgium,https://www.formula1.com/en/racing/2026/belgium,Finished
+2026,11,1291,"Budapest, HUNGARY",Hungarian Grand Prix,HUNGARY,Budapest,2026-07-26 - 2026-07-26,hungary,https://www.formula1.com/en/racing/2026/hungary,Finished
+2026,12,1292,"Zandvoort, NETHERLANDS",Dutch Grand Prix,NETHERLANDS,Zandvoort,2026-08-23 - 2026-08-23,netherlands,https://www.formula1.com/en/racing/2026/netherlands,Finished
+2026,13,1293,"Monza, ITALY",Italian Grand Prix,ITALY,Monza,2026-09-06 - 2026-09-06,italy,https://www.formula1.com/en/racing/2026/italy,Finished
+2026,14,1294,"Madrid, SPAIN",Spanish Grand Prix,SPAIN,Madrid,2026-09-13 - 2026-09-13,spain,https://www.formula1.com/en/racing/2026/spain,Finished
+2026,15,1295,"Baku, AZERBAIJAN",Azerbaijan Grand Prix,AZERBAIJAN,Baku,2026-09-26 - 2026-09-26,azerbaijan,https://www.formula1.com/en/racing/2026/azerbaijan,Finished
+2026,16,1308,"Kuala Lumpur, MALAYSIA",Bahrain Grand Prix,MALAYSIA,Kuala Lumpur,2026-10-04 - 2026-10-04,bahrain,https://www.formula1.com/en/racing/2026/bahrain,Finished
+2026,17,1296,"Singapore, SINGAPORE",Singapore Grand Prix,SINGAPORE,Singapore,2026-10-11 - 2026-10-11,singapore,https://www.formula1.com/en/racing/2026/singapore,Finished
+2026,18,1297,"Austin, USA",United States Grand Prix,USA,Austin,2026-10-25 - 2026-10-25,united-states,https://www.formula1.com/en/racing/2026/united-states,Finished
+2026,19,1298,"Mexico City, MEXICO",Mexico City Grand Prix,MEXICO,Mexico City,2026-11-01 - 2026-11-01,mexico,https://www.formula1.com/en/racing/2026/mexico,Finished
+2026,20,1299,"Sao Paulo, BRAZIL",Sao Paulo Grand Prix,BRAZIL,Sao Paulo,2026-11-08 - 2026-11-08,brazil,https://www.formula1.com/en/racing/2026/brazil,Finished
+2026,21,1300,"Las Vegas, USA",Las Vegas Grand Prix,USA,Las Vegas,2026-11-21 - 2026-11-21,las-vegas,https://www.formula1.com/en/racing/2026/las-vegas,Finished
+2026,22,1301,"Lusail, QATAR",Qatar Grand Prix,QATAR,Lusail,2026-11-29 - 2026-11-29,qatar,https://www.formula1.com/en/racing/2026/qatar,Finished
+2026,23,1302,"Yas Marina, UAE",Abu Dhabi Grand Prix,UAE,Yas Marina,2026-12-06 - 2026-12-06,united-arab-emirates,https://www.formula1.com/en/racing/2026/united-arab-emirates,Finished
 2025,1,1254,"Albert Park Grand Prix Circuit, Melbourne",Australia Grand Prix,Australia,,2025/3/14 - 2025/3/16,,,Finished
 2025,2,1255,"Shanghai International Circuit, Shanghai",China Grand Prix,China,,2025/3/21 - 2025/3/23,,,Finished
 2025,3,1256,"Suzuka Circuit, Suzuka",Japan Grand Prix,Japan,,2025/4/4 - 2025/4/6,,,Finished

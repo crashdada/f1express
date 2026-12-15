@@ -1,4 +1,506 @@
 position,number,first_name,last_name,code,team,laps,time,points,year,round,event_id,index
+1,63.0,George,Russell,RUS,Mercedes,58.0,1:23:06.801,25.0,2026,1,1279,1
+2,12.0,Kimi,Antonelli,ANT,Mercedes,58.0,+2.974s,18.0,2026,1,1279,2
+3,16.0,Charles,Leclerc,LEC,Ferrari,58.0,+15.519s,15.0,2026,1,1279,3
+4,44.0,Lewis,Hamilton,HAM,Ferrari,58.0,+16.144s,12.0,2026,1,1279,4
+5,1.0,Lando,Norris,NOR,McLaren,58.0,+51.741s,10.0,2026,1,1279,5
+6,3.0,Max,Verstappen,VER,Red Bull,58.0,+54.617s,8.0,2026,1,1279,6
+7,87.0,Oliver,Bearman,BEA,Haas,57.0,+1 lap,6.0,2026,1,1279,7
+8,41.0,Arvid,Lindblad,LIN,Racing Bulls,57.0,+1 lap,4.0,2026,1,1279,8
+9,5.0,Gabriel,Bortoleto,BOR,Audi,57.0,+1 lap,2.0,2026,1,1279,9
+10,10.0,Pierre,Gasly,GAS,Alpine,57.0,+1 lap,1.0,2026,1,1279,10
+11,31.0,Esteban,Ocon,OCO,Haas,57.0,+1 lap,0.0,2026,1,1279,11
+12,23.0,Alexander,Albon,ALB,Williams,57.0,+1 lap,0.0,2026,1,1279,12
+13,30.0,Liam,Lawson,LAW,Racing Bulls,57.0,+1 lap,0.0,2026,1,1279,13
+14,43.0,Franco,Colapinto,COL,Alpine,56.0,+2 laps,0.0,2026,1,1279,14
+15,55.0,Carlos,Sainz,SAI,Williams,56.0,+2 laps,0.0,2026,1,1279,15
+16,11.0,Sergio,Perez,PER,Cadillac,55.0,+3 laps,0.0,2026,1,1279,16
+NC,18.0,Lance,Stroll,STR,Aston Martin,43.0,+15 laps,0.0,2026,1,1279,17
+NC,14.0,Fernando,Alonso,ALO,Aston Martin,21.0,DNF,0.0,2026,1,1279,18
+NC,77.0,Valtteri,Bottas,BOT,Cadillac,15.0,DNF,0.0,2026,1,1279,19
+NC,6.0,Isack,Hadjar,HAD,Red Bull,10.0,DNF,0.0,2026,1,1279,20
+NC,81.0,Oscar,Piastri,PIA,McLaren,0.0,DNS,0.0,2026,1,1279,21
+NC,27.0,Nico,Hulkenberg,HUL,Audi,0.0,DNS,0.0,2026,1,1279,22
+1,12.0,Kimi,Antonelli,ANT,Mercedes,56.0,1:33:15.607,25.0,2026,2,1280,23
+2,63.0,George,Russell,RUS,Mercedes,56.0,+5.515s,18.0,2026,2,1280,24
+3,44.0,Lewis,Hamilton,HAM,Ferrari,56.0,+25.267s,15.0,2026,2,1280,25
+4,16.0,Charles,Leclerc,LEC,Ferrari,56.0,+28.894s,12.0,2026,2,1280,26
+5,87.0,Oliver,Bearman,BEA,Haas,56.0,+57.268s,10.0,2026,2,1280,27
+6,10.0,Pierre,Gasly,GAS,Alpine,56.0,+59.647s,8.0,2026,2,1280,28
+7,30.0,Liam,Lawson,LAW,Racing Bulls,56.0,+80.588s,6.0,2026,2,1280,29
+8,6.0,Isack,Hadjar,HAD,Red Bull,56.0,+87.247s,4.0,2026,2,1280,30
+9,55.0,Carlos,Sainz,SAI,Williams,55.0,+1 lap,2.0,2026,2,1280,31
+10,43.0,Franco,Colapinto,COL,Alpine,55.0,+1 lap,1.0,2026,2,1280,32
+11,27.0,Nico,Hulkenberg,HUL,Audi,55.0,+1 lap,0.0,2026,2,1280,33
+12,41.0,Arvid,Lindblad,LIN,Racing Bulls,55.0,+1 lap,0.0,2026,2,1280,34
+13,77.0,Valtteri,Bottas,BOT,Cadillac,55.0,+1 lap,0.0,2026,2,1280,35
+14,31.0,Esteban,Ocon,OCO,Haas,55.0,+1 lap,0.0,2026,2,1280,36
+15,11.0,Sergio,Perez,PER,Cadillac,55.0,+1 lap,0.0,2026,2,1280,37
+NC,3.0,Max,Verstappen,VER,Red Bull,45.0,DNF,0.0,2026,2,1280,38
+NC,14.0,Fernando,Alonso,ALO,Aston Martin,32.0,DNF,0.0,2026,2,1280,39
+NC,18.0,Lance,Stroll,STR,Aston Martin,9.0,DNF,0.0,2026,2,1280,40
+NC,81.0,Oscar,Piastri,PIA,McLaren,0.0,DNS,0.0,2026,2,1280,41
+NC,1.0,Lando,Norris,NOR,McLaren,0.0,DNS,0.0,2026,2,1280,42
+NC,5.0,Gabriel,Bortoleto,BOR,Audi,0.0,DNS,0.0,2026,2,1280,43
+NC,23.0,Alexander,Albon,ALB,Williams,0.0,DNS,0.0,2026,2,1280,44
+1,12.0,Kimi,Antonelli,ANT,Mercedes,53.0,1:28:03.403,25.0,2026,3,1281,45
+2,81.0,Oscar,Piastri,PIA,McLaren,53.0,+13.722s,18.0,2026,3,1281,46
+3,16.0,Charles,Leclerc,LEC,Ferrari,53.0,+15.270s,15.0,2026,3,1281,47
+4,63.0,George,Russell,RUS,Mercedes,53.0,+15.754s,12.0,2026,3,1281,48
+5,1.0,Lando,Norris,NOR,McLaren,53.0,+23.479s,10.0,2026,3,1281,49
+6,44.0,Lewis,Hamilton,HAM,Ferrari,53.0,+25.037s,8.0,2026,3,1281,50
+7,10.0,Pierre,Gasly,GAS,Alpine,53.0,+32.340s,6.0,2026,3,1281,51
+8,3.0,Max,Verstappen,VER,Red Bull,53.0,+32.677s,4.0,2026,3,1281,52
+9,30.0,Liam,Lawson,LAW,Racing Bulls,53.0,+50.180s,2.0,2026,3,1281,53
+10,31.0,Esteban,Ocon,OCO,Haas,53.0,+51.216s,1.0,2026,3,1281,54
+11,27.0,Nico,Hulkenberg,HUL,Audi,53.0,+52.280s,0.0,2026,3,1281,55
+12,6.0,Isack,Hadjar,HAD,Red Bull,53.0,+56.154s,0.0,2026,3,1281,56
+13,5.0,Gabriel,Bortoleto,BOR,Audi,53.0,+59.078s,0.0,2026,3,1281,57
+14,41.0,Arvid,Lindblad,LIN,Racing Bulls,53.0,+59.848s,0.0,2026,3,1281,58
+15,55.0,Carlos,Sainz,SAI,Williams,53.0,+65.008s,0.0,2026,3,1281,59
+16,43.0,Franco,Colapinto,COL,Alpine,53.0,+65.773s,0.0,2026,3,1281,60
+17,11.0,Sergio,Perez,PER,Cadillac,53.0,+92.453s,0.0,2026,3,1281,61
+18,14.0,Fernando,Alonso,ALO,Aston Martin,52.0,+1 lap,0.0,2026,3,1281,62
+19,77.0,Valtteri,Bottas,BOT,Cadillac,52.0,+1 lap,0.0,2026,3,1281,63
+20,23.0,Alexander,Albon,ALB,Williams,51.0,+2 laps,0.0,2026,3,1281,64
+NC,18.0,Lance,Stroll,STR,Aston Martin,30.0,DNF,0.0,2026,3,1281,65
+NC,87.0,Oliver,Bearman,BEA,Haas,20.0,DNF,0.0,2026,3,1281,66
+1,12.0,Kimi,Antonelli,ANT,Mercedes,57.0,1:33:19.273,25.0,2026,4,1284,67
+2,1.0,Lando,Norris,NOR,McLaren,57.0,+3.264s,18.0,2026,4,1284,68
+3,81.0,Oscar,Piastri,PIA,McLaren,57.0,+27.092s,15.0,2026,4,1284,69
+4,63.0,George,Russell,RUS,Mercedes,57.0,+43.051s,12.0,2026,4,1284,70
+5,3.0,Max,Verstappen,VER,Red Bull,57.0,+48.949s,10.0,2026,4,1284,71
+6,44.0,Lewis,Hamilton,HAM,Ferrari,57.0,+53.753s,8.0,2026,4,1284,72
+7,43.0,Franco,Colapinto,COL,Alpine,57.0,+61.871s,6.0,2026,4,1284,73
+8,16.0,Charles,Leclerc,LEC,Ferrari,57.0,+64.245s,4.0,2026,4,1284,74
+9,55.0,Carlos,Sainz,SAI,Williams,57.0,+82.072s,2.0,2026,4,1284,75
+10,23.0,Alexander,Albon,ALB,Williams,57.0,+90.972s,1.0,2026,4,1284,76
+11,87.0,Oliver,Bearman,BEA,Haas,56.0,+1 lap,0.0,2026,4,1284,77
+12,5.0,Gabriel,Bortoleto,BOR,Audi,56.0,+1 lap,0.0,2026,4,1284,78
+13,31.0,Esteban,Ocon,OCO,Haas,56.0,+1 lap,0.0,2026,4,1284,79
+14,41.0,Arvid,Lindblad,LIN,Racing Bulls,56.0,+1 lap,0.0,2026,4,1284,80
+15,14.0,Fernando,Alonso,ALO,Aston Martin,56.0,+1 lap,0.0,2026,4,1284,81
+16,11.0,Sergio,Perez,PER,Cadillac,56.0,+1 lap,0.0,2026,4,1284,82
+17,18.0,Lance,Stroll,STR,Aston Martin,56.0,+1 lap,0.0,2026,4,1284,83
+18,77.0,Valtteri,Bottas,BOT,Cadillac,55.0,+2 laps,0.0,2026,4,1284,84
+NC,27.0,Nico,Hulkenberg,HUL,Audi,7.0,DNF,0.0,2026,4,1284,85
+NC,30.0,Liam,Lawson,LAW,Racing Bulls,6.0,DNF,0.0,2026,4,1284,86
+NC,10.0,Pierre,Gasly,GAS,Alpine,4.0,DNF,0.0,2026,4,1284,87
+NC,6.0,Isack,Hadjar,HAD,Red Bull,4.0,DNF,0.0,2026,4,1284,88
+1,12.0,Kimi,Antonelli,ANT,Mercedes,68.0,1:28:15.758,25.0,2026,5,1285,89
+2,44.0,Lewis,Hamilton,HAM,Ferrari,68.0,+10.768s,18.0,2026,5,1285,90
+3,3.0,Max,Verstappen,VER,Red Bull,68.0,+11.276s,15.0,2026,5,1285,91
+4,16.0,Charles,Leclerc,LEC,Ferrari,68.0,+44.151s,12.0,2026,5,1285,92
+5,6.0,Isack,Hadjar,HAD,Red Bull,67.0,+1 lap,10.0,2026,5,1285,93
+6,43.0,Franco,Colapinto,COL,Alpine,67.0,+1 lap,8.0,2026,5,1285,94
+7,30.0,Liam,Lawson,LAW,Racing Bulls,67.0,+1 lap,6.0,2026,5,1285,95
+8,10.0,Pierre,Gasly,GAS,Alpine,67.0,+1 lap,4.0,2026,5,1285,96
+9,55.0,Carlos,Sainz,SAI,Williams,67.0,+1 lap,2.0,2026,5,1285,97
+10,87.0,Oliver,Bearman,BEA,Haas,67.0,+1 lap,1.0,2026,5,1285,98
+11,81.0,Oscar,Piastri,PIA,McLaren,66.0,+2 laps,0.0,2026,5,1285,99
+12,27.0,Nico,Hulkenberg,HUL,Audi,66.0,+2 laps,0.0,2026,5,1285,100
+13,5.0,Gabriel,Bortoleto,BOR,Audi,66.0,+2 laps,0.0,2026,5,1285,101
+14,31.0,Esteban,Ocon,OCO,Haas,66.0,+2 laps,0.0,2026,5,1285,102
+15,18.0,Lance,Stroll,STR,Aston Martin,64.0,+4 laps,0.0,2026,5,1285,103
+16,77.0,Valtteri,Bottas,BOT,Cadillac,64.0,+4 laps,0.0,2026,5,1285,104
+NC,11.0,Sergio,Perez,PER,Cadillac,39.0,DNF,0.0,2026,5,1285,105
+NC,1.0,Lando,Norris,NOR,McLaren,38.0,DNF,0.0,2026,5,1285,106
+NC,63.0,George,Russell,RUS,Mercedes,29.0,DNF,0.0,2026,5,1285,107
+NC,14.0,Fernando,Alonso,ALO,Aston Martin,23.0,DNF,0.0,2026,5,1285,108
+NC,23.0,Alexander,Albon,ALB,Williams,11.0,DNF,0.0,2026,5,1285,109
+NC,41.0,Arvid,Lindblad,LIN,Racing Bulls,0.0,DNS,0.0,2026,5,1285,110
+1,12.0,Kimi,Antonelli,ANT,Mercedes,78.0,2:23:31.243,25.0,2026,6,1286,111
+2,44.0,Lewis,Hamilton,HAM,Ferrari,78.0,+6.271s,18.0,2026,6,1286,112
+3,6.0,Isack,Hadjar,HAD,Red Bull,78.0,+23.394s,15.0,2026,6,1286,113
+4,81.0,Oscar,Piastri,PIA,McLaren,78.0,+24.261s,12.0,2026,6,1286,114
+5,30.0,Liam,Lawson,LAW,Racing Bulls,78.0,+26.553s,10.0,2026,6,1286,115
+6,41.0,Arvid,Lindblad,LIN,Racing Bulls,78.0,+29.010s,8.0,2026,6,1286,116
+7,10.0,Pierre,Gasly,GAS,Alpine,78.0,+30.369s,6.0,2026,6,1286,117
+8,23.0,Alexander,Albon,ALB,Williams,78.0,+33.413s,4.0,2026,6,1286,118
+9,31.0,Esteban,Ocon,OCO,Haas,78.0,+37.140s,2.0,2026,6,1286,119
+10,14.0,Fernando,Alonso,ALO,Aston Martin,78.0,+41.899s,1.0,2026,6,1286,120
+11,5.0,Gabriel,Bortoleto,BOR,Audi,78.0,+42.748s,0.0,2026,6,1286,121
+12,63.0,George,Russell,RUS,Mercedes,78.0,+43.353s,0.0,2026,6,1286,122
+13,27.0,Nico,Hulkenberg,HUL,Audi,78.0,+44.102s,0.0,2026,6,1286,123
+14,43.0,Franco,Colapinto,COL,Alpine,78.0,+48.964s,0.0,2026,6,1286,124
+15,11.0,Sergio,Perez,PER,Cadillac,78.0,+49.153s,0.0,2026,6,1286,125
+16,55.0,Carlos,Sainz,SAI,Williams,70.0,DNF,0.0,2026,6,1286,126
+NC,16.0,Charles,Leclerc,LEC,Ferrari,64.0,DNF,0.0,2026,6,1286,127
+NC,18.0,Lance,Stroll,STR,Aston Martin,56.0,DNF,0.0,2026,6,1286,128
+NC,1.0,Lando,Norris,NOR,McLaren,43.0,DNF,0.0,2026,6,1286,129
+NC,87.0,Oliver,Bearman,BEA,Haas,27.0,DNF,0.0,2026,6,1286,130
+NC,77.0,Valtteri,Bottas,BOT,Cadillac,15.0,DNF,0.0,2026,6,1286,131
+NC,3.0,Max,Verstappen,VER,Red Bull,0.0,DNF,0.0,2026,6,1286,132
+1,44.0,Lewis,Hamilton,HAM,Ferrari,66.0,1:32:28.105,25.0,2026,7,1287,133
+2,63.0,George,Russell,RUS,Mercedes,66.0,+19.561s,18.0,2026,7,1287,134
+3,1.0,Lando,Norris,NOR,McLaren,66.0,+23.719s,15.0,2026,7,1287,135
+4,3.0,Max,Verstappen,VER,Red Bull,66.0,+40.497s,12.0,2026,7,1287,136
+5,81.0,Oscar,Piastri,PIA,McLaren,66.0,+58.661s,10.0,2026,7,1287,137
+6,6.0,Isack,Hadjar,HAD,Red Bull,65.0,+1 lap,8.0,2026,7,1287,138
+7,10.0,Pierre,Gasly,GAS,Alpine,65.0,+1 lap,6.0,2026,7,1287,139
+8,30.0,Liam,Lawson,LAW,Racing Bulls,65.0,+1 lap,4.0,2026,7,1287,140
+9,41.0,Arvid,Lindblad,LIN,Racing Bulls,65.0,+1 lap,2.0,2026,7,1287,141
+10,43.0,Franco,Colapinto,COL,Alpine,65.0,+1 lap,1.0,2026,7,1287,142
+11,5.0,Gabriel,Bortoleto,BOR,Audi,64.0,+2 laps,0.0,2026,7,1287,143
+12,55.0,Carlos,Sainz,SAI,Williams,64.0,+2 laps,0.0,2026,7,1287,144
+13,31.0,Esteban,Ocon,OCO,Haas,64.0,+2 laps,0.0,2026,7,1287,145
+14,11.0,Sergio,Perez,PER,Cadillac,63.0,+3 laps,0.0,2026,7,1287,146
+15,16.0,Charles,Leclerc,LEC,Ferrari,62.0,DNF,0.0,2026,7,1287,147
+16,12.0,Kimi,Antonelli,ANT,Mercedes,61.0,DNF,0.0,2026,7,1287,148
+17,87.0,Oliver,Bearman,BEA,Haas,60.0,DNF,0.0,2026,7,1287,149
+NC,23.0,Alexander,Albon,ALB,Williams,55.0,+11 laps,0.0,2026,7,1287,150
+NC,14.0,Fernando,Alonso,ALO,Aston Martin,37.0,DNF,0.0,2026,7,1287,151
+NC,27.0,Nico,Hulkenberg,HUL,Audi,29.0,DNF,0.0,2026,7,1287,152
+NC,77.0,Valtteri,Bottas,BOT,Cadillac,15.0,DNF,0.0,2026,7,1287,153
+NC,18.0,Lance,Stroll,STR,Aston Martin,5.0,DNF,0.0,2026,7,1287,154
+1,63.0,George,Russell,RUS,Mercedes,71.0,1:26:37.979,25.0,2026,8,1288,155
+2,3.0,Max,Verstappen,VER,Red Bull,71.0,+1.611s,18.0,2026,8,1288,156
+3,12.0,Kimi,Antonelli,ANT,Mercedes,71.0,+1.986s,15.0,2026,8,1288,157
+4,81.0,Oscar,Piastri,PIA,McLaren,71.0,+21.809s,12.0,2026,8,1288,158
+5,44.0,Lewis,Hamilton,HAM,Ferrari,71.0,+26.393s,10.0,2026,8,1288,159
+6,6.0,Isack,Hadjar,HAD,Red Bull,71.0,+29.399s,8.0,2026,8,1288,160
+7,1.0,Lando,Norris,NOR,McLaren,71.0,+31.505s,6.0,2026,8,1288,161
+8,16.0,Charles,Leclerc,LEC,Ferrari,71.0,+45.659s,4.0,2026,8,1288,162
+9,30.0,Liam,Lawson,LAW,Racing Bulls,70.0,+1 lap,2.0,2026,8,1288,163
+10,41.0,Arvid,Lindblad,LIN,Racing Bulls,70.0,+1 lap,1.0,2026,8,1288,164
+11,5.0,Gabriel,Bortoleto,BOR,Audi,70.0,+1 lap,0.0,2026,8,1288,165
+12,27.0,Nico,Hulkenberg,HUL,Audi,70.0,+1 lap,0.0,2026,8,1288,166
+13,10.0,Pierre,Gasly,GAS,Alpine,70.0,+1 lap,0.0,2026,8,1288,167
+14,87.0,Oliver,Bearman,BEA,Haas,70.0,+1 lap,0.0,2026,8,1288,168
+15,43.0,Franco,Colapinto,COL,Alpine,70.0,+1 lap,0.0,2026,8,1288,169
+16,31.0,Esteban,Ocon,OCO,Haas,69.0,+2 laps,0.0,2026,8,1288,170
+17,23.0,Alexander,Albon,ALB,Williams,69.0,+2 laps,0.0,2026,8,1288,171
+18,14.0,Fernando,Alonso,ALO,Aston Martin,68.0,+3 laps,0.0,2026,8,1288,172
+NC,18.0,Lance,Stroll,STR,Aston Martin,45.0,DNF,0.0,2026,8,1288,173
+NC,55.0,Carlos,Sainz,SAI,Williams,23.0,DNF,0.0,2026,8,1288,174
+NC,11.0,Sergio,Perez,PER,Cadillac,4.0,DNF,0.0,2026,8,1288,175
+NC,77.0,Valtteri,Bottas,BOT,Cadillac,2.0,DNF,0.0,2026,8,1288,176
+1,16.0,Charles,Leclerc,LEC,Ferrari,52.0,1:27:11.335,25.0,2026,9,1289,177
+2,63.0,George,Russell,RUS,Mercedes,52.0,+0.427s,18.0,2026,9,1289,178
+3,44.0,Lewis,Hamilton,HAM,Ferrari,52.0,+0.772s,15.0,2026,9,1289,179
+4,1.0,Lando,Norris,NOR,McLaren,52.0,+1.149s,12.0,2026,9,1289,180
+5,6.0,Isack,Hadjar,HAD,Red Bull,52.0,+1.598s,10.0,2026,9,1289,181
+6,30.0,Liam,Lawson,LAW,Racing Bulls,52.0,+2.023s,8.0,2026,9,1289,182
+7,41.0,Arvid,Lindblad,LIN,Racing Bulls,52.0,+2.214s,6.0,2026,9,1289,183
+8,5.0,Gabriel,Bortoleto,BOR,Audi,52.0,+2.413s,4.0,2026,9,1289,184
+9,43.0,Franco,Colapinto,COL,Alpine,52.0,+3.229s,2.0,2026,9,1289,185
+10,10.0,Pierre,Gasly,GAS,Alpine,52.0,+3.445s,1.0,2026,9,1289,186
+11,81.0,Oscar,Piastri,PIA,McLaren,52.0,+4.014s,0.0,2026,9,1289,187
+12,87.0,Oliver,Bearman,BEA,Haas,52.0,+5.245s,0.0,2026,9,1289,188
+13,31.0,Esteban,Ocon,OCO,Haas,52.0,+5.512s,0.0,2026,9,1289,189
+14,11.0,Sergio,Perez,PER,Cadillac,52.0,+7.403s,0.0,2026,9,1289,190
+15,12.0,Kimi,Antonelli,ANT,Mercedes,52.0,+8.005s,0.0,2026,9,1289,191
+16,77.0,Valtteri,Bottas,BOT,Cadillac,52.0,+8.162s,0.0,2026,9,1289,192
+17,55.0,Carlos,Sainz,SAI,Williams,51.0,+1 lap,0.0,2026,9,1289,193
+18,14.0,Fernando,Alonso,ALO,Aston Martin,51.0,+1 lap,0.0,2026,9,1289,194
+19,18.0,Lance,Stroll,STR,Aston Martin,51.0,+1 lap,0.0,2026,9,1289,195
+20,3.0,Max,Verstappen,VER,Red Bull,46.0,DNF,0.0,2026,9,1289,196
+NC,23.0,Alexander,Albon,ALB,Williams,43.0,DNF,0.0,2026,9,1289,197
+NC,27.0,Nico,Hulkenberg,HUL,Audi,36.0,DNF,0.0,2026,9,1289,198
+1,12.0,Kimi,Antonelli,ANT,Mercedes,44.0,1:24:42.479,25.0,2026,10,1290,199
+2,16.0,Charles,Leclerc,LEC,Ferrari,44.0,+1.952s,18.0,2026,10,1290,200
+3,3.0,Max,Verstappen,VER,Red Bull,44.0,+11.586s,15.0,2026,10,1290,201
+4,44.0,Lewis,Hamilton,HAM,Ferrari,44.0,+17.245s,12.0,2026,10,1290,202
+5,81.0,Oscar,Piastri,PIA,McLaren,44.0,+18.988s,10.0,2026,10,1290,203
+6,6.0,Isack,Hadjar,HAD,Red Bull,44.0,+23.307s,8.0,2026,10,1290,204
+7,1.0,Lando,Norris,NOR,McLaren,44.0,+24.014s,6.0,2026,10,1290,205
+8,5.0,Gabriel,Bortoleto,BOR,Audi,44.0,+49.140s,4.0,2026,10,1290,206
+9,41.0,Arvid,Lindblad,LIN,Racing Bulls,44.0,+50.406s,2.0,2026,10,1290,207
+10,43.0,Franco,Colapinto,COL,Alpine,44.0,+76.037s,1.0,2026,10,1290,208
+11,10.0,Pierre,Gasly,GAS,Alpine,44.0,+76.991s,0.0,2026,10,1290,209
+12,30.0,Liam,Lawson,LAW,Racing Bulls,44.0,+77.523s,0.0,2026,10,1290,210
+13,27.0,Nico,Hulkenberg,HUL,Audi,44.0,+78.348s,0.0,2026,10,1290,211
+14,87.0,Oliver,Bearman,BEA,Haas,44.0,+94.465s,0.0,2026,10,1290,212
+15,23.0,Alexander,Albon,ALB,Williams,44.0,+104.684s,0.0,2026,10,1290,213
+16,55.0,Carlos,Sainz,SAI,Williams,44.0,+105.856s,0.0,2026,10,1290,214
+17,31.0,Esteban,Ocon,OCO,Haas,44.0,+110.925s,0.0,2026,10,1290,215
+18,77.0,Valtteri,Bottas,BOT,Cadillac,43.0,+1 lap,0.0,2026,10,1290,216
+19,14.0,Fernando,Alonso,ALO,Aston Martin,42.0,+2 laps,0.0,2026,10,1290,217
+NC,18.0,Lance,Stroll,STR,Aston Martin,25.0,DNF,0.0,2026,10,1290,218
+NC,11.0,Sergio,Perez,PER,Cadillac,13.0,DNF,0.0,2026,10,1290,219
+NC,63.0,George,Russell,RUS,Mercedes,0.0,DNF,0.0,2026,10,1290,220
+1,1.0,Lando,Norris,NOR,McLaren,70.0,1:39:56.180,25.0,2026,11,1291,221
+2,3.0,Max,Verstappen,VER,Red Bull,70.0,+15.080s,18.0,2026,11,1291,222
+3,12.0,Kimi,Antonelli,ANT,Mercedes,70.0,+18.728s,15.0,2026,11,1291,223
+4,16.0,Charles,Leclerc,LEC,Ferrari,70.0,+23.840s,12.0,2026,11,1291,224
+5,44.0,Lewis,Hamilton,HAM,Ferrari,70.0,+24.540s,10.0,2026,11,1291,225
+6,6.0,Isack,Hadjar,HAD,Red Bull,70.0,+55.488s,8.0,2026,11,1291,226
+7,63.0,George,Russell,RUS,Mercedes,70.0,+57.503s,6.0,2026,11,1291,227
+8,30.0,Liam,Lawson,LAW,Racing Bulls,69.0,+1 lap,4.0,2026,11,1291,228
+9,27.0,Nico,Hulkenberg,HUL,Audi,69.0,+1 lap,2.0,2026,11,1291,229
+10,41.0,Arvid,Lindblad,LIN,Racing Bulls,69.0,+1 lap,1.0,2026,11,1291,230
+11,5.0,Gabriel,Bortoleto,BOR,Audi,69.0,+1 lap,0.0,2026,11,1291,231
+12,10.0,Pierre,Gasly,GAS,Alpine,69.0,+1 lap,0.0,2026,11,1291,232
+13,18.0,Lance,Stroll,STR,Aston Martin,69.0,+1 lap,0.0,2026,11,1291,233
+14,14.0,Fernando,Alonso,ALO,Aston Martin,69.0,+1 lap,0.0,2026,11,1291,234
+15,43.0,Franco,Colapinto,COL,Alpine,68.0,+2 laps,0.0,2026,11,1291,235
+16,31.0,Esteban,Ocon,OCO,Haas,68.0,+2 laps,0.0,2026,11,1291,236
+17,23.0,Alexander,Albon,ALB,Williams,68.0,+2 laps,0.0,2026,11,1291,237
+18,55.0,Carlos,Sainz,SAI,Williams,68.0,+2 laps,0.0,2026,11,1291,238
+19,87.0,Oliver,Bearman,BEA,Haas,68.0,+2 laps,0.0,2026,11,1291,239
+NC,81.0,Oscar,Piastri,PIA,McLaren,55.0,DNF,0.0,2026,11,1291,240
+NC,11.0,Sergio,Perez,PER,Cadillac,48.0,DNF,0.0,2026,11,1291,241
+NC,77.0,Valtteri,Bottas,BOT,Cadillac,13.0,DNF,0.0,2026,11,1291,242
+1,1.0,Lando,Norris,NOR,McLaren,72.0,2:04:44.859,25.0,2026,12,1292,243
+2,12.0,Kimi,Antonelli,ANT,Mercedes,72.0,+11.536s,18.0,2026,12,1292,244
+3,63.0,George,Russell,RUS,Mercedes,72.0,+15.906s,15.0,2026,12,1292,245
+4,44.0,Lewis,Hamilton,HAM,Ferrari,72.0,+16.755s,12.0,2026,12,1292,246
+5,16.0,Charles,Leclerc,LEC,Ferrari,72.0,+17.258s,10.0,2026,12,1292,247
+6,81.0,Oscar,Piastri,PIA,McLaren,72.0,+32.332s,8.0,2026,12,1292,248
+7,30.0,Liam,Lawson,LAW,Red Bull,72.0,+79.915s,6.0,2026,12,1292,249
+8,27.0,Nico,Hulkenberg,HUL,Audi,71.0,+1 lap,4.0,2026,12,1292,250
+9,14.0,Fernando,Alonso,ALO,Aston Martin,71.0,+1 lap,2.0,2026,12,1292,251
+10,10.0,Pierre,Gasly,GAS,Alpine,71.0,+1 lap,1.0,2026,12,1292,252
+11,22.0,Yuki,Tsunoda,TSU,Racing Bulls,71.0,+1 lap,0.0,2026,12,1292,253
+12,41.0,Arvid,Lindblad,LIN,Racing Bulls,71.0,+1 lap,0.0,2026,12,1292,254
+13,5.0,Gabriel,Bortoleto,BOR,Audi,71.0,+1 lap,0.0,2026,12,1292,255
+14,43.0,Franco,Colapinto,COL,Alpine,70.0,+2 laps,0.0,2026,12,1292,256
+15,11.0,Sergio,Perez,PER,Cadillac,70.0,+2 laps,0.0,2026,12,1292,257
+16,55.0,Carlos,Sainz,SAI,Williams,70.0,+2 laps,0.0,2026,12,1292,258
+17,23.0,Alexander,Albon,ALB,Williams,66.0,DNF,0.0,2026,12,1292,259
+NC,77.0,Valtteri,Bottas,BOT,Cadillac,61.0,DNF,0.0,2026,12,1292,260
+NC,31.0,Esteban,Ocon,OCO,Haas,52.0,DNF,0.0,2026,12,1292,261
+NC,18.0,Lance,Stroll,STR,Aston Martin,45.0,DNF,0.0,2026,12,1292,262
+NC,87.0,Oliver,Bearman,BEA,Haas,2.0,DNF,0.0,2026,12,1292,263
+NC,3.0,Max,Verstappen,VER,Red Bull,0.0,DNF,0.0,2026,12,1292,264
+1,12.0,Kimi,Antonelli,ANT,Mercedes,53.0,1:51:15.281,25.0,2026,13,1293,265
+2,63.0,George,Russell,RUS,Mercedes,53.0,+3.857s,18.0,2026,13,1293,266
+3,3.0,Max,Verstappen,VER,Red Bull,53.0,+14.718s,15.0,2026,13,1293,267
+4,1.0,Lando,Norris,NOR,McLaren,53.0,+19.056s,12.0,2026,13,1293,268
+5,81.0,Oscar,Piastri,PIA,McLaren,53.0,+19.253s,10.0,2026,13,1293,269
+6,44.0,Lewis,Hamilton,HAM,Ferrari,53.0,+24.655s,8.0,2026,13,1293,270
+7,10.0,Pierre,Gasly,GAS,Alpine,53.0,+27.351s,6.0,2026,13,1293,271
+8,41.0,Arvid,Lindblad,LIN,Racing Bulls,53.0,+45.136s,4.0,2026,13,1293,272
+9,43.0,Franco,Colapinto,COL,Alpine,53.0,+47.353s,2.0,2026,13,1293,273
+10,22.0,Yuki,Tsunoda,TSU,Racing Bulls,53.0,+58.187s,1.0,2026,13,1293,274
+11,5.0,Gabriel,Bortoleto,BOR,Audi,53.0,+65.187s,0.0,2026,13,1293,275
+12,27.0,Nico,Hulkenberg,HUL,Audi,53.0,+66.187s,0.0,2026,13,1293,276
+13,55.0,Carlos,Sainz,SAI,Williams,53.0,+74.117s,0.0,2026,13,1293,277
+14,30.0,Liam,Lawson,LAW,Red Bull,53.0,+75.609s,0.0,2026,13,1293,278
+15,87.0,Oliver,Bearman,BEA,Haas,53.0,+78.958s,0.0,2026,13,1293,279
+16,31.0,Esteban,Ocon,OCO,Haas,52.0,+1 lap,0.0,2026,13,1293,280
+17,23.0,Alexander,Albon,ALB,Williams,52.0,+1 lap,0.0,2026,13,1293,281
+18,11.0,Sergio,Perez,PER,Cadillac,52.0,+1 lap,0.0,2026,13,1293,282
+19,77.0,Valtteri,Bottas,BOT,Cadillac,51.0,+2 laps,0.0,2026,13,1293,283
+NC,18.0,Lance,Stroll,STR,Aston Martin,26.0,DNF,0.0,2026,13,1293,284
+NC,14.0,Fernando,Alonso,ALO,Aston Martin,23.0,DNF,0.0,2026,13,1293,285
+NC,16.0,Charles,Leclerc,LEC,Ferrari,1.0,DNF,0.0,2026,13,1293,286
+1,12.0,Kimi,Antonelli,ANT,Mercedes,57.0,1:34:23.754,25.0,2026,14,1294,287
+2,3.0,Max,Verstappen,VER,Red Bull,57.0,+4.351s,18.0,2026,14,1294,288
+3,1.0,Lando,Norris,NOR,McLaren,57.0,+5.089s,15.0,2026,14,1294,289
+4,16.0,Charles,Leclerc,LEC,Ferrari,57.0,+29.116s,12.0,2026,14,1294,290
+5,63.0,George,Russell,RUS,Mercedes,57.0,+29.829s,10.0,2026,14,1294,291
+6,30.0,Liam,Lawson,LAW,Red Bull,57.0,+86.746s,8.0,2026,14,1294,292
+7,43.0,Franco,Colapinto,COL,Alpine,57.0,+94.281s,6.0,2026,14,1294,293
+8,81.0,Oscar,Piastri,PIA,McLaren,57.0,+95.839s,4.0,2026,14,1294,294
+9,41.0,Arvid,Lindblad,LIN,Racing Bulls,56.0,+1 lap,2.0,2026,14,1294,295
+10,27.0,Nico,Hulkenberg,HUL,Audi,56.0,+1 lap,1.0,2026,14,1294,296
+11,31.0,Esteban,Ocon,OCO,Haas,56.0,+1 lap,0.0,2026,14,1294,297
+12,10.0,Pierre,Gasly,GAS,Alpine,56.0,+1 lap,0.0,2026,14,1294,298
+13,5.0,Gabriel,Bortoleto,BOR,Audi,56.0,+1 lap,0.0,2026,14,1294,299
+14,22.0,Yuki,Tsunoda,TSU,Racing Bulls,56.0,+1 lap,0.0,2026,14,1294,300
+15,23.0,Alexander,Albon,ALB,Williams,56.0,+1 lap,0.0,2026,14,1294,301
+16,87.0,Oliver,Bearman,BEA,Haas,56.0,+1 lap,0.0,2026,14,1294,302
+17,14.0,Fernando,Alonso,ALO,Aston Martin,55.0,+2 laps,0.0,2026,14,1294,303
+18,77.0,Valtteri,Bottas,BOT,Cadillac,54.0,+3 laps,0.0,2026,14,1294,304
+1,63.0,George,Russell,RUS,Mercedes,51.0,1:38:02.143,25.0,2026,15,1295,305
+2,3.0,Max,Verstappen,VER,Red Bull,51.0,+0.196s,18.0,2026,15,1295,306
+3,6.0,Isack,Hadjar,HAD,Red Bull,51.0,+10.704s,15.0,2026,15,1295,307
+4,16.0,Charles,Leclerc,LEC,Ferrari,51.0,+14.136s,12.0,2026,15,1295,308
+5,12.0,Kimi,Antonelli,ANT,Mercedes,51.0,+14.512s,10.0,2026,15,1295,309
+6,44.0,Lewis,Hamilton,HAM,Ferrari,51.0,+22.382s,8.0,2026,15,1295,310
+7,41.0,Arvid,Lindblad,LIN,Racing Bulls,51.0,+31.159s,6.0,2026,15,1295,311
+8,31.0,Esteban,Ocon,OCO,Haas,51.0,+31.189s,4.0,2026,15,1295,312
+9,87.0,Oliver,Bearman,BEA,Haas,51.0,+31.929s,2.0,2026,15,1295,313
+10,55.0,Carlos,Sainz,SAI,Williams,51.0,+32.416s,1.0,2026,15,1295,314
+11,27.0,Nico,Hulkenberg,HUL,Audi,51.0,+33.231s,0.0,2026,15,1295,315
+12,30.0,Liam,Lawson,LAW,Racing Bulls,51.0,+34.013s,0.0,2026,15,1295,316
+13,81.0,Oscar,Piastri,PIA,McLaren,51.0,+36.401s,0.0,2026,15,1295,317
+14,11.0,Sergio,Perez,PER,Cadillac,51.0,+41.400s,0.0,2026,15,1295,318
+15,5.0,Gabriel,Bortoleto,BOR,Audi,51.0,+44.230s,0.0,2026,15,1295,319
+16,77.0,Valtteri,Bottas,BOT,Cadillac,49.0,DNF,0.0,2026,15,1295,320
+NC,43.0,Franco,Colapinto,COL,Alpine,36.0,DNF,0.0,2026,15,1295,321
+NC,10.0,Pierre,Gasly,GAS,Alpine,35.0,DNF,0.0,2026,15,1295,322
+NC,1.0,Lando,Norris,NOR,McLaren,35.0,DNF,0.0,2026,15,1295,323
+NC,23.0,Alexander,Albon,ALB,Williams,29.0,DNF,0.0,2026,15,1295,324
+NC,14.0,Fernando,Alonso,ALO,Aston Martin,20.0,DNF,0.0,2026,15,1295,325
+NC,18.0,Lance,Stroll,STR,Aston Martin,7.0,DNF,0.0,2026,15,1295,326
+1,3.0,Max,Verstappen,VER,Red Bull,55.0,1:47:14.808,25.0,2026,16,1308,327
+2,12.0,Kimi,Antonelli,ANT,Mercedes,55.0,+2.307s,18.0,2026,16,1308,328
+3,44.0,Lewis,Hamilton,HAM,Ferrari,55.0,+4.919s,15.0,2026,16,1308,329
+4,16.0,Charles,Leclerc,LEC,Ferrari,55.0,+7.258s,12.0,2026,16,1308,330
+5,6.0,Isack,Hadjar,HAD,Red Bull,55.0,+8.571s,10.0,2026,16,1308,331
+6,81.0,Oscar,Piastri,PIA,McLaren,55.0,+9.454s,8.0,2026,16,1308,332
+7,30.0,Liam,Lawson,LAW,Racing Bulls,55.0,+12.753s,6.0,2026,16,1308,333
+8,14.0,Fernando,Alonso,ALO,Aston Martin,55.0,+13.372s,4.0,2026,16,1308,334
+9,1.0,Lando,Norris,NOR,McLaren,55.0,+13.993s,2.0,2026,16,1308,335
+10,41.0,Arvid,Lindblad,LIN,Racing Bulls,55.0,+15.928s,1.0,2026,16,1308,336
+11,27.0,Nico,Hulkenberg,HUL,Audi,55.0,+17.404s,0.0,2026,16,1308,337
+12,18.0,Lance,Stroll,STR,Aston Martin,55.0,+18.052s,0.0,2026,16,1308,338
+13,43.0,Franco,Colapinto,COL,Alpine,55.0,+18.997s,0.0,2026,16,1308,339
+14,87.0,Oliver,Bearman,BEA,Haas,55.0,+22.305s,0.0,2026,16,1308,340
+15,31.0,Esteban,Ocon,OCO,Haas,55.0,+22.532s,0.0,2026,16,1308,341
+16,10.0,Pierre,Gasly,GAS,Alpine,55.0,+23.315s,0.0,2026,16,1308,342
+17,55.0,Carlos,Sainz,SAI,Williams,55.0,+25.431s,0.0,2026,16,1308,343
+18,5.0,Gabriel,Bortoleto,BOR,Audi,55.0,+28.233s,0.0,2026,16,1308,344
+19,11.0,Sergio,Perez,PER,Cadillac,55.0,+29.310s,0.0,2026,16,1308,345
+20,63.0,George,Russell,RUS,Mercedes,49.0,DNF,0.0,2026,16,1308,346
+NC,23.0,Alexander,Albon,ALB,Williams,41.0,DNF,0.0,2026,16,1308,347
+NC,77.0,Valtteri,Bottas,BOT,Cadillac,7.0,DNF,0.0,2026,16,1308,348
+1,3.0,Max,Verstappen,VER,Red Bull,62.0,1:42:00.785,25.0,2026,17,1296,349
+2,16.0,Charles,Leclerc,LEC,Ferrari,62.0,+7.335s,18.0,2026,17,1296,350
+3,12.0,Kimi,Antonelli,ANT,Mercedes,62.0,+24.573s,15.0,2026,17,1296,351
+4,1.0,Lando,Norris,NOR,McLaren,62.0,+40.506s,12.0,2026,17,1296,352
+5,81.0,Oscar,Piastri,PIA,McLaren,62.0,+49.644s,10.0,2026,17,1296,353
+6,44.0,Lewis,Hamilton,HAM,Ferrari,62.0,+53.188s,8.0,2026,17,1296,354
+7,30.0,Liam,Lawson,LAW,Racing Bulls,62.0,+81.666s,6.0,2026,17,1296,355
+8,27.0,Nico,Hulkenberg,HUL,Audi,62.0,+83.386s,4.0,2026,17,1296,356
+9,63.0,George,Russell,RUS,Mercedes,62.0,+84.677s,2.0,2026,17,1296,357
+10,6.0,Isack,Hadjar,HAD,Red Bull,62.0,+90.862s,1.0,2026,17,1296,358
+11,10.0,Pierre,Gasly,GAS,Alpine,61.0,+1 lap,0.0,2026,17,1296,359
+12,87.0,Oliver,Bearman,BEA,Haas,61.0,+1 lap,0.0,2026,17,1296,360
+13,31.0,Esteban,Ocon,OCO,Haas,61.0,+1 lap,0.0,2026,17,1296,361
+14,55.0,Carlos,Sainz,SAI,Williams,61.0,+1 lap,0.0,2026,17,1296,362
+15,41.0,Arvid,Lindblad,LIN,Racing Bulls,61.0,+1 lap,0.0,2026,17,1296,363
+16,14.0,Fernando,Alonso,ALO,Aston Martin,61.0,+1 lap,0.0,2026,17,1296,364
+17,11.0,Sergio,Perez,PER,Cadillac,60.0,+2 laps,0.0,2026,17,1296,365
+18,23.0,Alexander,Albon,ALB,Williams,59.0,DNF,0.0,2026,17,1296,366
+19,77.0,Valtteri,Bottas,BOT,Cadillac,59.0,+3 laps,0.0,2026,17,1296,367
+NC,18.0,Lance,Stroll,STR,Aston Martin,36.0,DNF,0.0,2026,17,1296,368
+NC,43.0,Franco,Colapinto,COL,Alpine,29.0,DNF,0.0,2026,17,1296,369
+NC,5.0,Gabriel,Bortoleto,BOR,Audi,7.0,DNF,0.0,2026,17,1296,370
+1,12.0,Kimi,Antonelli,ANT,Mercedes,56.0,1:35:16.650,25.0,2026,18,1297,371
+2,16.0,Charles,Leclerc,LEC,Ferrari,56.0,+13.078s,18.0,2026,18,1297,372
+3,3.0,Max,Verstappen,VER,Red Bull,56.0,+17.485s,15.0,2026,18,1297,373
+4,44.0,Lewis,Hamilton,HAM,Ferrari,56.0,+18.515s,12.0,2026,18,1297,374
+5,1.0,Lando,Norris,NOR,McLaren,56.0,+30.521s,10.0,2026,18,1297,375
+6,6.0,Isack,Hadjar,HAD,Red Bull,56.0,+34.373s,8.0,2026,18,1297,376
+7,81.0,Oscar,Piastri,PIA,McLaren,56.0,+52.674s,6.0,2026,18,1297,377
+8,63.0,George,Russell,RUS,Mercedes,56.0,+54.303s,4.0,2026,18,1297,378
+9,30.0,Liam,Lawson,LAW,Racing Bulls,56.0,+79.183s,2.0,2026,18,1297,379
+10,10.0,Pierre,Gasly,GAS,Alpine,56.0,+87.516s,1.0,2026,18,1297,380
+11,27.0,Nico,Hulkenberg,HUL,Audi,56.0,+94.945s,0.0,2026,18,1297,381
+12,41.0,Arvid,Lindblad,LIN,Racing Bulls,55.0,+1 lap,0.0,2026,18,1297,382
+13,5.0,Gabriel,Bortoleto,BOR,Audi,55.0,+1 lap,0.0,2026,18,1297,383
+14,31.0,Esteban,Ocon,OCO,Haas,55.0,+1 lap,0.0,2026,18,1297,384
+15,18.0,Lance,Stroll,STR,Aston Martin,55.0,+1 lap,0.0,2026,18,1297,385
+16,14.0,Fernando,Alonso,ALO,Aston Martin,55.0,+1 lap,0.0,2026,18,1297,386
+17,23.0,Alexander,Albon,ALB,Williams,55.0,+1 lap,0.0,2026,18,1297,387
+18,55.0,Carlos,Sainz,SAI,Williams,55.0,+1 lap,0.0,2026,18,1297,388
+19,11.0,Sergio,Perez,PER,Cadillac,55.0,+1 lap,0.0,2026,18,1297,389
+NC,77.0,Valtteri,Bottas,BOT,Cadillac,48.0,DNF,0.0,2026,18,1297,390
+NC,43.0,Franco,Colapinto,COL,Alpine,35.0,DNF,0.0,2026,18,1297,391
+NC,87.0,Oliver,Bearman,BEA,Haas,24.0,DNF,0.0,2026,18,1297,392
+1,3.0,Max,Verstappen,VER,Red Bull,71.0,2:20:28.772,25.0,2026,19,1298,393
+2,44.0,Lewis,Hamilton,HAM,Ferrari,71.0,+0.799s,18.0,2026,19,1298,394
+3,12.0,Kimi,Antonelli,ANT,Mercedes,71.0,+4.006s,15.0,2026,19,1298,395
+4,16.0,Charles,Leclerc,LEC,Ferrari,71.0,+10.707s,12.0,2026,19,1298,396
+5,1.0,Lando,Norris,NOR,McLaren,71.0,+11.778s,10.0,2026,19,1298,397
+6,63.0,George,Russell,RUS,Mercedes,71.0,+12.263s,8.0,2026,19,1298,398
+7,30.0,Liam,Lawson,LAW,Racing Bulls,71.0,+20.899s,6.0,2026,19,1298,399
+8,5.0,Gabriel,Bortoleto,BOR,Audi,71.0,+22.041s,4.0,2026,19,1298,400
+9,6.0,Isack,Hadjar,HAD,Red Bull,71.0,+22.503s,2.0,2026,19,1298,401
+10,50.0,Ryo,Hirakawa,HIR,Haas,71.0,+25.373s,1.0,2026,19,1298,402
+11,23.0,Alexander,Albon,ALB,Williams,71.0,+27.562s,0.0,2026,19,1298,403
+12,55.0,Carlos,Sainz,SAI,Williams,71.0,+28.638s,0.0,2026,19,1298,404
+13,81.0,Oscar,Piastri,PIA,McLaren,71.0,+29.475s,0.0,2026,19,1298,405
+14,27.0,Nico,Hulkenberg,HUL,Audi,71.0,+29.977s,0.0,2026,19,1298,406
+15,43.0,Franco,Colapinto,COL,Alpine,71.0,+30.204s,0.0,2026,19,1298,407
+16,11.0,Sergio,Perez,PER,Cadillac,71.0,+30.695s,0.0,2026,19,1298,408
+17,10.0,Pierre,Gasly,GAS,Alpine,71.0,+51.483s,0.0,2026,19,1298,409
+NC,41.0,Arvid,Lindblad,LIN,Racing Bulls,58.0,DNF,0.0,2026,19,1298,410
+NC,87.0,Oliver,Bearman,BEA,Haas,47.0,DNF,0.0,2026,19,1298,411
+NC,77.0,Valtteri,Bottas,BOT,Cadillac,42.0,DNF,0.0,2026,19,1298,412
+NC,18.0,Lance,Stroll,STR,Aston Martin,5.0,DNF,0.0,2026,19,1298,413
+NC,14.0,Fernando,Alonso,ALO,Aston Martin,5.0,DNF,0.0,2026,19,1298,414
+1,1.0,Lando,Norris,NOR,McLaren,71.0,1:35:23.504,25.0,2026,20,1299,415
+2,3.0,Max,Verstappen,VER,Red Bull,71.0,+14.602s,18.0,2026,20,1299,416
+3,6.0,Isack,Hadjar,HAD,Red Bull,71.0,+24.485s,15.0,2026,20,1299,417
+4,63.0,George,Russell,RUS,Mercedes,71.0,+33.991s,12.0,2026,20,1299,418
+5,12.0,Kimi,Antonelli,ANT,Mercedes,71.0,+41.017s,10.0,2026,20,1299,419
+6,81.0,Oscar,Piastri,PIA,McLaren,71.0,+56.475s,8.0,2026,20,1299,420
+7,30.0,Liam,Lawson,LAW,Racing Bulls,71.0,+75.402s,6.0,2026,20,1299,421
+8,16.0,Charles,Leclerc,LEC,Ferrari,71.0,+78.586s,4.0,2026,20,1299,422
+9,44.0,Lewis,Hamilton,HAM,Ferrari,70.0,+1 lap,2.0,2026,20,1299,423
+10,27.0,Nico,Hulkenberg,HUL,Audi,70.0,+1 lap,1.0,2026,20,1299,424
+11,41.0,Arvid,Lindblad,LIN,Racing Bulls,70.0,+1 lap,0.0,2026,20,1299,425
+12,14.0,Fernando,Alonso,ALO,Aston Martin,70.0,+1 lap,0.0,2026,20,1299,426
+13,43.0,Franco,Colapinto,COL,Alpine,70.0,+1 lap,0.0,2026,20,1299,427
+14,10.0,Pierre,Gasly,GAS,Alpine,70.0,+1 lap,0.0,2026,20,1299,428
+15,23.0,Alexander,Albon,ALB,Williams,70.0,+1 lap,0.0,2026,20,1299,429
+16,5.0,Gabriel,Bortoleto,BOR,Audi,70.0,+1 lap,0.0,2026,20,1299,430
+17,87.0,Oliver,Bearman,BEA,Haas,70.0,+1 lap,0.0,2026,20,1299,431
+18,11.0,Sergio,Perez,PER,Cadillac,69.0,+2 laps,0.0,2026,20,1299,432
+19,55.0,Carlos,Sainz,SAI,Williams,69.0,+2 laps,0.0,2026,20,1299,433
+20,51.0,Rafael,Camara,CAM,Haas,69.0,+2 laps,0.0,2026,20,1299,434
+NC,18.0,Lance,Stroll,STR,Aston Martin,30.0,DNF,0.0,2026,20,1299,435
+NC,77.0,Valtteri,Bottas,BOT,Cadillac,0.0,DNS,0.0,2026,20,1299,436
+1,3.0,Max,Verstappen,VER,Red Bull,50.0,1:27:39.624,25.0,2026,21,1300,437
+2,1.0,Lando,Norris,NOR,McLaren,50.0,+0.639s,18.0,2026,21,1300,438
+3,81.0,Oscar,Piastri,PIA,McLaren,50.0,+1.529s,15.0,2026,21,1300,439
+4,12.0,Kimi,Antonelli,ANT,Mercedes,50.0,+2.574s,12.0,2026,21,1300,440
+5,10.0,Pierre,Gasly,GAS,Alpine,50.0,+2.927s,10.0,2026,21,1300,441
+6,43.0,Franco,Colapinto,COL,Alpine,50.0,+7.955s,8.0,2026,21,1300,442
+7,44.0,Lewis,Hamilton,HAM,Ferrari,50.0,+12.795s,6.0,2026,21,1300,443
+8,55.0,Carlos,Sainz,SAI,Williams,50.0,+12.938s,4.0,2026,21,1300,444
+9,63.0,George,Russell,RUS,Mercedes,50.0,+13.192s,2.0,2026,21,1300,445
+10,16.0,Charles,Leclerc,LEC,Ferrari,50.0,+17.554s,1.0,2026,21,1300,446
+11,27.0,Nico,Hulkenberg,HUL,Audi,50.0,+22.720s,0.0,2026,21,1300,447
+12,5.0,Gabriel,Bortoleto,BOR,Audi,50.0,+28.602s,0.0,2026,21,1300,448
+13,87.0,Oliver,Bearman,BEA,Haas,50.0,+28.843s,0.0,2026,21,1300,449
+14,30.0,Liam,Lawson,LAW,Racing Bulls,50.0,+36.588s,0.0,2026,21,1300,450
+15,6.0,Isack,Hadjar,HAD,Red Bull,50.0,+46.488s,0.0,2026,21,1300,451
+16,51.0,Rafael,Camara,CAM,Haas,50.0,+47.814s,0.0,2026,21,1300,452
+17,18.0,Lance,Stroll,STR,Aston Martin,50.0,+68.353s,0.0,2026,21,1300,453
+18,77.0,Valtteri,Bottas,BOT,Cadillac,50.0,+71.673s,0.0,2026,21,1300,454
+19,14.0,Fernando,Alonso,ALO,Aston Martin,49.0,DNF,0.0,2026,21,1300,455
+NC,41.0,Arvid,Lindblad,LIN,Racing Bulls,19.0,DNF,0.0,2026,21,1300,456
+NC,11.0,Sergio,Perez,PER,Cadillac,17.0,DNF,0.0,2026,21,1300,457
+NC,23.0,Alexander,Albon,ALB,Williams,0.0,DNS,0.0,2026,21,1300,458
+1,12.0,Kimi,Antonelli,ANT,Mercedes,57.0,1:23:58.209,25.0,2026,22,1301,459
+2,63.0,George,Russell,RUS,Mercedes,57.0,+31.476s,18.0,2026,22,1301,460
+3,81.0,Oscar,Piastri,PIA,McLaren,57.0,+33.017s,15.0,2026,22,1301,461
+4,3.0,Max,Verstappen,VER,Red Bull,57.0,+34.254s,12.0,2026,22,1301,462
+5,1.0,Lando,Norris,NOR,McLaren,57.0,+39.131s,10.0,2026,22,1301,463
+6,44.0,Lewis,Hamilton,HAM,Ferrari,57.0,+57.518s,8.0,2026,22,1301,464
+7,16.0,Charles,Leclerc,LEC,Ferrari,57.0,+58.001s,6.0,2026,22,1301,465
+8,6.0,Isack,Hadjar,HAD,Red Bull,57.0,+59.323s,4.0,2026,22,1301,466
+9,30.0,Liam,Lawson,LAW,Racing Bulls,56.0,+1 lap,2.0,2026,22,1301,467
+10,5.0,Gabriel,Bortoleto,BOR,Audi,56.0,+1 lap,1.0,2026,22,1301,468
+11,87.0,Oliver,Bearman,BEA,Haas,56.0,+1 lap,0.0,2026,22,1301,469
+12,27.0,Nico,Hulkenberg,HUL,Audi,56.0,+1 lap,0.0,2026,22,1301,470
+13,43.0,Franco,Colapinto,COL,Alpine,56.0,+1 lap,0.0,2026,22,1301,471
+14,10.0,Pierre,Gasly,GAS,Alpine,56.0,+1 lap,0.0,2026,22,1301,472
+15,55.0,Carlos,Sainz,SAI,Williams,56.0,+1 lap,0.0,2026,22,1301,473
+16,51.0,Rafael,Camara,CAM,Haas,56.0,+1 lap,0.0,2026,22,1301,474
+17,23.0,Alexander,Albon,ALB,Williams,55.0,+2 laps,0.0,2026,22,1301,475
+18,11.0,Sergio,Perez,PER,Cadillac,55.0,+2 laps,0.0,2026,22,1301,476
+19,77.0,Valtteri,Bottas,BOT,Cadillac,54.0,+3 laps,0.0,2026,22,1301,477
+NC,14.0,Fernando,Alonso,ALO,Aston Martin,34.0,DNF,0.0,2026,22,1301,478
+NC,18.0,Lance,Stroll,STR,Aston Martin,25.0,DNF,0.0,2026,22,1301,479
+NC,41.0,Arvid,Lindblad,LIN,Racing Bulls,12.0,DNF,0.0,2026,22,1301,480
+1,3.0,Max,Verstappen,VER,Red Bull,58.0,1:27:36.635,25.0,2026,23,1302,481
+2,81.0,Oscar,Piastri,PIA,McLaren,58.0,+1.672s,18.0,2026,23,1302,482
+3,12.0,Kimi,Antonelli,ANT,Mercedes,58.0,+2.315s,15.0,2026,23,1302,483
+4,63.0,George,Russell,RUS,Mercedes,58.0,+9.533s,12.0,2026,23,1302,484
+5,1.0,Lando,Norris,NOR,McLaren,58.0,+13.790s,10.0,2026,23,1302,485
+6,44.0,Lewis,Hamilton,HAM,Ferrari,58.0,+15.802s,8.0,2026,23,1302,486
+7,16.0,Charles,Leclerc,LEC,Ferrari,58.0,+17.050s,6.0,2026,23,1302,487
+8,6.0,Isack,Hadjar,HAD,Red Bull,58.0,+23.772s,4.0,2026,23,1302,488
+9,10.0,Pierre,Gasly,GAS,Alpine,58.0,+74.443s,2.0,2026,23,1302,489
+10,87.0,Oliver,Bearman,BEA,Haas,58.0,+83.174s,1.0,2026,23,1302,490
+11,43.0,Franco,Colapinto,COL,Alpine,58.0,+85.366s,0.0,2026,23,1302,491
+12,27.0,Nico,Hulkenberg,HUL,Audi,58.0,+86.310s,0.0,2026,23,1302,492
+13,30.0,Liam,Lawson,LAW,Racing Bulls,58.0,+86.852s,0.0,2026,23,1302,493
+14,55.0,Carlos,Sainz,SAI,Williams,57.0,+1 lap,0.0,2026,23,1302,494
+15,51.0,Rafael,Camara,CAM,Haas,57.0,+1 lap,0.0,2026,23,1302,495
+16,14.0,Fernando,Alonso,ALO,Aston Martin,57.0,+1 lap,0.0,2026,23,1302,496
+17,23.0,Alexander,Albon,ALB,Williams,57.0,+1 lap,0.0,2026,23,1302,497
+18,18.0,Lance,Stroll,STR,Aston Martin,57.0,+1 lap,0.0,2026,23,1302,498
+19,11.0,Sergio,Perez,PER,Cadillac,56.0,+2 laps,0.0,2026,23,1302,499
+NC,5.0,Gabriel,Bortoleto,BOR,Audi,36.0,DNF,0.0,2026,23,1302,500
+NC,77.0,Valtteri,Bottas,BOT,Cadillac,23.0,DNF,0.0,2026,23,1302,501
+NC,41.0,Arvid,Lindblad,LIN,Racing Bulls,0.0,DNF,0.0,2026,23,1302,502
 1,4.0,Lando,Norris,NOR,McLaren,57.0,42:06.3,25.0,2025,1,1254,1
 2,1.0,Max,Verstappen,VER,Red Bull Racing,57.0,+0.895s,18.0,2025,1,1254,2
 3,63.0,George,Russell,RUS,Mercedes,57.0,+8.481s,15.0,2025,1,1254,3
