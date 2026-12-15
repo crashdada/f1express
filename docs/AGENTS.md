@@ -337,4 +337,28 @@ To solve historical technical debt related to scattered team translations and ha
 注意：
 
 - `package.json` 是 Docker tag（`.github/workflows/docker-build.yml`）的唯一版本来源；不改它就不会有新版本产物。
-- `package-lock.json` 当前未随发布同步（停留在 `1.4.2`），如需严格一致可一并更新。
+- `package-lock.json` 如需严格一致可一并更新。
+
+---
+
+## 12. Zero-Redeploy Update Policy (免拉镜像优先标准)
+
+> **核心原则**：NAS 部署环境下，**凡是能通过运行时热同步生效的更新，一律走热更新路径，尽量避免重建和拉取 Docker 镜像**。仅当修改前端/后端代码、运行依赖或容器定义时才发版重建镜像。
+
+### 12.1 变更分层边界
+
+| 变更类别 | 典型路径 | 是否需要拉镜像 | 生效机制 |
+| :--- | :--- | :---: | :--- |
+| 赛果 / 赛历 / 车手车队阵容 / 替补 | `collector/data/*_20XX.json`、`storage/*_20XX.json` | ❌ 免拉镜像 | Express `runtimeData.cjs` SWR 后台从 GitHub 热同步 |
+| 跨年赛季切换 | `collector/config/season.json`、`storage/season.json` | ❌ 免拉镜像 | 前端启动时动态读 `/data/season.json`，服务端 SWR 自动同步 |
+| 赛季归档 / 历史库更新 | `storage/csv/*.csv` → `storage/f1.db` | ❌ 免拉镜像 | `runtimeData.cjs` 后台 `HEAD` 比对 `ETag` 原子热替换 `storage/f1.db`，浏览器按 `/api/health` 自动刷新 IndexedDB |
+| 国旗 / 赛道图 / 车手定妆照 / 车队图 | `storage/photos/**` | ❌ 免拉镜像 | `server/routes/photos.cjs` 本地未命中时按需从 GitHub 拉取并落盘缓存 |
+| 前端代码 / 样式 / 静态翻译 | `src/**`、`vite.config.js`、`index.html` | ✅ 需要拉镜像 | 需重新 `vite build` 生成 `dist/` 并打包新镜像 |
+| 服务端逻辑 / 依赖 / 容器定义 | `server/**`、`server.cjs`、`package.json`、`Dockerfile` | ✅ 需要拉镜像 | 需重建镜像并重启容器 |
+
+### 12.2 工程与发版铁律
+
+1. **可变信息外置优先**：凡会随赛季变化的内容（年份、赛历、分站元数据/中文名、国旗、阵容、替补、特例标注），优先放到 `storage/*.json` 或 `storage/photos/` 等可热同步的数据层，避免硬编码在 `src/**` 中导致改数据也要拉镜像。
+2. **纯数据更新不发 Docker 版本**：仅涉及采集数据、图片素材、赛季归档或跨年切换的提交，**不递增 `package.json` 版本号、不触发 `docker-build.yml`**，由 NAS 容器后台自动热同步生效。
+3. **代码改动尽量合并发布**：确需修改 `src/` 或 `server/` 时，非紧急小修补尽量攒批合发，减少 NAS 拉镜像与重启频率。
+4. **CI 精准触发**：`.github/workflows/docker-build.yml` 仅在源码、依赖、构建配置或 `Dockerfile` 变化时触发（忽略 `docs/**`、`storage/**`、`collector/**`、`dist/data/**`、`dist/photos/**`、`dist/f1.db`），也不再随赛季归档工作流联动重打镜像。
