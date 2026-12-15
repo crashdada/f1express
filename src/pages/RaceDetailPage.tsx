@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { translateCountry, GP_TRANSLATIONS, DRIVER_TRANSLATIONS } from '../utils/translations';
 import F1Logo from '../components/F1Logo';
 import { useDynamic2026Data } from '../hooks/useDynamic2026Data';
+import { CURRENT_LIVE_SEASON } from '../utils/f1-data/constants';
 import type { SubstituteReason } from '../types';
 
 const SUBSTITUTE_REASON_LABEL: Record<SubstituteReason, string> = {
@@ -46,7 +47,8 @@ interface F1Event {
 
 const RaceDetailPage = () => {
     const { slug } = useParams<{ slug: string }>();
-    const { schedule, raceResults: allRaceResults, loading: dataLoading } = useDynamic2026Data();
+    const { season: dynamicSeason, schedule, raceResults: allRaceResults, loading: dataLoading } = useDynamic2026Data();
+    const activeSeason = dynamicSeason ?? CURRENT_LIVE_SEASON;
     const [useShanghaiTime, setUseShanghaiTime] = useState(true);
 
     // Get race results from JSON for this slug
@@ -175,7 +177,7 @@ const RaceDetailPage = () => {
 
                 <div className="relative z-20 max-w-7xl mx-auto px-4 h-full flex flex-col justify-end pb-12">
                     <Link to="/new-season?tab=schedule" className="inline-flex items-center text-secondary hover:text-primary mb-8 transition-colors font-bold uppercase tracking-widest text-xs">
-                        <ChevronLeft size={20} className="mr-1" /> 返回 2026 赛程
+                        <ChevronLeft size={20} className="mr-1" /> 返回 {activeSeason} 赛程
                     </Link>
 
                     <div className="flex flex-col md:flex-row md:items-end justify-between items-start gap-8">
@@ -553,7 +555,7 @@ const RaceDetailPage = () => {
                         </div>
                     ) : (
                         <div className="text-center py-20 border-2 border-dashed border-slate-300 dark:border-white/10 rounded-3xl">
-                            <p className="text-slate-500 font-black uppercase tracking-widest">2026 赛季尚未开始</p>
+                            <p className="text-slate-500 font-black uppercase tracking-widest">{activeSeason} 赛季尚未开始</p>
                             <p className="text-slate-400 text-sm mt-2">决赛结束后，此处将展示详细排名与积分数据</p>
                         </div>
                     )}

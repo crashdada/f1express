@@ -2,6 +2,11 @@
 
 记录 `f1express` 的主要版本变更、架构调整与发布说明。
 
+## 2026-12-15: v1.7.1 - 修复赛程页 2026 历史数据被误过滤及跨年动态赛季残留
+- `src/pages/RacesPage.tsx`：移除硬编码的 `r.season !== 2026` 过滤，改为仅对尚未归档的当前活跃赛季 `activeSeason` 叠加实时 JSON，已归档进 `f1.db` 的 2026 赛季 23 站完整展示在 `/races` 赛程页中。
+- `src/utils/f1-data/processors.ts`：`mergeDynamicRaceResults` 改用动态 `liveSeason`，避免下赛季动态赛果被记入 `2026`。
+- `src/components/RaceCountdown.tsx`、`src/pages/RaceDetailPage.tsx`：倒计时日期解析与文案改用动态 `activeSeason`。
+
 ## 2026-12-15: v1.7.0 - 免拉镜像全热更新（运行时赛季切换 + f1.db 后台热同步 + 图片按需回源）
 - 运行时动态赛季感知（免重打前端包）
   - `collector/syncer.py` 与 `scripts/rollover_season.py` 同步写出 `storage/season.json`，`vite.config.js` 同步打包进 `dist/data/season.json`。

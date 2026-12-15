@@ -276,7 +276,7 @@ export function mergeDynamicRaceResults(
 
   const dynamicRaceResults = results2026.flatMap((round: any) => {
     const roundResults = (round.results || []).map((result: any) => ({
-      resultId: 2026000 + round.round * 100 + (result.pos || 99),
+      resultId: liveSeason * 1000 + round.round * 100 + (result.pos || 99),
       driverId: findDriverByMatchKeys(driverLookupMap, result) || 0,
       position: result.pos || 0,
       points: Number(result.points || 0),
@@ -286,7 +286,7 @@ export function mergeDynamicRaceResults(
       lastNameCn: result.lastNameCn || '',
       code: result.code || '',
       team: result.team || '',
-      season: 2026,
+      season: liveSeason,
       grandPrix: round.country || `Round ${round.round}`,
       roundNo: round.round,
       isSprint: false,
@@ -296,7 +296,7 @@ export function mergeDynamicRaceResults(
     }));
 
     const sprintResults = (round.sprintResults || []).map((result: any) => ({
-      resultId: 2026500 + round.round * 100 + (result.pos || 99),
+      resultId: liveSeason * 1000 + 500 + round.round * 100 + (result.pos || 99),
       driverId: findDriverByMatchKeys(driverLookupMap, result) || 0,
       position: result.pos || 0,
       points: Number(result.points || 0),
@@ -306,7 +306,7 @@ export function mergeDynamicRaceResults(
       lastNameCn: result.lastNameCn || '',
       code: result.code || '',
       team: result.team || '',
-      season: 2026,
+      season: liveSeason,
       grandPrix: `${round.country} (Sprint)`,
       roundNo: round.round,
       isSprint: true,

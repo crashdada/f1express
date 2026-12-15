@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Calendar, MapPin, Search, ChevronLeft, ChevronRight, Timer } from 'lucide-react';
 import { useF1 } from '../context/F1Context';
 import { useDynamic2026Data } from '../hooks/useDynamic2026Data';
+import { CURRENT_LIVE_SEASON } from '../utils/f1-data/constants';
 import { SkeletonRaceCard } from '../components/Skeletons';
 import { getTeamDisplayName } from '../utils/f1Data';
 import { translateCountry, GP_TRANSLATIONS } from '../utils/translations';
@@ -11,15 +12,22 @@ const ITEMS_PER_PAGE = 10;
 
 const RacesPage = () => {
   const { state, dispatch } = useF1();
-  const { schedule: dynamicSchedule, raceResults: dynamicResults } = useDynamic2026Data();
+  const { season: dynamicSeason, schedule: dynamicSchedule, raceResults: dynamicResults } = useDynamic2026Data();
+  const activeSeason = dynamicSeason ?? CURRENT_LIVE_SEASON;
   const [currentPage, setCurrentPage] = useState(1);
 
-  // 合流: 把 2026 数据转化为历史格式
+  // 合流: 把当前活跃赛季数据转化为历史格式（已归档进 f1.db 的往年赛季直接保留）
   const combinedRaceInfo = useMemo(() => {
-    // 基础历史赛事信息 (排除2026，如果之前已被缓存)
-    const historicalInfo = state.raceInfo.filter(r => r.season !== 2026);
+    const isActiveSeasonArchived = state.raceInfo.some(r => r.season === activeSeason);
+    const historicalInfo = isActiveSeasonArchived
+      ? state.raceInfo
+      : state.raceInfo.filter(r => r.season !== activeSeason);
 
-    // 动态转化 2026 JSON 赛程信息，只保留已经有赛果的比赛
+    if (isActiveSeasonArchived) {
+      return historicalInfo;
+    }
+
+    // 动态转化当前活跃赛季 JSON 赛程信息，只保留已经有赛果的比赛
     const dynamicInfo = dynamicSchedule
       .filter((event, idx) => {
         const roundMatch = event.round && typeof event.round === 'string' ? event.round.match(/(\d+)/) : null;
@@ -39,7 +47,7 @@ const RacesPage = () => {
         const pole = raceRes?.polePosition;
 
         return {
-          season: 2026,
+          season: activeSeason,
           roundNo: roundNo,
           circuit: event.gpName || event.country,
           circuitCn: GP_TRANSLATIONS[gpName] || gpName, // 映射中文大奖赛名
@@ -58,11 +66,18 @@ const RacesPage = () => {
       });
 
     return [...dynamicInfo, ...historicalInfo];
-  }, [state.raceInfo, dynamicSchedule, dynamicResults]);
+  }, [state.raceInfo, dynamicSchedule, dynamicResults, activeSeason]);
 
   // 合并赛果
   const combinedRaceResults = useMemo(() => {
-    const historicalResults = state.raceResults.filter(r => r.season !== 2026);
+    const isActiveSeasonArchived = state.raceInfo.some(r => r.season === activeSeason);
+    const historicalResults = isActiveSeasonArchived
+      ? state.raceResults
+      : state.raceResults.filter(r => r.season !== activeSeason);
+
+    if (isActiveSeasonArchived) {
+      return historicalResults;
+    }
 
     const dynamicConverted = dynamicResults.flatMap((raceRound) => {
       return raceRound.results.map((r) => ({
@@ -79,14 +94,14 @@ const RacesPage = () => {
         laps: 0,
         time: '',
         points: Number(r.points || 0),
-        season: 2026,
+        season: activeSeason,
         roundNo: raceRound.round,
         url: ''
       }));
     });
 
     return [...dynamicConverted, ...historicalResults];
-  }, [state.raceResults, dynamicResults]);
+  }, [state.raceInfo, state.raceResults, dynamicResults, activeSeason]);
 
   // 获取所有赛季
   const seasons = useMemo(() => {

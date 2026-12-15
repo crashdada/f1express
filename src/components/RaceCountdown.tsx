@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Timer, MapPin, Calendar } from 'lucide-react';
 import { translateCountry } from '../utils/translations';
 import { useDynamic2026Data } from '../hooks/useDynamic2026Data';
+import { CURRENT_LIVE_SEASON } from '../utils/f1-data/constants';
 
 const isTestEnvironment =
   typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent);
@@ -22,7 +23,8 @@ const getTimeLeft = (targetDate: Date, now: Date = new Date()) => {
 };
 
 const RaceCountdown = () => {
-  const { schedule, loading } = useDynamic2026Data();
+  const { season: dynamicSeason, schedule, loading } = useDynamic2026Data();
+  const activeSeason = dynamicSeason ?? CURRENT_LIVE_SEASON;
   const [now, setNow] = useState(() => new Date());
 
   const nextRace = useMemo(() => {
@@ -45,14 +47,14 @@ const RaceCountdown = () => {
           const parts = race.dates.split(' ');
           const day = parts[2];
           const month = parts[3];
-          const raceDate = new Date(`${day} ${month} 2026 15:00:00 GMT+0800`);
+          const raceDate = new Date(`${day} ${month} ${activeSeason} 15:00:00 GMT+0800`);
           return raceDate > now;
         } catch {
           return false;
         }
       }) || null
     );
-  }, [loading, now, schedule]);
+  }, [activeSeason, loading, now, schedule]);
 
   const targetDate = useMemo(() => {
     if (!nextRace) {
@@ -67,8 +69,8 @@ const RaceCountdown = () => {
     const parts = nextRace.dates.split(' ');
     const day = parts[2];
     const month = parts[3];
-    return new Date(`${day} ${month} 2026 15:00:00 GMT+0800`);
-  }, [nextRace]);
+    return new Date(`${day} ${month} ${activeSeason} 15:00:00 GMT+0800`);
+  }, [activeSeason, nextRace]);
 
   useEffect(() => {
     if (!targetDate || isTestEnvironment) {
