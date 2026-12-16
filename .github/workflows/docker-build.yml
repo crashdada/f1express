@@ -13,6 +13,12 @@ on:
       - 'dist/photos/**'
       - 'dist/f1.db'
       - 'scripts/f1_substitutions_*.json'
+      - 'scripts/archive_season.py'
+      - 'scripts/rollover_season.py'
+      - 'scripts/tests/**'
+      - '.github/workflows/season-archive.yml'
+      - '.github/workflows/data-scraper.yml'
+      - '.github/workflows/roster-sync.yml'
   workflow_dispatch:
 
 jobs:

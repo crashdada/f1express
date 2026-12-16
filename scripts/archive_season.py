@@ -93,6 +93,41 @@ def evaluate_archive_readiness(
             "message": f"Season {season} is already archived in {csv_dir / 'race_results.csv'}.",
         }
 
+    last_race_utc = get_last_race_utc(schedule)
+    if last_race_utc is None:
+        return {
+            "ready": False,
+            "status": "missing_schedule_times",
+            "message": f"Could not determine final race timestamp for season {season}.",
+        }
+
+    archive_after_utc = last_race_utc + datetime.timedelta(days=delay_days)
+    if now < archive_after_utc and not force:
+        remaining = archive_after_utc - now
+        if now < last_race_utc:
+            return {
+                "ready": False,
+                "status": "season_in_progress",
+                "lastRaceUtc": last_race_utc.isoformat(),
+                "archiveAfterUtc": archive_after_utc.isoformat(),
+                "message": (
+                    f"Season {season} has not finished yet (final race at {last_race_utc.isoformat()}); "
+                    f"auto-archive unlocks at {archive_after_utc.isoformat()}."
+                ),
+            }
+        return {
+            "ready": False,
+            "status": "waiting_cooldown",
+            "lastRaceUtc": last_race_utc.isoformat(),
+            "archiveAfterUtc": archive_after_utc.isoformat(),
+            "remainingHours": round(remaining.total_seconds() / 3600, 1),
+            "message": (
+                f"Season {season} finished at {last_race_utc.isoformat()}; "
+                f"scheduled auto-archive unlocks at {archive_after_utc.isoformat()} "
+                f"({remaining.days}d {remaining.seconds // 3600}h remaining)."
+            ),
+        }
+
     active_rounds = get_active_schedule_rounds(schedule)
     expected_slugs = [str(item.get("slug") or "") for item in active_rounds if item.get("slug")]
     results_by_slug = {str(item.get("slug") or ""): item for item in results if item.get("slug")}
@@ -121,30 +156,6 @@ def evaluate_archive_readiness(
             "status": "invalid_results",
             "issues": empty_identity_rows,
             "message": f"Found {len(empty_identity_rows)} row(s) with empty driver/team identity.",
-        }
-
-    last_race_utc = get_last_race_utc(schedule)
-    if last_race_utc is None:
-        return {
-            "ready": False,
-            "status": "missing_schedule_times",
-            "message": f"Could not determine final race timestamp for season {season}.",
-        }
-
-    archive_after_utc = last_race_utc + datetime.timedelta(days=delay_days)
-    if now < archive_after_utc and not force:
-        remaining = archive_after_utc - now
-        return {
-            "ready": False,
-            "status": "waiting_cooldown",
-            "lastRaceUtc": last_race_utc.isoformat(),
-            "archiveAfterUtc": archive_after_utc.isoformat(),
-            "remainingHours": round(remaining.total_seconds() / 3600, 1),
-            "message": (
-                f"Season {season} finished at {last_race_utc.isoformat()}; "
-                f"scheduled auto-archive unlocks at {archive_after_utc.isoformat()} "
-                f"({remaining.days}d {remaining.seconds // 3600}h remaining)."
-            ),
         }
 
     return {
@@ -387,7 +398,7 @@ def main() -> int:
     print(f"[Season Archive] status={report['status']} | {report['message']}")
 
     if not report["ready"]:
-        return 0 if report["status"] in {"already_archived", "waiting_cooldown"} else 1
+        return 0 if report["status"] in {"already_archived", "waiting_cooldown", "season_in_progress"} else 1
 
     if args.check_only:
         print("[Season Archive] --check-only set; skipping CSV write and DB rebuild.")

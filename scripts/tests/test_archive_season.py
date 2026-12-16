@@ -109,6 +109,19 @@ def _sample_results():
     ]
 
 
+def test_skips_cleanly_while_season_is_in_progress_with_empty_results(tmp_path):
+    report = evaluate_archive_readiness(
+        season=2026,
+        schedule=_sample_schedule(),
+        results=[],
+        csv_dir=tmp_path,
+        now_utc=datetime.datetime(2026, 2, 1, 12, 0, tzinfo=datetime.timezone.utc),
+        delay_days=7,
+    )
+    assert report["ready"] is False
+    assert report["status"] == "season_in_progress"
+
+
 def test_waits_for_seven_day_cooldown(tmp_path):
     report = evaluate_archive_readiness(
         season=2026,
